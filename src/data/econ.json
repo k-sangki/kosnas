@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T12:15+09:00",
+ "updated": "2026-11-30T03:52+09:00",
  "rows": [
   {
    "d": "2026-11-17",
@@ -385,7 +385,7 @@
    "c": "United States",
    "n": "ISM Manufacturing Prices",
    "a": "",
-   "f": "",
+   "f": "71.1",
    "p": "75.2"
   },
   {
@@ -394,7 +394,7 @@
    "c": "United States",
    "n": "JOLTS Job Openings",
    "a": "",
-   "f": "",
+   "f": "7.490M",
    "p": "7.523M"
   },
   {
@@ -403,7 +403,7 @@
    "c": "United States",
    "n": "ADP Nonfarm Employment Change",
    "a": "",
-   "f": "",
+   "f": "80K",
    "p": "86K"
   },
   {
@@ -421,7 +421,7 @@
    "c": "United States",
    "n": "Initial Jobless Claims",
    "a": "",
-   "f": "",
+   "f": "188K",
    "p": "189K"
   },
   {
@@ -457,7 +457,7 @@
    "c": "United States",
    "n": "Nonfarm Payrolls",
    "a": "",
-   "f": "90K",
+   "f": "92K",
    "p": "165K"
   },
   {
@@ -502,7 +502,7 @@
    "c": "United States",
    "n": "Michigan Consumer Sentiment",
    "a": "",
-   "f": "51.8",
+   "f": "53.1",
    "p": "51.5"
   },
   {
@@ -687,45 +687,6 @@
   }
  ],
  "earnings": [
-  {
-   "symbol": "PANW",
-   "name": "팔로알토",
-   "date": "2026-11-18",
-   "when": "after",
-   "capB": 292,
-   "quarter": "Oct/2026",
-   "f": 0.52,
-   "n": 16,
-   "a": 0.46,
-   "s": -11.54,
-   "ly": null
-  },
-  {
-   "symbol": "LOW",
-   "name": "로우스",
-   "date": "2026-11-18",
-   "when": "pre",
-   "capB": 132,
-   "quarter": "Oct/2026",
-   "f": 2.86,
-   "n": 11,
-   "a": 3.1,
-   "s": 8.39,
-   "ly": null
-  },
-  {
-   "symbol": "TGT",
-   "name": "타깃",
-   "date": "2026-11-18",
-   "when": "pre",
-   "capB": 78,
-   "quarter": "Oct/2026",
-   "f": 2.05,
-   "n": 13,
-   "a": 2.15,
-   "s": 4.88,
-   "ly": null
-  },
   {
    "symbol": "WMT",
    "name": "월마트",
