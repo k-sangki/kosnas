@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28",
- "since": "2026-10-29",
+ "updated": "2026-11-29",
+ "since": "2026-10-30",
  "window": 30,
  "failed": [],
  "investors": [
@@ -633,22 +633,6 @@
    "filed": "2026-11-03",
    "acc": "0001193125-26-445965",
    "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526445965/xslSCHEDULE_13D_X02/primary_doc.xml"
-  },
-  {
-   "kind": "sell",
-   "shares": 382563.0,
-   "value": 69026033,
-   "price": 180.43,
-   "after": 28314666.0,
-   "from": "2026-10-27",
-   "to": "2026-10-27",
-   "issuer": "DAVITA INC.",
-   "ticker": "DVA",
-   "investor": "buffett",
-   "form": "4",
-   "filed": "2026-10-29",
-   "acc": "0001193125-26-438090",
-   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526438090/xslF345X06/ownership.xml"
   }
  ],
  "ark": {
