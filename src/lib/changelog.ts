@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-11-30",
+    items: ["가이드 추가: 달러 인덱스(DXY) 읽는 법 - 구성 통화와 코스피·원화와의 관계"],
+  },
+  {
     date: "2026-11-26",
     items: ["가이드 추가: 배당 기준일과 배당락일 - 배당 받으려면 언제까지 사야 하나요"],
   },

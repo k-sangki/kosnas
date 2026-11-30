@@ -63,6 +63,6 @@ export default async function GuidePage({ params }: PageProps<"/guide/[slug]">) 
 function relatedLinks(slug: string): ("live" | "econ" | "sectors" | "investors")[] {
   if (slug === "13f") return ["investors", "econ"];
   if (["night-estimate", "ewy-kospi", "perpetual-futures", "expiry-day"].includes(slug)) return ["live", "econ"];
-  if (["usd-krw-kospi", "vix", "us-sector-map"].includes(slug)) return ["live", "econ", "investors"];
+  if (["usd-krw-kospi", "vix", "us-sector-map", "dollar-index"].includes(slug)) return ["live", "econ", "investors"];
   return ["sectors", "live"];
 }
