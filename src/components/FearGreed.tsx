@@ -57,7 +57,6 @@ function Panel({ name, s, kind }: { name: string; s: FgSummary; kind: string }) 
   const md = `${Number(s.date.slice(5, 7))}/${Number(s.date.slice(8, 10))}`;
   const change = (
     <span className="fg-sub" title={`${md} 기준`}>
-      {asOf(s, md)} ·{" "}
       1주 전 {s.week}{" "}
       <b className={diff > 0 ? "up" : diff < 0 ? "down" : ""}>
         {diff > 0 ? "▲" : diff < 0 ? "▼" : "−"}
@@ -74,6 +73,7 @@ function Panel({ name, s, kind }: { name: string; s: FgSummary; kind: string }) 
         </span>
         <span className={`fg-name fg-t-${band.tone}`}>{band.name}</span>
         {change}
+        <span className="fg-sub">{asOf(s, md)}</span>
       </div>
     </div>
   );
