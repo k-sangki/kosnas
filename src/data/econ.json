@@ -1,6 +1,141 @@
 {
- "updated": "2026-11-30T12:41+09:00",
+ "updated": "2026-12-01T08:41+09:00",
  "rows": [
+  {
+   "d": "2026-11-17",
+   "t": "05:00",
+   "c": "United States",
+   "n": "Fed Vice Chair for Supervision Barr Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-17",
+   "t": "09:05",
+   "c": "United States",
+   "n": "FOMC Member Williams Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-17",
+   "t": "12:00",
+   "c": "United States",
+   "n": "Fed Chair Warsh Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-17",
+   "t": "18:10",
+   "c": "United States",
+   "n": "FOMC Member Barkin Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-17",
+   "t": "18:30",
+   "c": "United States",
+   "n": "Fed Goolsbee Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-18",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Core Retail Sales",
+   "a": "0.6%",
+   "f": "0.4%",
+   "p": "1.1%"
+  },
+  {
+   "d": "2026-11-18",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Retail Sales",
+   "a": "6.82%",
+   "f": "",
+   "p": "6.57%"
+  },
+  {
+   "d": "2026-11-18",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Retail Sales",
+   "a": "0.2%",
+   "f": "0.1%",
+   "p": "0.8%"
+  },
+  {
+   "d": "2026-11-18",
+   "t": "09:10",
+   "c": "United States",
+   "n": "Fed Waller Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-18",
+   "t": "14:25",
+   "c": "United States",
+   "n": "FOMC Member Williams Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-19",
+   "t": "12:15",
+   "c": "United States",
+   "n": "FOMC Member Daly Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-19",
+   "t": "13:35",
+   "c": "United States",
+   "n": "Fed Vice Chair for Supervision Barr Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-19",
+   "t": "14:00",
+   "c": "United States",
+   "n": "FOMC Meeting Minutes",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-19",
+   "t": "14:30",
+   "c": "United States",
+   "n": "FOMC Member Williams Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-19",
+   "t": "16:15",
+   "c": "United States",
+   "n": "FOMC Member Kashkari Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
   {
    "d": "2026-11-20",
    "t": "08:30",
@@ -72,6 +207,60 @@
    "a": "3.00%",
    "f": "3.00%",
    "p": "3.00%"
+  },
+  {
+   "d": "2026-11-21",
+   "t": "08:25",
+   "c": "United States",
+   "n": "Fed Waller Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-11-21",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 1-Year Inflation Expectations",
+   "a": "3.7%",
+   "f": "4.3%",
+   "p": "4.7%"
+  },
+  {
+   "d": "2026-11-21",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 5-Year Inflation Expectations",
+   "a": "3.3%",
+   "f": "3.4%",
+   "p": "3.5%"
+  },
+  {
+   "d": "2026-11-21",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Expectations",
+   "a": "52.9",
+   "f": "50.9",
+   "p": "48.8"
+  },
+  {
+   "d": "2026-11-21",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Sentiment",
+   "a": "51.5",
+   "f": "51.0",
+   "p": "48.0"
+  },
+  {
+   "d": "2026-11-21",
+   "t": "12:15",
+   "c": "United States",
+   "n": "Fed Governor Cook Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
   },
   {
    "d": "2026-11-24",
@@ -378,62 +567,60 @@
    "a": "",
    "f": "",
    "p": "1.25%"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 1-Year Inflation Expectations",
+   "a": "",
+   "f": "",
+   "p": "3.7%"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 5-Year Inflation Expectations",
+   "a": "",
+   "f": "",
+   "p": "3.3%"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Expectations",
+   "a": "",
+   "f": "",
+   "p": "52.9"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Sentiment",
+   "a": "",
+   "f": "",
+   "p": "51.5"
+  },
+  {
+   "d": "2026-12-21",
+   "t": "20:00",
+   "c": "China",
+   "n": "China Loan Prime Rate 5Y",
+   "a": "",
+   "f": "",
+   "p": "3.50%"
   }
  ],
  "earnings": [
-  {
-   "symbol": "WMT",
-   "name": "월마트",
-   "date": "2026-11-19",
-   "when": "pre",
-   "capB": 1047,
-   "quarter": "Oct/2026",
-   "f": 0.64,
-   "n": 13,
-   "a": 0.65,
-   "s": 2.16,
-   "ly": 0.77,
-   "src": "yahoo",
-   "ra": 188835000000,
-   "na": 4945000000,
-   "rf": 187254274740,
-   "gf": 200283599870,
-   "rly": 179496000000.0,
-   "nly": 6143000000.0,
-   "secUrl": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000168/earningsreleasefy27q3.htm"
-  },
-  {
-   "symbol": "BABA",
-   "name": "알리바바",
-   "date": "2026-11-19",
-   "when": "pre",
-   "capB": 209,
-   "quarter": "Sep/2026",
-   "f": 1.56,
-   "n": 2,
-   "a": 1.04,
-   "s": -33.33,
-   "ly": null
-  },
-  {
-   "symbol": "PDD",
-   "name": "PDD(테무)",
-   "date": "2026-11-19",
-   "when": "pre",
-   "capB": 124,
-   "quarter": "Sep/2026",
-   "f": 2.61,
-   "n": 2,
-   "a": 2.99,
-   "s": 14.56,
-   "ly": null
-  },
   {
    "symbol": "CRWD",
    "name": "크라우드스트라이크",
    "date": "2026-11-23",
    "when": "",
-   "capB": 216,
+   "capB": 224,
    "quarter": "Oct/2026",
    "f": 0.0,
    "n": 13,
@@ -446,7 +633,7 @@
    "name": "HPE",
    "date": "2026-11-23",
    "when": "after",
-   "capB": 54,
+   "capB": 57,
    "quarter": "Oct/2026",
    "f": 1.29,
    "n": 7,
@@ -467,7 +654,7 @@
    "name": "델",
    "date": "2026-11-24",
    "when": "after",
-   "capB": 189,
+   "capB": 202,
    "quarter": "Oct/2026",
    "f": 6.59,
    "n": 8,
@@ -488,7 +675,7 @@
    "name": "BHP",
    "date": "2026-12-01",
    "when": "",
-   "capB": 179,
+   "capB": 186,
    "quarter": "Sep/2026",
    "f": null,
    "n": 3,
@@ -501,7 +688,7 @@
    "name": "마벨",
    "date": "2026-12-01",
    "when": "after",
-   "capB": 115,
+   "capB": 123,
    "quarter": "Oct/2026",
    "f": 0.79,
    "n": 12,
@@ -518,7 +705,7 @@
    "name": "몽고DB",
    "date": "2026-12-01",
    "when": "after",
-   "capB": 25,
+   "capB": 26,
    "quarter": "Oct/2026",
    "f": 0.08,
    "n": 9,
@@ -544,7 +731,7 @@
    "name": "세일즈포스",
    "date": "2026-12-02",
    "when": "after",
-   "capB": 162,
+   "capB": 163,
    "quarter": "Oct/2026",
    "f": 2.41,
    "n": 13,
@@ -561,7 +748,7 @@
    "name": "스노우플레이크",
    "date": "2026-12-02",
    "when": "after",
-   "capB": 94,
+   "capB": 97,
    "quarter": "Oct/2026",
    "f": -0.32,
    "n": 11,
@@ -578,7 +765,7 @@
    "name": "Royal Bank Of Canada",
    "date": "2026-12-03",
    "when": "pre",
-   "capB": 261,
+   "capB": 260,
    "quarter": "Oct/2026",
    "f": 2.94,
    "n": 4,
@@ -591,7 +778,7 @@
    "name": "브로드컴",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 1436,
+   "capB": 1491,
    "quarter": "Oct/2026",
    "f": 3.45,
    "n": 10,
@@ -599,7 +786,7 @@
    "s": null,
    "ly": 1.74,
    "rf": 34906205760,
-   "gf": 37001150910,
+   "gf": 36990307000,
    "rly": 18015000000.0,
    "nly": 8518000000.0
   },
@@ -621,7 +808,7 @@
    "name": "코스트코",
    "date": "2026-12-10",
    "when": "after",
-   "capB": 482,
+   "capB": 486,
    "quarter": "Nov/2026",
    "f": 4.89,
    "n": 11,
@@ -634,13 +821,30 @@
    "name": "시에나",
    "date": "2026-12-10",
    "when": "pre",
-   "capB": 34,
+   "capB": 36,
    "quarter": "Oct/2026",
    "f": 1.77,
    "n": 8,
    "a": null,
    "s": null,
    "ly": 0.64
+  },
+  {
+   "symbol": "ORCL",
+   "name": "오라클",
+   "date": "2026-12-14",
+   "when": "after",
+   "capB": 324,
+   "quarter": "Nov/2026",
+   "f": 1.56,
+   "n": 10,
+   "a": null,
+   "s": null,
+   "ly": 2.1,
+   "rf": 21325430780,
+   "gf": 23366715390,
+   "rly": 16058000000.0,
+   "nly": 6135000000.0
   }
  ],
  "dots": {
