@@ -1,21 +1,20 @@
 {
- "updated": "2026-11-28T12:59+09:00",
+ "updated": "2026-12-01T05:16+09:00",
  "kr": {
   "all": {
-   "date": "2026-11-27",
-   "score": 23,
-   "prev": 20,
-   "week": 22,
-   "month": 28,
+   "date": "2026-11-30",
+   "score": 27,
+   "prev": 23,
+   "week": 21,
+   "month": 25,
    "parts": {
-    "momentum": 3,
-    "high52": 23,
-    "rsi": 41,
-    "volatility": 36,
-    "safe": 14
+    "momentum": 7,
+    "high52": 29,
+    "rsi": 48,
+    "volatility": 31,
+    "safe": 18
    },
    "hist": [
-    43,
     37,
     36,
     41,
@@ -74,24 +73,24 @@
     24,
     19,
     20,
-    23
+    23,
+    27
    ]
   },
   "semi": {
-   "date": "2026-11-27",
-   "score": 21,
-   "prev": 17,
+   "date": "2026-11-30",
+   "score": 24,
+   "prev": 21,
    "week": 20,
-   "month": 27,
+   "month": 24,
    "parts": {
-    "momentum": 3,
-    "high52": 20,
-    "rsi": 42,
-    "volatility": 25,
-    "safe": 13
+    "momentum": 10,
+    "high52": 25,
+    "rsi": 49,
+    "volatility": 20,
+    "safe": 16
    },
    "hist": [
-    40,
     35,
     34,
     42,
@@ -150,28 +149,28 @@
     22,
     16,
     17,
-    21
+    21,
+    24
    ]
   }
  },
  "us": {
   "all": {
-   "date": "2026-11-27",
+   "date": "2026-11-30",
    "score": 21,
-   "prev": 16,
-   "week": 12,
-   "month": 39,
+   "prev": 21,
+   "week": 9,
+   "month": 40,
    "parts": {
-    "momentum": 4,
-    "high52": 65,
-    "rsi": 45,
-    "volatility": 12,
-    "safe": 4,
-    "breadth20": 94,
-    "breadth125": 20
+    "momentum": 8,
+    "high52": 68,
+    "rsi": 47,
+    "volatility": 14,
+    "safe": 11,
+    "breadth20": 80,
+    "breadth125": 18
    },
    "hist": [
-    57,
     51,
     40,
     32,
@@ -230,24 +229,24 @@
     15,
     16,
     16,
+    21,
     21
    ]
   },
   "semi": {
-   "date": "2026-11-27",
-   "score": 16,
-   "prev": 13,
-   "week": 18,
-   "month": 31,
+   "date": "2026-11-30",
+   "score": 19,
+   "prev": 16,
+   "week": 12,
+   "month": 30,
    "parts": {
-    "momentum": 2,
-    "high52": 32,
-    "rsi": 42,
-    "volatility": 0,
-    "safe": 4
+    "momentum": 3,
+    "high52": 35,
+    "rsi": 44,
+    "volatility": 1,
+    "safe": 11
    },
    "hist": [
-    40,
     43,
     47,
     48,
@@ -306,7 +305,8 @@
     18,
     14,
     13,
-    16
+    16,
+    19
    ]
   }
  }
