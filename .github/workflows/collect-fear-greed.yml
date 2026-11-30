@@ -1,12 +1,14 @@
 name: Collect fear greed
 
 # 국장·미장 공포·탐욕 지수 추정(전체·반도체, collector/fear_greed.py)을 하루 두 번 다시 계산한다.
-# 16:20 KST(국장 마감 뒤)와 07:20 KST(미장 마감 뒤). 바뀐 것이 있을 때만 main에 올려 배포한다.
+# 16:20 KST(국장 마감 뒤)와 07:20 KST(미장 마감 뒤), 그리고 미국 장중 한 시간마다(23:50~05:50 KST —
+# CNN 지수가 장중에 실시간으로 움직여 마감 값만 두면 크게 달라 보인다, 2026-12-01). 바뀐 것이 있을 때만 main에 올려 배포한다.
 # collect-fear-greed-first 브랜치에 push하면 그 브랜치에서 한 번 돈다(시안 확인용).
 on:
   schedule:
     - cron: "20 7 * * 1-5"
     - cron: "20 22 * * 1-5"
+    - cron: "50 14-20 * * 1-5"
   workflow_dispatch:
   push:
     branches: [collect-fear-greed-first]
