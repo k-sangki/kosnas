@@ -20,6 +20,10 @@ CNN 값을 가져오지 않는다. 다섯 항목을 0~100으로 바꿔 평균한
 고정 직선만 빼는 방식(−11.3 + 0.93x)은 7.9점·62%였고 최근 한 달은 CNN보다 12점 낮게 나와 쓰지 않는다.
 기준이 없는 국장·반도체는 보정하지 않는다.
 
+장중 갱신(2026-12-01): CNN 지수는 미국 장중에 실시간으로 움직이는데 우리는 마감 뒤(07:20 KST)에만 계산해
+월요일 장중 CNN 31 대 우리 금요일 마감 21처럼 달라 보였다(같은 금요일 마감끼리는 CNN 25 대 21).
+그래서 미국 장중에도 한 시간마다 다시 계산하고(야후 일봉의 오늘 진행 중 봉), 장중 값이면 live로 표시한다.
+
     python collector/fear_greed.py --out src/data/fear-greed.json
 """
 
@@ -166,10 +170,21 @@ def series(price: dict[str, float], bond: dict[str, float], vol: dict[str, float
     return out
 
 
-def summary(s: list[dict]) -> dict:
+def us_live(date: str) -> bool:
+    """미국 정규장(평일 09:30~16:00 뉴욕) 중이고 마지막 봉이 오늘 봉이면 장중 값"""
+    from zoneinfo import ZoneInfo
+
+    now = datetime.now(ZoneInfo("America/New_York"))
+    hm = now.hour * 60 + now.minute
+    return now.weekday() < 5 and 570 <= hm < 960 and date == now.strftime("%Y-%m-%d")
+
+
+def summary(s: list[dict], live: bool = False) -> dict:
     last = s[-1]
     return {
         "date": last["d"],
+        # 장중(아직 마감 전) 값인지
+        "live": live and us_live(last["d"]),
         "score": last["score"],
         "prev": s[-2]["score"],
         "week": s[-6]["score"],
@@ -190,8 +205,8 @@ def build() -> dict:
             "semi": summary(series(naver("396500"), kr_bond, None)),
         },
         "us": {
-            "all": summary(series(yahoo("^GSPC"), us_bond, yahoo("^VIX"), breadth={x["d"]: x for x in series(yahoo("RSP"), yahoo("SPY"), None)}, shift=US_ALL_SHIFT)),
-            "semi": summary(series(yahoo("SOXX"), us_bond, None)),
+            "all": summary(series(yahoo("^GSPC"), us_bond, yahoo("^VIX"), breadth={x["d"]: x for x in series(yahoo("RSP"), yahoo("SPY"), None)}, shift=US_ALL_SHIFT), live=True),
+            "semi": summary(series(yahoo("SOXX"), us_bond, None), live=True),
         },
     }
 

@@ -1,6 +1,8 @@
 /** 공포·탐욕 지수 추정(collector/fear_greed.py) 한 줄 요약 */
 export type FgSummary = {
   date: string;
+  /** 미국 장중(마감 전) 값 */
+  live?: boolean;
   score: number;
   prev: number;
   week: number;

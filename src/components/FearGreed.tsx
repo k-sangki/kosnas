@@ -45,12 +45,19 @@ function Gauge({ s, label }: { s: FgSummary; label: string }) {
   );
 }
 
+/** 언제 값인지: 장중이면 'HH:MM 장중'(한국 시각), 아니면 'M/D 마감' */
+function asOf(s: FgSummary, md: string) {
+  if (s.live && D.updated) return `${D.updated.slice(11, 16)} 장중`;
+  return `${md} 마감`;
+}
+
 function Panel({ name, s, kind }: { name: string; s: FgSummary; kind: string }) {
   const band = bandOf(s.score);
   const diff = s.score - s.week;
   const md = `${Number(s.date.slice(5, 7))}/${Number(s.date.slice(8, 10))}`;
   const change = (
     <span className="fg-sub" title={`${md} 기준`}>
+      {asOf(s, md)} ·{" "}
       1주 전 {s.week}{" "}
       <b className={diff > 0 ? "up" : diff < 0 ? "down" : ""}>
         {diff > 0 ? "▲" : diff < 0 ? "▼" : "−"}
