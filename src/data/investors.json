@@ -83,6 +83,22 @@
  "events": [
   {
    "kind": "sell",
+   "shares": 2544653.0,
+   "value": 55761533,
+   "price": 21.91,
+   "after": 12077669.0,
+   "from": "2026-11-25",
+   "to": "2026-11-30",
+   "issuer": "Centuri Holdings, Inc.",
+   "ticker": "CTRI",
+   "investor": "icahn",
+   "form": "4",
+   "filed": "2026-11-30",
+   "acc": "0001539497-26-003130",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003130/xslF345X06/ownership.xml"
+  },
+  {
+   "kind": "sell",
    "shares": 163261.0,
    "value": 3565620,
    "price": 21.84,
@@ -637,106 +653,79 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-11-30",
+  "asof": "2026-12-01",
   "trades": [
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 10731777,
+    "value": 10731777
+   },
+   {
+    "date": "2026-12-01",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "OPENAI GROUP PBC SERIES C",
+    "kind": "buy",
+    "shares": 4053,
+    "value": 4020573
+   },
+   {
+    "date": "2026-12-01",
     "fund": "ARKK",
     "ticker": "ILMN",
     "name": "ILLUMINA INC",
     "kind": "sell",
-    "shares": 93123,
-    "value": 19159203
+    "shares": 18403,
+    "value": 3919734
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "fund": "ARKK",
     "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 10463838,
-    "value": 10463838
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKK",
-    "ticker": "SPCX",
-    "name": "SPACE EXPLORATION TECHN-CL A",
+    "name": "ANTHROPIC PBC-CL A",
     "kind": "buy",
-    "shares": 70602,
-    "value": 9431697
+    "shares": 30076,
+    "value": 3201588
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "fund": "ARKK",
-    "ticker": "SHOP",
-    "name": "SHOPIFY INC - CLASS A",
-    "kind": "sell",
-    "shares": 39123,
-    "value": 5546790
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKK",
-    "ticker": "TWST",
-    "name": "TWIST BIOSCIENCE CORP",
-    "kind": "buy",
-    "shares": 24872,
-    "value": 2732915
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKQ",
     "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 2011210,
-    "value": 2011210
+    "name": "KALSHI INC.",
+    "kind": "buy",
+    "shares": 1434,
+    "value": 1528877
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
+    "fund": "ARKK",
+    "ticker": "BEAM",
+    "name": "BEAM THERAPEUTICS INC",
+    "kind": "buy",
+    "shares": 50084,
+    "value": 1281658
+   },
+   {
+    "date": "2026-12-01",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 1592438,
-    "value": 1592438
+    "shares": 431117,
+    "value": 431117
    },
    {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "fund": "ARKK",
-    "ticker": "CRSP",
-    "name": "CRISPR THERAPEUTICS AG",
+    "ticker": "",
+    "name": "BRERA HOLDINGS PLC WTS",
     "kind": "buy",
-    "shares": 35772,
-    "value": 1515644
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 774651,
-    "value": 774652
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 113824,
-    "value": 113824
-   },
-   {
-    "date": "2026-11-30",
-    "fund": "ARKQ",
-    "ticker": "BYDDY",
-    "name": "BYD CO LTD-UNSPONSORED ADR",
-    "kind": "sell",
-    "shares": 296,
-    "value": 2232
+    "shares": 6874,
+    "value": 5843
    }
   ]
  }
