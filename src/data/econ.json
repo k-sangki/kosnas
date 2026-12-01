@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-01T13:13+09:00",
+ "updated": "2026-12-01T20:11+09:00",
  "rows": [
-  {
-   "d": "2026-11-17",
-   "t": "05:00",
-   "c": "United States",
-   "n": "Fed Vice Chair for Supervision Barr Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-17",
-   "t": "09:05",
-   "c": "United States",
-   "n": "FOMC Member Williams Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-17",
-   "t": "12:00",
-   "c": "United States",
-   "n": "Fed Chair Warsh Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-17",
-   "t": "18:10",
-   "c": "United States",
-   "n": "FOMC Member Barkin Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-17",
-   "t": "18:30",
-   "c": "United States",
-   "n": "Fed Goolsbee Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
   {
    "d": "2026-11-18",
    "t": "08:30",
@@ -90,123 +45,6 @@
    "a": "",
    "f": "",
    "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "12:15",
-   "c": "United States",
-   "n": "FOMC Member Daly Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "13:35",
-   "c": "United States",
-   "n": "Fed Vice Chair for Supervision Barr Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "14:00",
-   "c": "United States",
-   "n": "FOMC Meeting Minutes",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "14:30",
-   "c": "United States",
-   "n": "FOMC Member Williams Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "16:15",
-   "c": "United States",
-   "n": "FOMC Member Kashkari Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Continuing Jobless Claims",
-   "a": "1,763K",
-   "f": "1,710K",
-   "p": "1,693K"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Initial Jobless Claims",
-   "a": "203K",
-   "f": "198K",
-   "p": "202K"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "09:25",
-   "c": "United States",
-   "n": "Fed Governor Jefferson Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "12:30",
-   "c": "United States",
-   "n": "Fed Goolsbee Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "14:15",
-   "c": "United States",
-   "n": "Fed Vice Chair for Supervision Barr Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "16:00",
-   "c": "United States",
-   "n": "FOMC Member Barkin Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "20:00",
-   "c": "China",
-   "n": "China Loan Prime Rate 5Y",
-   "a": "3.50%",
-   "f": "3.50%",
-   "p": "3.50%"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "20:00",
-   "c": "China",
-   "n": "PBoC Loan Prime Rate",
-   "a": "3.00%",
-   "f": "3.00%",
-   "p": "3.00%"
   },
   {
    "d": "2026-11-21",
@@ -376,7 +214,7 @@
    "c": "United States",
    "n": "ISM Manufacturing PMI",
    "a": "",
-   "f": "55.2",
+   "f": "55.0",
    "p": "55.5"
   },
   {
@@ -385,7 +223,7 @@
    "c": "United States",
    "n": "ISM Manufacturing Prices",
    "a": "",
-   "f": "71.1",
+   "f": "71.4",
    "p": "75.2"
   },
   {
@@ -394,7 +232,7 @@
    "c": "United States",
    "n": "JOLTS Job Openings",
    "a": "",
-   "f": "7.490M",
+   "f": "7.440M",
    "p": "7.523M"
   },
   {
@@ -506,6 +344,15 @@
    "p": "51.5"
   },
   {
+   "d": "2026-12-08",
+   "t": "11:00",
+   "c": "United States",
+   "n": "NY Fed 1-Year Consumer Inflation Expectations",
+   "a": "",
+   "f": "",
+   "p": "3.9%"
+  },
+  {
    "d": "2026-12-10",
    "t": "14:00",
    "c": "United States",
@@ -513,6 +360,15 @@
    "a": "",
    "f": "",
    "p": "4.00%"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Continuing Jobless Claims",
+   "a": "",
+   "f": "",
+   "p": ""
   },
   {
    "d": "2026-12-11",
@@ -551,6 +407,15 @@
    "p": "0.4%"
   },
   {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Initial Jobless Claims",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
    "d": "2026-12-16",
    "t": "08:30",
    "c": "United States",
@@ -585,33 +450,6 @@
    "a": "",
    "f": "",
    "p": "6.5%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Core Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "0.6%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "0.2%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "6.82%"
   },
   {
    "d": "2026-12-18",
