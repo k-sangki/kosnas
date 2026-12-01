@@ -136,24 +136,27 @@ export function NightContent({ page = "home" }: { page?: "home" | "night" }) {
             </div>
           ))}
         </Fold>
-        <p className="muted small-note">
-          계산 방법과 오차는 <Link href="/guide/night-estimate">야간선물 추정 계산 방법</Link>에 있습니다.
-        </p>
-        <p className="muted small-note">
-          종목별 밤사이 가격: <Link href="/night/samsung-electronics">삼성전자 야간 시세</Link> ·{" "}
-          <Link href="/night/sk-hynix">SK하이닉스 야간 시세</Link> ·{" "}
-          <Link href="/weekend-oil">주말·실시간 유가(WTI)</Link>
-        </p>
-        <p className="muted small-note">
-          테마 관련주·대장주:{" "}
-          {THEMES.map((t, i) => (
-            <span key={t.id}>
-              {i > 0 && " · "}
-              <Link href={`/kr/theme/${t.id}`}>{t.name} 관련주</Link>
-            </span>
-          ))}
-        </p>
-        <SiteLinks />
+        {/* FAQ 아래 링크 줄도 길어 접어 둔다(2026-12-01 SK). 링크는 HTML에 그대로 남아 검색엔진이 읽는다 */}
+        <Fold title="관련 페이지 바로가기">
+          <p className="muted small-note">
+            계산 방법과 오차는 <Link href="/guide/night-estimate">야간선물 추정 계산 방법</Link>에 있습니다.
+          </p>
+          <p className="muted small-note">
+            종목별 밤사이 가격: <Link href="/night/samsung-electronics">삼성전자 야간 시세</Link> ·{" "}
+            <Link href="/night/sk-hynix">SK하이닉스 야간 시세</Link> ·{" "}
+            <Link href="/weekend-oil">주말·실시간 유가(WTI)</Link>
+          </p>
+          <p className="muted small-note">
+            테마 관련주·대장주:{" "}
+            {THEMES.map((t, i) => (
+              <span key={t.id}>
+                {i > 0 && " · "}
+                <Link href={`/kr/theme/${t.id}`}>{t.name} 관련주</Link>
+              </span>
+            ))}
+          </p>
+          <SiteLinks />
+        </Fold>
       </section>
       {night && (
       <script
