@@ -61,7 +61,7 @@ export function TestResult({ id }: { id: ResultId }) {
             <LogoSvg />
             <span>나의 투자 성향</span>
           </div>
-          <div className="tr-hero">
+          <div className="tr-hero" data-cap="type" data-cap-label="나의 투자 성향">
             <span className="tr-emoji" aria-hidden>
               {m.emoji}
             </span>
@@ -83,7 +83,7 @@ export function TestResult({ id }: { id: ResultId }) {
             </p>
           </div>
           {slices.length > 0 && (
-            <div className="tr-gauges">
+            <div className="tr-gauges" data-cap="pie" data-cap-label="대가별 비중">
               <p className="tr-sub">
                 {ant ? "그래도 닮은 대가" : "대가별 비중"} · 합계 100%
               </p>

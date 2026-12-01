@@ -85,7 +85,7 @@ export function EconBoard() {
           <section className="card econ-top">
             <p className="econ-kicker">최근 결과 · 하루 동안</p>
             {recent.map((r) => (
-              <ReleaseCard key={r.id} r={r} now={now} dots={data.dots} big />
+              <ReleaseCard key={r.id} r={r} now={now} dots={data.dots} big cap />
             ))}
           </section>
         </CaptureArea>
@@ -203,12 +203,17 @@ function Badge({ v }: { v: Verdict | null }) {
   return <b className={`ev-v ${v}`}>{v === "beat" ? "▲ " : v === "miss" ? "▼ " : "= "}{VERDICT[v]}</b>;
 }
 
-function ReleaseCard({ r, now, dots, big, self }: { r: Release; now: number; dots: Dots | null; big?: boolean; self?: boolean }) {
+function ReleaseCard({ r, now, dots, big, self, cap }: { r: Release; now: number; dots: Dots | null; big?: boolean; self?: boolean; cap?: boolean }) {
   const waiting = !r.out && r.at <= now;
   // 이름을 누르면 그 지표·기업 페이지(지난 결과·설명). 그 페이지 안에서는 링크 없이
   const href = self ? null : itemHref(r);
   return (
-    <article className={`econ-rel${big ? " big" : ""}${r.out ? " out" : ""}`} id={r.id}>
+    <article
+      className={`econ-rel${big ? " big" : ""}${r.out ? " out" : ""}`}
+      id={r.id}
+      // 캡처할 때 결과를 하나씩 골라 넣을 수 있게
+      {...(cap && { "data-cap": r.id, "data-cap-label": r.name })}
+    >
       <header className="econ-rel-head">
         <span className="econ-rel-name">
           <span aria-hidden>{r.emoji}</span>{" "}
