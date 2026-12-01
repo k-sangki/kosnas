@@ -1,0 +1,19 @@
+name: probe-xyz
+on:
+  push:
+    branches: [claude/project-thread-xk0ldc]
+    paths: [.github/workflows/probe-xyz.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s -X POST https://api.hyperliquid.xyz/info -H 'content-type: application/json' -d '{"type":"metaAndAssetCtxs","dex":"xyz"}' > xyz.json
+          python3 -c "
+          import json
+          m,c=json.load(open('xyz.json'))
+          for u,x in zip(m['universe'],c):
+            if u.get('isDelisted'): continue
+            p=float(x.get('markPx') or 0)
+            print('ROW', u['name'], p, round(float(x.get('dayNtlVlm') or 0)), round(float(x.get('openInterest') or 0)*p))
+          "
