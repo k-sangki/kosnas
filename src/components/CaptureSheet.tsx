@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { domToBlob } from "modern-screenshot";
 import { Logo } from "./Logo";
 
@@ -11,22 +11,61 @@ interface Props {
   shareUrl: string;
   onClose: () => void;
   /**
-   * 넣을 카드 고르기: target 안의 [data-cap] 카드(이름은 data-cap-label)를 단추로 보이고
-   * 고른 것만 찍는다. 값은 처음에 골라 둘 카드 id. [data-cap-group]은 고른 카드가 하나도 없으면 같이 뺀다
+   * 처음에 골라 둘 카드 id. 없으면 모든 카드를 넣은 채로 시작한다.
+   * 카드 고르기 단추는 늘 보인다(카드가 둘 이상일 때): target 안의 [data-cap] 카드(이름은 data-cap-label),
+   * 없으면 맨 바깥 .card들. [data-cap-group]은 고른 카드가 하나도 없으면 같이 뺀다
    */
   pick?: string[];
 }
 
-type Opt = { id: string; label: string };
+type Opt = { id: string; label: string; el: HTMLElement };
+
+/** 카드 제목: 제목 줄의 맨 앞 글(옆에 붙은 기준일·종목 수 같은 작은 글은 뺀다) */
+function labelOf(n: HTMLElement, i: number) {
+  const h = n.querySelector<HTMLElement>(".card-title, h2, h3, .econ-kicker");
+  let t = "";
+  if (h) {
+    t = Array.from(h.childNodes)
+      .filter((c) => c.nodeType === Node.TEXT_NODE || (c instanceof HTMLElement && !c.matches(".muted, small, .rs-count, .sch-n, .ss-n")))
+      .map((c) => c.textContent)
+      .join("")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!t) t = (h.textContent ?? "").replace(/\s+/g, " ").trim();
+  }
+  if (!t) return `카드 ${i + 1}`;
+  return t.length > 18 ? `${t.slice(0, 17)}…` : t;
+}
+
+/**
+ * 고를 수 있는 카드. [data-cap]을 붙인 카드가 있으면 그것만(이름은 data-cap-label),
+ * 없으면 캡처 범위 안의 맨 바깥 카드(.card)를 모두 고를 수 있게 한다(이름은 카드 제목)
+ */
+function findOpts(el: HTMLElement): Opt[] {
+  const marked = Array.from(el.querySelectorAll<HTMLElement>("[data-cap]"));
+  if (marked.length) return marked.map((n) => ({ id: n.dataset.cap!, label: n.dataset.capLabel ?? n.dataset.cap!, el: n }));
+  const cards = Array.from(el.querySelectorAll<HTMLElement>(".card")).filter((n) => {
+    const outer = n.parentElement?.closest(".card");
+    if (outer && el.contains(outer)) return false;
+    if (n.closest(".cap-only, .no-capture, .ad-slot")) return false;
+    return n.getClientRects().length > 0;
+  });
+  const seen = new Map<string, number>();
+  return cards.map((n, i) => {
+    let label = labelOf(n, i);
+    const k = (seen.get(label) ?? 0) + 1;
+    seen.set(label, k);
+    if (k > 1) label = `${label} ${k}`;
+    return { id: `c${i}`, label, el: n };
+  });
+}
 
 /** 고르지 않은 카드에 cap-off를 붙인다. 되돌리는 함수를 준다 */
-function applyPick(el: HTMLElement, on: Set<string>) {
-  const off: Element[] = [];
-  el.querySelectorAll("[data-cap]").forEach((n) => {
-    if (!on.has(n.getAttribute("data-cap")!)) off.push(n);
-  });
+function applyPick(el: HTMLElement, opts: Opt[], on: Set<string>) {
+  const off: Element[] = opts.filter((o) => !on.has(o.id)).map((o) => o.el);
+  const picked = opts.filter((o) => on.has(o.id)).map((o) => o.el);
   el.querySelectorAll("[data-cap-group]").forEach((g) => {
-    if (!Array.from(g.querySelectorAll("[data-cap]")).some((n) => on.has(n.getAttribute("data-cap")!))) off.push(g);
+    if (!picked.some((n) => g.contains(n))) off.push(g);
   });
   off.forEach((n) => n.classList.add("cap-off"));
   return () => off.forEach((n) => n.classList.remove("cap-off"));
@@ -379,22 +418,26 @@ export function CaptureSheet({ target, fileName, shareTitle, shareUrl, onClose, 
   const [error, setError] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // 고를 수 있는 카드는 열 때 화면에 있는 것으로 한 번 정한다
-  const [opts] = useState<Opt[]>(() => {
-    const el = pick && target();
-    if (!el) return [];
-    return Array.from(el.querySelectorAll<HTMLElement>("[data-cap]")).map((n) => ({ id: n.dataset.cap!, label: n.dataset.capLabel ?? n.dataset.cap! }));
-  });
-  const [on, setOn] = useState<string[]>(() => {
-    const first = opts.filter((o) => (pick ?? []).includes(o.id)).map((o) => o.id);
-    return first.length ? first : opts.slice(0, 1).map((o) => o.id);
-  });
+  // 고를 수 있는 카드는 열 때 화면에 있는 것으로 한 번 정한다(캡처할 틀이 그려진 뒤에 읽는다)
+  const [opts, setOpts] = useState<Opt[] | null>(null);
+  const [on, setOn] = useState<string[]>([]);
+  useLayoutEffect(() => {
+    const el = target();
+    const list = el ? findOpts(el) : [];
+    // 대시보드처럼 처음 골라 둘 카드를 정했으면 그것만, 아니면 모두 넣은 채로 시작한다
+    const first = pick ? list.filter((o) => pick.includes(o.id)).map((o) => o.id) : list.map((o) => o.id);
+    /* eslint-disable react-hooks/set-state-in-effect -- 캡처할 틀(화면 밖 카드 포함)은 그려진 뒤에만 읽을 수 있다 */
+    setOpts(list);
+    setOn(first.length ? first : list.slice(0, 1).map((o) => o.id));
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [target]);
   const key = on.join(",");
   const first = useRef(true);
 
   useEffect(() => {
     const el = target();
-    if (!el) return;
+    if (!el || !opts) return;
     let url: string | null = null;
     let stale = false;
     // 단추를 연달아 누를 때는 마지막 것만 찍는다
@@ -402,7 +445,7 @@ export function CaptureSheet({ target, fileName, shareTitle, shareUrl, onClose, 
       () => {
         setBusy(true);
         setError(false);
-        const undo = opts.length ? applyPick(el, new Set(key.split(","))) : () => {};
+        const undo = opts.length ? applyPick(el, opts, new Set(key.split(","))) : () => {};
         captureElement(el)
           .finally(undo)
           .then((b) => {
@@ -426,7 +469,7 @@ export function CaptureSheet({ target, fileName, shareTitle, shareUrl, onClose, 
 
   const toggle = (id: string) => {
     const next = on.includes(id) ? on.filter((x) => x !== id) : [...on, id];
-    if (!next.length) return; // 하나는 남긴다
+    if (!next.length || !opts) return; // 하나는 남긴다
     setOn(opts.map((o) => o.id).filter((x) => next.includes(x)));
   };
 
@@ -497,7 +540,7 @@ export function CaptureSheet({ target, fileName, shareTitle, shareUrl, onClose, 
             ✕
           </button>
         </div>
-        {opts.length > 1 && (
+        {opts && opts.length > 1 && (
           <div className="cap-pick" role="group" aria-label="넣을 카드 고르기">
             {opts.map((o) => (
               <button key={o.id} type="button" aria-pressed={on.includes(o.id)} onClick={() => toggle(o.id)}>
@@ -510,7 +553,7 @@ export function CaptureSheet({ target, fileName, shareTitle, shareUrl, onClose, 
           <div className="error">캡처하지 못했습니다. 다시 시도해 주세요.</div>
         ) : preview ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className={`sheet-preview${busy ? " busy" : ""}`} src={preview} alt="대시보드 캡처 미리보기" />
+          <img className={`sheet-preview${busy ? " busy" : ""}`} src={preview} alt="캡처 미리보기" />
         ) : (
           <div className="skeleton" />
         )}

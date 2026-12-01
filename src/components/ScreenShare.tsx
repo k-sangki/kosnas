@@ -64,7 +64,7 @@ export function ScreenShare({ result, filters, sectorName, asof, onClose }: Prop
             <h2 className="ss-title">
               종목 조건검색 <span className="ss-n">{result.length.toLocaleString()}종목</span>
             </h2>
-            <div className="ss-filters">
+            <div className="ss-filters" data-cap="filters" data-cap-label="적용한 조건">
               <p className="tr-sub">적용한 조건 {labels.length ? `${labels.length}개` : "없음"}</p>
               {labels.length > 0 && (
                 <p className="ss-chips">
@@ -74,6 +74,7 @@ export function ScreenShare({ result, filters, sectorName, asof, onClose }: Prop
                 </p>
               )}
             </div>
+            <div data-cap="top" data-cap-label={`상위 ${Math.min(TOP, result.length)}종목`}>
             <p className="tr-sub">
               {sortName(filters.sort)} 순 상위 {Math.min(TOP, result.length)}종목
             </p>
@@ -102,6 +103,7 @@ export function ScreenShare({ result, filters, sectorName, asof, onClose }: Prop
                 ))}
               </tbody>
             </table>
+            </div>
             <p className="tr-foot">
               <span>같은 조건으로 직접 걸러 보기</span>
               <b>kosnas.com/kr/screener</b>
