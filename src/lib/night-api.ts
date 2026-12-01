@@ -187,6 +187,9 @@ async function loadRegular(code: string, ymd: string, kind: "close" | "open") {
   return regularFromMinutes(Array.isArray(rows) ? (rows as MinuteBar[]) : null, ymd, kind);
 }
 
+/** 종목이 늘면 그날 받아 둔 종가·시가 캐시를 새로 받게 캐시 키에 종목 목록을 넣는다 */
+const CODES_KEY = Object.keys(KRX_CODES).join(",");
+
 /** KRX 정규장 종가(15:30)는 야간 구간 시작(15:45)보다 15분 앞이다 */
 const KRX_CLOSE_LAG = 15 * MIN;
 
@@ -212,7 +215,7 @@ export function toKrxClose(i: NightInput, close: number | null | undefined, ref:
 async function stockClosesFor(cache: Cache | undefined, base: string, now: number, win: NightWindow) {
   if (now < win.start) return {};
   const ymd = kstYmd(win.start);
-  const key = new Request(new URL(`/api/night/stock-close-regular?${ymd}`, base).toString());
+  const key = new Request(new URL(`/api/night/stock-close-regular?${ymd}&${CODES_KEY}`, base).toString());
   const hit = await cache?.match(key).catch(() => undefined);
   if (hit) return (await hit.json()) as Record<string, number | null>;
   const entries = await Promise.all(Object.entries(KRX_CODES).map(async ([coin, code]) => [coin, await loadRegular(code, ymd, "close").catch(() => null)] as const));
@@ -244,7 +247,7 @@ async function openFor(cache: Cache | undefined, base: string, now: number, win:
 async function stockOpensFor(cache: Cache | undefined, base: string, now: number, win: NightWindow) {
   if (win.live || now < win.end) return {};
   const ymd = kstYmd(win.end);
-  const key = new Request(new URL(`/api/night/stock-open-regular?${ymd}`, base).toString());
+  const key = new Request(new URL(`/api/night/stock-open-regular?${ymd}&${CODES_KEY}`, base).toString());
   const hit = await cache?.match(key).catch(() => undefined);
   if (hit) return (await hit.json()) as Record<string, number | null>;
   const entries = await Promise.all(Object.entries(KRX_CODES).map(async ([coin, code]) => [coin, await loadRegular(code, ymd, "open").catch(() => null)] as const));
