@@ -1,6 +1,6 @@
 {
- "updated": "2026-10-21",
- "count": 1038,
+ "updated": "2026-12-01",
+ "count": 1037,
  "sources": {
   "SP500": {
    "name": "S&P 500",
@@ -28,8 +28,15 @@
    "source": "Vanguard VONE 보유 종목"
   }
  },
- "added": [],
- "removed": [],
+ "added": [
+  "MSGK",
+  "MSGR"
+ ],
+ "removed": [
+  "MSGS",
+  "QRVO",
+  "WBD"
+ ],
  "stocks": [
   {
    "symbol": "A",
@@ -4109,7 +4116,6 @@
    "symbol": "KVUE",
    "name": "Kenvue Inc.",
    "indexes": [
-    "SP500",
     "R1000"
    ]
   },
@@ -4839,8 +4845,15 @@
    ]
   },
   {
-   "symbol": "MSGS",
+   "symbol": "MSGK",
    "name": "Madison Square Garden Co. Class A",
+   "indexes": [
+    "R1000"
+   ]
+  },
+  {
+   "symbol": "MSGR",
+   "name": "MSG Rangers Corp.",
    "indexes": [
     "R1000"
    ]
@@ -5300,6 +5313,7 @@
    "symbol": "OKTA",
    "name": "Okta Inc.",
    "indexes": [
+    "SP500",
     "R1000"
    ]
   },
@@ -5873,13 +5887,6 @@
   {
    "symbol": "QNT",
    "name": "Quantinuum Inc. Class A",
-   "indexes": [
-    "R1000"
-   ]
-  },
-  {
-   "symbol": "QRVO",
-   "name": "Qorvo Inc.",
    "indexes": [
     "R1000"
    ]
@@ -7524,9 +7531,10 @@
   },
   {
    "symbol": "VYLR",
-   "name": "VYLOR INC",
+   "name": "Vylor Inc.",
    "indexes": [
-    "SP500"
+    "SP500",
+    "R1000"
    ]
   },
   {
@@ -7564,13 +7572,6 @@
    "name": "Waters Corp.",
    "indexes": [
     "SP500",
-    "R1000"
-   ]
-  },
-  {
-   "symbol": "WBD",
-   "name": "Warner Bros Discovery Inc.",
-   "indexes": [
     "R1000"
    ]
   },
