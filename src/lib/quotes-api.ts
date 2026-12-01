@@ -17,16 +17,6 @@ export const YAHOO: Record<string, string> = {
   GOLD: "GC=F",
   DXY: "DX-Y.NYB",
   KRW: "KRW=X",
-  SPCX: "SPCX",
-  AAPL: "AAPL",
-  MSFT: "MSFT",
-  GOOGL: "GOOGL",
-  AMZN: "AMZN",
-  META: "META",
-  AVGO: "AVGO",
-  COPPER: "HG=F",
-  NATGAS: "NG=F",
-  JPY: "JPY=X",
   US10Y: "^TNX",
 };
 

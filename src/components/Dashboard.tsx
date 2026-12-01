@@ -52,17 +52,18 @@ const TILES: Tile[] = [
   { id: "P-TSM", label: "TSMC", group: "미국 종목", kind: "hl", coin: "TSM", unit: "$", sub: XSUB, alias: "대만" },
   { id: "P-VIX", label: "VIX(변동성)", group: "미국 지수", kind: "hl", coin: "VIX", sub: XSUB, alias: "공포지수" },
   { id: "P-DXY", label: "달러 인덱스 · 24시간", group: "환율·금리", kind: "hl", coin: "DXY", sub: XSUB },
-  // 야후 시세로 직접 그리는 카드(미국 정규장·선물 거래 시간에만 움직인다)
-  { id: "SPCX", label: "스페이스X", group: "미국 종목", kind: "tv", symbol: "NASDAQ:SPCX", unit: "$", alias: "spacex 스페이스엑스 우주" },
-  { id: "AAPL", label: "애플", group: "미국 종목", kind: "tv", symbol: "NASDAQ:AAPL", unit: "$", alias: "apple" },
-  { id: "MSFT", label: "마이크로소프트", group: "미국 종목", kind: "tv", symbol: "NASDAQ:MSFT", unit: "$", alias: "microsoft ms" },
-  { id: "GOOGL", label: "알파벳(구글)", group: "미국 종목", kind: "tv", symbol: "NASDAQ:GOOGL", unit: "$", alias: "google" },
-  { id: "AMZN", label: "아마존", group: "미국 종목", kind: "tv", symbol: "NASDAQ:AMZN", unit: "$", alias: "amazon" },
-  { id: "META", label: "메타", group: "미국 종목", kind: "tv", symbol: "NASDAQ:META", unit: "$", alias: "페이스북 facebook" },
-  { id: "AVGO", label: "브로드컴", group: "미국 종목", kind: "tv", symbol: "NASDAQ:AVGO", unit: "$", alias: "broadcom" },
-  { id: "COPPER", label: "구리", group: "원자재", kind: "tv", symbol: "COMEX:HG1!", unit: "$", alias: "copper 전선" },
-  { id: "NATGAS", label: "천연가스", group: "원자재", kind: "tv", symbol: "NYMEX:NG1!", unit: "$", alias: "가스 lng" },
-  { id: "JPY", label: "엔/달러", group: "환율·금리", kind: "tv", symbol: "FX_IDC:USDJPY", alias: "엔화 일본 환율" },
+  { id: "HYUNDAI", label: "현대차", group: "국내", kind: "hl", coin: "HYUNDAI", unit: "₩", sub: "무기한선물 · 원화 환산", alias: "현대자동차 hyundai" },
+  { id: "P-SPCX", label: "스페이스X", group: "미국 종목", kind: "hl", coin: "SPCX", unit: "$", sub: XSUB, alias: "spacex 스페이스엑스 우주" },
+  { id: "P-AAPL", label: "애플", group: "미국 종목", kind: "hl", coin: "AAPL", unit: "$", sub: XSUB, alias: "apple" },
+  { id: "P-MSFT", label: "마이크로소프트", group: "미국 종목", kind: "hl", coin: "MSFT", unit: "$", sub: XSUB, alias: "microsoft ms" },
+  { id: "P-GOOGL", label: "알파벳(구글)", group: "미국 종목", kind: "hl", coin: "GOOGL", unit: "$", sub: XSUB, alias: "google" },
+  { id: "P-AMZN", label: "아마존", group: "미국 종목", kind: "hl", coin: "AMZN", unit: "$", sub: XSUB, alias: "amazon" },
+  { id: "P-META", label: "메타", group: "미국 종목", kind: "hl", coin: "META", unit: "$", sub: XSUB, alias: "페이스북 facebook" },
+  { id: "P-AVGO", label: "브로드컴", group: "미국 종목", kind: "hl", coin: "AVGO", unit: "$", sub: XSUB, alias: "broadcom" },
+  { id: "P-COPPER", label: "구리 · 24시간", group: "원자재", kind: "hl", coin: "COPPER", unit: "$", sub: XSUB, alias: "copper 전선" },
+  { id: "P-NATGAS", label: "천연가스 · 24시간", group: "원자재", kind: "hl", coin: "NATGAS", unit: "$", sub: XSUB, alias: "가스 lng" },
+  { id: "P-JPY", label: "엔/달러 · 24시간", group: "환율·금리", kind: "hl", coin: "JPY", sub: XSUB, alias: "엔화 일본 환율" },
+  // 야후 시세로 직접 그리는 카드(채권 시장 거래 시간에만 움직인다)
   { id: "US10Y", label: "미국 10년물 금리", group: "환율·금리", kind: "tv", symbol: "TVC:US10Y", digits: 3, pt: true, alias: "국채 금리 채권" },
 ];
 const BY_ID = new Map(TILES.map((t) => [t.id, t]));
@@ -209,16 +210,17 @@ const ICONS: Record<string, () => React.ReactElement> = {
   "P-TSM": () => <Badge t="TSM" bg="#c8102e" size={6.5} />,
   "P-VIX": () => <Badge t="VIX" bg="#4e5968" size={6.5} />,
   "P-DXY": () => <Badge t="$" bg="#2e7d32" size={11} />,
-  SPCX: () => <Badge t="X" bg="#111" size={11} />,
-  AAPL: () => <Badge t="A" bg="#555" size={11} />,
-  MSFT: () => <Badge t="MS" bg="#00a4ef" />,
-  GOOGL: () => <Badge t="G" bg="#4285f4" size={11} />,
-  AMZN: () => <Badge t="a" bg="#ff9900" size={11} />,
-  META: () => <Badge t="M" bg="#0866ff" size={11} />,
-  AVGO: () => <Badge t="AV" bg="#cc092f" />,
-  COPPER: () => <Badge t="Cu" bg="#b87333" />,
-  NATGAS: () => <Badge t="NG" bg="#1f6feb" />,
-  JPY: () => <Badge t="¥" bg="#bc002d" size={11} />,
+  HYUNDAI: () => <Badge t="H" bg="#002c5f" size={11} />,
+  "P-SPCX": () => <Badge t="X" bg="#111" size={11} />,
+  "P-AAPL": () => <Badge t="A" bg="#555" size={11} />,
+  "P-MSFT": () => <Badge t="MS" bg="#00a4ef" />,
+  "P-GOOGL": () => <Badge t="G" bg="#4285f4" size={11} />,
+  "P-AMZN": () => <Badge t="a" bg="#ff9900" size={11} />,
+  "P-META": () => <Badge t="M" bg="#0866ff" size={11} />,
+  "P-AVGO": () => <Badge t="AV" bg="#cc092f" />,
+  "P-COPPER": () => <Badge t="Cu" bg="#b87333" />,
+  "P-NATGAS": () => <Badge t="NG" bg="#1f6feb" />,
+  "P-JPY": () => <Badge t="¥" bg="#bc002d" size={11} />,
   US10Y: UsFlag,
 };
 
@@ -249,15 +251,16 @@ const LOGOS: Record<string, string> = {
   "P-MU": "micron-technology",
   "P-TSM": "taiwan-semiconductor",
   "P-DXY": "indices/u-s-dollar-index",
-  AAPL: "apple",
-  MSFT: "microsoft",
-  GOOGL: "alphabet",
-  AMZN: "amazon",
-  META: "meta-platforms",
-  AVGO: "broadcom",
-  COPPER: "metal/copper",
-  NATGAS: "natural-gas",
-  JPY: "country/JP",
+  HYUNDAI: "hyundai-motor",
+  "P-AAPL": "apple",
+  "P-MSFT": "microsoft",
+  "P-GOOGL": "alphabet",
+  "P-AMZN": "amazon",
+  "P-META": "meta-platforms",
+  "P-AVGO": "broadcom",
+  "P-COPPER": "metal/copper",
+  "P-NATGAS": "natural-gas",
+  "P-JPY": "country/JP",
   US10Y: "country/US",
 };
 
@@ -352,9 +355,6 @@ const QUOTE_SUB: Record<string, string> = {
   BRENT: "선물 · 전일 종가 대비",
   GOLD: "선물 · 전일 종가 대비",
   DXY: "지수 · 전일 종가 대비",
-  COPPER: "선물 · 전일 종가 대비",
-  NATGAS: "선물 · 전일 종가 대비",
-  JPY: "환율 · 1달러당 엔 · 전일 종가 대비",
   US10Y: "국채 금리 · 전일 대비",
 };
 
@@ -764,8 +764,8 @@ export function Dashboard({ d }: { d: NightData | null }) {
       <Fold small title="카드 안내" className="no-capture">
         <p>
           카드를 길게 누르거나(마우스는 끌어서) 원하는 자리로 옮길 수 있어요. 무기한선물 카드는 Hyperliquid(trade.xyz) 시세이고, 등락률은 카드 아래에 적힌
-          기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스는 그날 KRX 종가,
-          KR200은 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
+          기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스·현대차는 그날 KRX 종가,
+          KR200은 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
           카드 아래 &lsquo;주말 거래&rsquo;에 따로 적어요. 원/달러와 그 밖의 카드는 야후 파이낸스 시세(전일 종가 대비)이고, 받지 못하면 트레이딩뷰 위젯으로 보여 줍니다. 카드 배치는 이 브라우저에만 저장됩니다.
         </p>
       </Fold>
