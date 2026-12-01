@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30",
- "since": "2026-10-31",
+ "updated": "2026-12-01",
+ "since": "2026-11-01",
  "window": 30,
  "failed": [],
  "investors": [
@@ -637,241 +637,106 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-11-27",
+  "asof": "2026-11-30",
   "trades": [
    {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 224834530,
-    "value": 224834526
-   },
-   {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKK",
     "ticker": "ILMN",
     "name": "ILLUMINA INC",
     "kind": "sell",
-    "shares": 151391,
-    "value": 30337228
+    "shares": 93123,
+    "value": 19159203
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKK",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 233323,
-    "value": 19316812
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKF",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 11465452,
-    "value": 11465452
+    "shares": 10463838,
+    "value": 10463838
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKK",
-    "ticker": "BEAM",
-    "name": "BEAM THERAPEUTICS INC",
+    "ticker": "SPCX",
+    "name": "SPACE EXPLORATION TECHN-CL A",
     "kind": "buy",
-    "shares": 149336,
-    "value": 3558673
+    "shares": 70602,
+    "value": 9431697
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
+    "fund": "ARKK",
+    "ticker": "SHOP",
+    "name": "SHOPIFY INC - CLASS A",
+    "kind": "sell",
+    "shares": 39123,
+    "value": 5546790
+   },
+   {
+    "date": "2026-11-30",
     "fund": "ARKK",
     "ticker": "TWST",
     "name": "TWIST BIOSCIENCE CORP",
     "kind": "buy",
-    "shares": 29323,
-    "value": 3168979
+    "shares": 24872,
+    "value": 2732915
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
+    "fund": "ARKQ",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 2011210,
+    "value": 2011210
+   },
+   {
+    "date": "2026-11-30",
+    "fund": "ARKG",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 1592438,
+    "value": 1592438
+   },
+   {
+    "date": "2026-11-30",
     "fund": "ARKK",
     "ticker": "CRSP",
     "name": "CRISPR THERAPEUTICS AG",
     "kind": "buy",
-    "shares": 68806,
-    "value": 2928385
+    "shares": 35772,
+    "value": 1515644
    },
    {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 2778,
-    "value": 2756113
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 26557,
-    "value": 2198672
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "NTRA",
-    "name": "NATERA INC",
-    "kind": "buy",
-    "shares": 6894,
-    "value": 2077504
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 24660,
-    "value": 2041583
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 1725955,
-    "value": 1725955
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "RXRX",
-    "name": "RECURSION PHARMACEUTICALS-A",
-    "kind": "buy",
-    "shares": 452557,
-    "value": 1192488
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "BLSH",
-    "name": "BULLISH",
-    "kind": "sell",
-    "shares": 57503,
-    "value": 1129940
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 983,
-    "value": 1048049
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 12345,
-    "value": 1022043
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKG",
-    "ticker": "NTLA",
-    "name": "INTELLIA THERAPEUTICS INC",
-    "kind": "sell",
-    "shares": 78740,
-    "value": 811812
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "WGS",
-    "name": "GENEDX HOLDINGS CORP",
-    "kind": "buy",
-    "shares": 16920,
-    "value": 809644
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 9744,
-    "value": 806706
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 302216,
-    "value": 302216
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKG",
-    "ticker": "ARCT",
-    "name": "ARCTURUS THERAPEUTICS HOLDIN",
-    "kind": "buy",
-    "shares": 33679,
-    "value": 289980
-   },
-   {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKX",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 137502,
-    "value": 137502
+    "shares": 774651,
+    "value": 774652
    },
    {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKF",
-    "ticker": "SOLQ/U",
-    "name": "3IQ SOLANA STAKING ETF",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 15541,
-    "value": 90604
+    "shares": 113824,
+    "value": 113824
    },
    {
-    "date": "2026-11-27",
-    "fund": "ARKF",
-    "ticker": "ETHQ/U",
-    "name": "3IQ ETHER STAKING ETF",
-    "kind": "sell",
-    "shares": 12509,
-    "value": 81559
-   },
-   {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "fund": "ARKQ",
     "ticker": "BYDDY",
     "name": "BYD CO LTD-UNSPONSORED ADR",
     "kind": "sell",
-    "shares": 1118,
-    "value": 8520
-   },
-   {
-    "date": "2026-11-27",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "buy",
-    "shares": 4712,
-    "value": 4665
+    "shares": 296,
+    "value": 2232
    }
   ]
  }
