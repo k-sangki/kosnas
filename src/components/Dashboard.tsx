@@ -13,38 +13,58 @@ import type { Quote } from "@/lib/quotes-api";
  * 그 밖의 시세는 트레이딩뷰 위젯이 직접 보여 준다(값을 받거나 저장하지 않는다).
  * 어떤 카드를 어떤 순서로 볼지는 이 브라우저에만 저장한다.
  */
-type Tile = { id: string; label: string } & ({ kind: "hl"; coin: string; sub: string; unit?: "₩" | "$" } | { kind: "tv"; symbol: string; unit?: "$"; digits?: number });
+/** 카드 넣기 목록에서 묶는 분류 */
+const GROUPS = ["국내", "미국 지수", "미국 종목", "원자재", "환율·금리", "코인"] as const;
+type Group = (typeof GROUPS)[number];
+
+type Tile = { id: string; label: string; group: Group; /** 검색에 함께 쓰는 다른 이름 */ alias?: string } & (
+  | { kind: "hl"; coin: string; sub: string; unit?: "₩" | "$" }
+  | { kind: "tv"; symbol: string; unit?: "$"; digits?: number; /** 금리처럼 % 값이라 등락을 %p로 */ pt?: boolean }
+);
 
 const XSUB = "무기한선물 · 주말에도 거래";
 
 const TILES: Tile[] = [
-  { id: "SMSN", label: "삼성전자", kind: "hl", coin: "SMSN", unit: "₩", sub: "무기한선물 · 원화 환산" },
-  { id: "SKHX", label: "SK하이닉스", kind: "hl", coin: "SKHX", unit: "₩", sub: "무기한선물 · 원화 환산" },
-  { id: "EWY", label: "EWY(한국 ETF)", kind: "hl", coin: "EWY", unit: "$", sub: "무기한선물 · 달러" },
-  { id: "XYZ100", label: "나스닥 100 선물", kind: "hl", coin: "XYZ100", sub: "무기한선물 · 포인트" },
-  { id: "SP500", label: "S&P 500 선물", kind: "hl", coin: "SP500", sub: "무기한선물 · 포인트" },
-  { id: "KRW", label: "원/달러", kind: "hl", coin: "KRW", unit: "₩", sub: "무기한선물" },
-  { id: "USO", label: "유가(USO)", kind: "tv", symbol: "AMEX:USO", unit: "$" },
-  { id: "QQQ", label: "QQQ", kind: "tv", symbol: "NASDAQ:QQQ", unit: "$" },
-  { id: "KR200", label: "KR200", kind: "hl", coin: "KR200", sub: "코스피200 무기한선물 · 포인트" },
-  { id: "WTI", label: "서부텍사스유(WTI)", kind: "tv", symbol: "TVC:USOIL", unit: "$" },
-  { id: "BRENT", label: "브렌트유", kind: "tv", symbol: "TVC:UKOIL", unit: "$" },
-  { id: "SPY", label: "SPY", kind: "tv", symbol: "AMEX:SPY", unit: "$" },
-  { id: "SOXX", label: "반도체(SOXX)", kind: "tv", symbol: "NASDAQ:SOXX", unit: "$" },
-  { id: "GOLD", label: "금", kind: "tv", symbol: "TVC:GOLD", unit: "$" },
-  { id: "DXY", label: "달러 인덱스", kind: "tv", symbol: "TVC:DXY", digits: 3 },
-  { id: "BTC", label: "비트코인", kind: "hl", coin: "BTC", unit: "$", sub: XSUB },
+  { id: "SMSN", label: "삼성전자", group: "국내", kind: "hl", coin: "SMSN", unit: "₩", sub: "무기한선물 · 원화 환산" },
+  { id: "SKHX", label: "SK하이닉스", group: "국내", kind: "hl", coin: "SKHX", unit: "₩", sub: "무기한선물 · 원화 환산", alias: "하이닉스" },
+  { id: "EWY", label: "EWY(한국 ETF)", group: "국내", kind: "hl", coin: "EWY", unit: "$", sub: "무기한선물 · 달러" },
+  { id: "XYZ100", label: "나스닥 100 선물", group: "미국 지수", kind: "hl", coin: "XYZ100", sub: "무기한선물 · 포인트", alias: "nasdaq" },
+  { id: "SP500", label: "S&P 500 선물", group: "미국 지수", kind: "hl", coin: "SP500", sub: "무기한선물 · 포인트", alias: "에스앤피" },
+  { id: "KRW", label: "원/달러", group: "환율·금리", kind: "hl", coin: "KRW", unit: "₩", sub: "무기한선물", alias: "환율 달러" },
+  { id: "USO", label: "유가(USO)", group: "원자재", kind: "tv", symbol: "AMEX:USO", unit: "$", alias: "원유" },
+  { id: "QQQ", label: "QQQ", group: "미국 지수", kind: "tv", symbol: "NASDAQ:QQQ", unit: "$", alias: "나스닥" },
+  { id: "KR200", label: "KR200", group: "국내", kind: "hl", coin: "KR200", sub: "코스피200 무기한선물 · 포인트", alias: "코스피 야간선물" },
+  { id: "WTI", label: "서부텍사스유(WTI)", group: "원자재", kind: "tv", symbol: "TVC:USOIL", unit: "$", alias: "유가 원유" },
+  { id: "BRENT", label: "브렌트유", group: "원자재", kind: "tv", symbol: "TVC:UKOIL", unit: "$", alias: "유가 원유" },
+  { id: "SPY", label: "SPY", group: "미국 지수", kind: "tv", symbol: "AMEX:SPY", unit: "$", alias: "s&p 에스앤피" },
+  { id: "SOXX", label: "반도체(SOXX)", group: "미국 지수", kind: "tv", symbol: "NASDAQ:SOXX", unit: "$", alias: "필라델피아" },
+  { id: "GOLD", label: "금", group: "원자재", kind: "tv", symbol: "TVC:GOLD", unit: "$", alias: "gold" },
+  { id: "DXY", label: "달러 인덱스", group: "환율·금리", kind: "tv", symbol: "TVC:DXY", digits: 3 },
+  { id: "BTC", label: "비트코인", group: "코인", kind: "hl", coin: "BTC", unit: "$", sub: XSUB, alias: "bitcoin 코인" },
   // 주말·새벽에도 거래되는 무기한선물. 등락 기준은 REF_RULES(전일 정산·미국 마감, 비트코인 09:00)
-  { id: "P-CL", label: "유가(WTI) · 24시간", kind: "hl", coin: "CL", unit: "$", sub: XSUB },
-  { id: "P-BRENT", label: "브렌트유 · 24시간", kind: "hl", coin: "BRENTOIL", unit: "$", sub: XSUB },
-  { id: "P-GOLD", label: "금 · 24시간", kind: "hl", coin: "GOLD", unit: "$", sub: XSUB },
-  { id: "P-SILVER", label: "은 · 24시간", kind: "hl", coin: "SILVER", unit: "$", sub: XSUB },
-  { id: "P-NVDA", label: "엔비디아", kind: "hl", coin: "NVDA", unit: "$", sub: XSUB },
-  { id: "P-TSLA", label: "테슬라", kind: "hl", coin: "TSLA", unit: "$", sub: XSUB },
-  { id: "P-MU", label: "마이크론", kind: "hl", coin: "MU", unit: "$", sub: XSUB },
-  { id: "P-TSM", label: "TSMC", kind: "hl", coin: "TSM", unit: "$", sub: XSUB },
-  { id: "P-VIX", label: "VIX(변동성)", kind: "hl", coin: "VIX", sub: XSUB },
-  { id: "P-DXY", label: "달러 인덱스 · 24시간", kind: "hl", coin: "DXY", sub: XSUB },
+  { id: "P-CL", label: "유가(WTI) · 24시간", group: "원자재", kind: "hl", coin: "CL", unit: "$", sub: XSUB, alias: "원유 서부텍사스유" },
+  { id: "P-BRENT", label: "브렌트유 · 24시간", group: "원자재", kind: "hl", coin: "BRENTOIL", unit: "$", sub: XSUB, alias: "유가 원유" },
+  { id: "P-GOLD", label: "금 · 24시간", group: "원자재", kind: "hl", coin: "GOLD", unit: "$", sub: XSUB },
+  { id: "P-SILVER", label: "은 · 24시간", group: "원자재", kind: "hl", coin: "SILVER", unit: "$", sub: XSUB },
+  { id: "P-NVDA", label: "엔비디아", group: "미국 종목", kind: "hl", coin: "NVDA", unit: "$", sub: XSUB },
+  { id: "P-TSLA", label: "테슬라", group: "미국 종목", kind: "hl", coin: "TSLA", unit: "$", sub: XSUB },
+  { id: "P-MU", label: "마이크론", group: "미국 종목", kind: "hl", coin: "MU", unit: "$", sub: XSUB },
+  { id: "P-TSM", label: "TSMC", group: "미국 종목", kind: "hl", coin: "TSM", unit: "$", sub: XSUB, alias: "대만" },
+  { id: "P-VIX", label: "VIX(변동성)", group: "미국 지수", kind: "hl", coin: "VIX", sub: XSUB, alias: "공포지수" },
+  { id: "P-DXY", label: "달러 인덱스 · 24시간", group: "환율·금리", kind: "hl", coin: "DXY", sub: XSUB },
+  { id: "HYUNDAI", label: "현대차", group: "국내", kind: "hl", coin: "HYUNDAI", unit: "₩", sub: "무기한선물 · 원화 환산", alias: "현대자동차 hyundai" },
+  { id: "P-SPCX", label: "스페이스X", group: "미국 종목", kind: "hl", coin: "SPCX", unit: "$", sub: XSUB, alias: "spacex 스페이스엑스 우주" },
+  { id: "P-AAPL", label: "애플", group: "미국 종목", kind: "hl", coin: "AAPL", unit: "$", sub: XSUB, alias: "apple" },
+  { id: "P-MSFT", label: "마이크로소프트", group: "미국 종목", kind: "hl", coin: "MSFT", unit: "$", sub: XSUB, alias: "microsoft ms" },
+  { id: "P-GOOGL", label: "알파벳(구글)", group: "미국 종목", kind: "hl", coin: "GOOGL", unit: "$", sub: XSUB, alias: "google" },
+  { id: "P-AMZN", label: "아마존", group: "미국 종목", kind: "hl", coin: "AMZN", unit: "$", sub: XSUB, alias: "amazon" },
+  { id: "P-META", label: "메타", group: "미국 종목", kind: "hl", coin: "META", unit: "$", sub: XSUB, alias: "페이스북 facebook" },
+  { id: "P-AVGO", label: "브로드컴", group: "미국 종목", kind: "hl", coin: "AVGO", unit: "$", sub: XSUB, alias: "broadcom" },
+  { id: "P-COPPER", label: "구리 · 24시간", group: "원자재", kind: "hl", coin: "COPPER", unit: "$", sub: XSUB, alias: "copper 전선" },
+  { id: "P-NATGAS", label: "천연가스 · 24시간", group: "원자재", kind: "hl", coin: "NATGAS", unit: "$", sub: XSUB, alias: "가스 lng" },
+  { id: "P-JPY", label: "엔/달러 · 24시간", group: "환율·금리", kind: "hl", coin: "JPY", sub: XSUB, alias: "엔화 일본 환율" },
+  // 야후 시세로 직접 그리는 카드(채권 시장 거래 시간에만 움직인다)
+  { id: "US10Y", label: "미국 10년물 금리", group: "환율·금리", kind: "tv", symbol: "TVC:US10Y", digits: 3, pt: true, alias: "국채 금리 채권" },
 ];
 const BY_ID = new Map(TILES.map((t) => [t.id, t]));
 const DEFAULT = ["SMSN", "SKHX", "XYZ100", "P-CL", "BTC"];
@@ -190,6 +210,18 @@ const ICONS: Record<string, () => React.ReactElement> = {
   "P-TSM": () => <Badge t="TSM" bg="#c8102e" size={6.5} />,
   "P-VIX": () => <Badge t="VIX" bg="#4e5968" size={6.5} />,
   "P-DXY": () => <Badge t="$" bg="#2e7d32" size={11} />,
+  HYUNDAI: () => <Badge t="H" bg="#002c5f" size={11} />,
+  "P-SPCX": () => <Badge t="X" bg="#111" size={11} />,
+  "P-AAPL": () => <Badge t="A" bg="#555" size={11} />,
+  "P-MSFT": () => <Badge t="MS" bg="#00a4ef" />,
+  "P-GOOGL": () => <Badge t="G" bg="#4285f4" size={11} />,
+  "P-AMZN": () => <Badge t="a" bg="#ff9900" size={11} />,
+  "P-META": () => <Badge t="M" bg="#0866ff" size={11} />,
+  "P-AVGO": () => <Badge t="AV" bg="#cc092f" />,
+  "P-COPPER": () => <Badge t="Cu" bg="#b87333" />,
+  "P-NATGAS": () => <Badge t="NG" bg="#1f6feb" />,
+  "P-JPY": () => <Badge t="¥" bg="#bc002d" size={11} />,
+  US10Y: UsFlag,
 };
 
 /** 트레이딩뷰 심볼 로고(파일 이름). 못 불러오면 위의 직접 그린 아이콘을 쓴다 */
@@ -219,6 +251,17 @@ const LOGOS: Record<string, string> = {
   "P-MU": "micron-technology",
   "P-TSM": "taiwan-semiconductor",
   "P-DXY": "indices/u-s-dollar-index",
+  HYUNDAI: "hyundai-motor",
+  "P-AAPL": "apple",
+  "P-MSFT": "microsoft",
+  "P-GOOGL": "alphabet",
+  "P-AMZN": "amazon",
+  "P-META": "meta-platforms",
+  "P-AVGO": "broadcom",
+  "P-COPPER": "metal/copper",
+  "P-NATGAS": "natural-gas",
+  "P-JPY": "country/JP",
+  US10Y: "country/US",
 };
 
 function Icon({ id }: { id: string }) {
@@ -286,17 +329,19 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
 }
 
 /** 야후 시세로 직접 그리는 카드(상승 빨강·하락 파랑). 시세를 못 받으면 트레이딩뷰 위젯으로 되돌린다 */
-function QuoteBody({ q, unit, digits = 2, sub }: { q: Quote; unit?: "₩" | "$"; digits?: number; sub: string }) {
-  const chg = (q.price / q.prev - 1) * 100;
+function QuoteBody({ q, unit, digits = 2, pt, sub }: { q: Quote; unit?: "₩" | "$"; digits?: number; pt?: boolean; sub: string }) {
+  // 금리는 % 값이라 등락을 %p(차이)로 보인다
+  const chg = pt ? q.price - q.prev : (q.price / q.prev - 1) * 100;
   return (
     <>
       <div className="tile-body">
         <p className="tile-price">
           {unit && <span className="tile-unit">{unit}</span>}
           {fmt(q.price, digits)}
+          {pt && <span className="tile-word">%</span>}
           {unit && <span className="tile-word">{unit === "₩" ? "원" : "달러"}</span>}
         </p>
-        <p className={`tile-chg ${tone(chg)}`}>{`${chg > 0 ? "+" : ""}${fmt(chg)}%`}</p>
+        <p className={`tile-chg ${tone(chg)}`}>{`${chg > 0 ? "+" : ""}${fmt(chg, pt ? 3 : 2)}${pt ? "%p" : "%"}`}</p>
         {q.spark.length > 1 && <Spark v={q.spark} t={q.sparkT} base={q.prev} />}
       </div>
       <p className="tile-sub">{sub}</p>
@@ -310,6 +355,7 @@ const QUOTE_SUB: Record<string, string> = {
   BRENT: "선물 · 전일 종가 대비",
   GOLD: "선물 · 전일 종가 대비",
   DXY: "지수 · 전일 종가 대비",
+  US10Y: "국채 금리 · 전일 대비",
 };
 
 /** /api/quotes 를 1분마다(보이는 동안) 다시 읽는다 */
@@ -559,6 +605,68 @@ function useDrag(ids: string[], grid: React.RefObject<HTMLDivElement | null>) {
   return { list, held, props, dragged };
 }
 
+/** 검색용으로 낮춘 글자(띄어쓰기·기호 무시) */
+const norm = (v: string) => v.toLowerCase().replace(/[\s·()/.&-]/g, "");
+
+/**
+ * 카드 넣기 목록. 카드가 많아져 한 줄로 길게 늘어놓지 않고 위에 검색 칸과 분류 버튼을 두고,
+ * 목록은 분류 제목 아래로 묶는다. 시트 높이는 고정이라 분류를 바꿔도 출렁이지 않는다.
+ */
+function Picker({ rest, onPick }: { rest: Tile[]; onPick: (id: string) => void }) {
+  const [q, setQ] = useState("");
+  const [g, setG] = useState<Group | null>(null);
+  const k = norm(q);
+  const shown = rest.filter(
+    (t) => (!g || t.group === g) && (!k || norm(`${t.label} ${t.id} ${t.kind === "hl" ? t.coin : t.symbol} ${t.alias ?? ""}`).includes(k)),
+  );
+  const groups = GROUPS.filter((x) => rest.some((t) => t.group === x));
+  return (
+    <>
+      <input
+        type="search"
+        className="picker-search"
+        placeholder="이름으로 찾기 (예: 스페이스X, 구리, 금리)"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        aria-label="카드 찾기"
+      />
+      <div className="picker-tabs" role="tablist" aria-label="분류">
+        <button type="button" role="tab" aria-selected={!g} onClick={() => setG(null)}>
+          전체 <span>{rest.length}</span>
+        </button>
+        {groups.map((x) => (
+          <button key={x} type="button" role="tab" aria-selected={g === x} onClick={() => setG(g === x ? null : x)}>
+            {x} <span>{rest.filter((t) => t.group === x).length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="picker-list">
+        {shown.length === 0 && <p className="muted picker-empty">찾는 카드가 없어요.</p>}
+        {GROUPS.map((x) => {
+          const list = shown.filter((t) => t.group === x);
+          if (!list.length) return null;
+          return (
+            <section key={x}>
+              <h4>{x}</h4>
+              <ul>
+                {list.map((t) => (
+                  <li key={t.id}>
+                    <button type="button" onClick={() => onPick(t.id)}>
+                      <Icon id={t.id} />
+                      <span>{t.label}</span>
+                      <span className="muted">{t.kind === "hl" ? t.sub : "거래 시간에만 움직임"}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
 export function Dashboard({ d }: { d: NightData | null }) {
   const ids = useIds();
   const [edit, setEdit] = useState(false);
@@ -604,7 +712,7 @@ export function Dashboard({ d }: { d: NightData | null }) {
                 {t.label}
               </h3>
               {quotes[id] ? (
-                <QuoteBody q={quotes[id]} unit={t.unit} digits={t.kind === "tv" ? t.digits : undefined} sub={QUOTE_SUB[id] ?? "미국 정규장 · 전일 종가 대비"} />
+                <QuoteBody q={quotes[id]} unit={t.unit} digits={t.kind === "tv" ? t.digits : undefined} pt={t.kind === "tv" && t.pt} sub={QUOTE_SUB[id] ?? "미국 정규장 · 전일 종가 대비"} />
               ) : t.kind === "hl" ? (
                 <HlBody t={t} d={d} />
               ) : (
@@ -635,23 +743,13 @@ export function Dashboard({ d }: { d: NightData | null }) {
                 ×
               </button>
             </div>
-            <ul>
-              {rest.map((t) => (
-                <li key={t.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      save([...ids, t.id]);
-                      setPicking(false);
-                    }}
-                  >
-                    <Icon id={t.id} />
-                    <span>{t.label}</span>
-                    <span className="muted">{t.kind === "hl" ? t.sub : "미국 시세"}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <Picker
+              rest={rest}
+              onPick={(id) => {
+                save([...ids, id]);
+                setPicking(false);
+              }}
+            />
           </div>
         </div>
       )}
@@ -666,8 +764,8 @@ export function Dashboard({ d }: { d: NightData | null }) {
       <Fold small title="카드 안내" className="no-capture">
         <p>
           카드를 길게 누르거나(마우스는 끌어서) 원하는 자리로 옮길 수 있어요. 무기한선물 카드는 Hyperliquid(trade.xyz) 시세이고, 등락률은 카드 아래에 적힌
-          기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스는 그날 KRX 종가,
-          KR200은 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
+          기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스·현대차는 그날 KRX 종가,
+          KR200은 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
           카드 아래 &lsquo;주말 거래&rsquo;에 따로 적어요. 원/달러와 그 밖의 카드는 야후 파이낸스 시세(전일 종가 대비)이고, 받지 못하면 트레이딩뷰 위젯으로 보여 줍니다. 카드 배치는 이 브라우저에만 저장됩니다.
         </p>
       </Fold>

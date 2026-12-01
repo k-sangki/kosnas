@@ -31,7 +31,7 @@ const DAY = 86_400_000;
 
 /** 화면에 같이 보여 줄 해외 무기한선물. 이름은 trade.xyz 종목 이름이다. */
 /** 원화 환산 카드의 KRX 종목 코드(등락률을 그날 KRX 종가 대비로 센다) */
-export const KRX_CODES: Record<string, string> = { SMSN: "005930", SKHX: "000660" };
+export const KRX_CODES: Record<string, string> = { SMSN: "005930", SKHX: "000660", HYUNDAI: "005380" };
 
 export const INPUTS = [
   { coin: "EWY", label: "EWY(한국 ETF)", unit: "$" },
@@ -41,6 +41,7 @@ export const INPUTS = [
   { coin: "KRW", label: "원/달러", unit: "₩" },
   { coin: "SMSN", label: "삼성전자", unit: "$", krw: true },
   { coin: "SKHX", label: "SK하이닉스", unit: "$", krw: true },
+  { coin: "HYUNDAI", label: "현대차", unit: "$", krw: true },
 ] as const;
 
 export type Candle = { t: number; c: number };
@@ -341,7 +342,28 @@ export function windowSpark(win: NightWindow, at: number, mid: readonly (readonl
 }
 
 /** 대시보드에 넣을 수 있는 그 밖의 trade.xyz 무기한선물. 가격은 이미 받는 시세 목록에서 꺼내고, 24시간 선 차트용 15분봉은 5분에 한 번만 받는다 */
-export const EXTRA_COINS = ["CL", "BRENTOIL", "GOLD", "SILVER", "NVDA", "TSLA", "MU", "TSM", "VIX", "DXY"] as const;
+export const EXTRA_COINS = [
+  "CL",
+  "BRENTOIL",
+  "GOLD",
+  "SILVER",
+  "COPPER",
+  "NATGAS",
+  "NVDA",
+  "TSLA",
+  "MU",
+  "TSM",
+  "SPCX",
+  "AAPL",
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "AVGO",
+  "VIX",
+  "DXY",
+  "JPY",
+] as const;
 
 type Ctx = { markPx?: string; oraclePx?: string; prevDayPx?: string };
 
@@ -368,12 +390,24 @@ export const REF_RULES: Record<string, RefRule> = {
   TSLA: US_CLOSE,
   MU: US_CLOSE,
   TSM: US_CLOSE,
+  SPCX: US_CLOSE,
+  AAPL: US_CLOSE,
+  MSFT: US_CLOSE,
+  GOOGL: US_CLOSE,
+  AMZN: US_CLOSE,
+  META: US_CLOSE,
+  AVGO: US_CLOSE,
   VIX: { tz: "ny", h: 16, m: 15, label: "전일 미국 마감 대비" },
   // CME 원유 정산 14:30, 금·은 13:30(뉴욕). 브렌트(ICE, 런던 19:30)도 14:30으로 둔다
   CL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
   BRENTOIL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
   GOLD: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비" },
   SILVER: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비" },
+  // CME 구리 13:00, 천연가스 14:30(뉴욕)
+  COPPER: { tz: "ny", h: 13, m: 0, label: "전일 정산 대비" },
+  NATGAS: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
+  // 엔/달러는 외환시장 하루 마감(뉴욕 17:00)
+  JPY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
   DXY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
   // 업비트·토스 코인은 매일 09:00(KST) 기준
   BTC: { tz: "kst", h: 9, m: 0, label: "오늘 09:00 대비" },
@@ -419,7 +453,7 @@ export function usWeekend(now: number) {
 }
 
 /** 주말에 금요일 하루 등락으로 보여 줄 미국 지수·종목 무기한선물 */
-export const US_WEEKEND_COINS = ["XYZ100", "SP500", "EWY", "NVDA", "TSLA", "MU", "TSM", "VIX"] as const;
+export const US_WEEKEND_COINS = ["XYZ100", "SP500", "EWY", "NVDA", "TSLA", "MU", "TSM", "SPCX", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AVGO", "VIX"] as const;
 
 /** 금요일 미국 마감(close)과 그 전 거래일 마감(prev). 주말 거래는 얇은 무기한선물만 움직여 국내 앱(토스 등)은 금요일 하루 등락을 보여 준다 */
 export type FridayRef = { close: number; prev: number; at: number };
@@ -432,7 +466,7 @@ export function fridayRef(now: number, r: RefRule, cs: readonly Candle[]): Frida
 }
 
 /** 주말에 금요일 마감 대비로 보여 줄 원자재(WTI·브렌트·금·은) */
-export const WEEKEND_COINS = ["CL", "BRENTOIL", "GOLD", "SILVER"] as const;
+export const WEEKEND_COINS = ["CL", "BRENTOIL", "GOLD", "SILVER", "COPPER", "NATGAS"] as const;
 
 /** 그 금요일(KST 자정) 미국 동부 17:00 = CME 원유·금 선물의 주간 마감. 서머타임이면 21:00Z, 아니면 22:00Z */
 export function cmeFridayClose(friday: number) {

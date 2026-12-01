@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { nightGET } from "../src/lib/night-api";
 import type { NightData } from "../src/lib/night";
+import { KRX_CODES } from "../src/lib/night";
 import { rowFrom, stockRowsFrom, summarize, summarizeStocks, type RecordRow, type StockRow } from "../src/lib/night-record";
 
 /**
@@ -41,7 +42,7 @@ export class NightRecord extends DurableObject {
   /** 오늘 KOSPI200 줄과 종목 두 줄이 모두 있는지 */
   private complete(today: string) {
     const stocks = this.ctx.storage.sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM stock_rec WHERE day = ?`, today).one().n;
-    return this.rows()[0]?.day === today && stocks >= 2;
+    return this.rows()[0]?.day === today && stocks >= Object.keys(KRX_CODES).length;
   }
 
   /** 장중이고 오늘 줄이 없으면 /api/night 를 읽어 채운다(5분에 한 번까지) */

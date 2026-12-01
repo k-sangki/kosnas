@@ -17,6 +17,7 @@ export const YAHOO: Record<string, string> = {
   GOLD: "GC=F",
   DXY: "DX-Y.NYB",
   KRW: "KRW=X",
+  US10Y: "^TNX",
 };
 
 export type Quote = {
