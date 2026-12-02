@@ -43,7 +43,7 @@ export const FOMO_VISIBLE = false;
 /** 국장 FOMO 지수 추정(collector/fomo.py). 공포·탐욕과 같은 칸, 이름만 다르다 */
 export type FomoSummary = Omit<FgSummary, "live"> & { gate: number };
 
-const FOMO_NAMES = ["불구경", "솔깃", "들썩", "복통", "벼락거지"];
+const FOMO_NAMES = ["팝콘", "솔깃", "들썩", "복통", "벼거"];
 
 export function fomoBandName(v: number): string {
   return FOMO_NAMES[BANDS.indexOf(bandOf(v))];
