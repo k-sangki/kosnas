@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:44+09:00",
+ "updated": "2026-12-03T02:35+09:00",
  "kr": {
   "all": {
    "date": "2026-12-02",
@@ -158,23 +158,22 @@
  },
  "us": {
   "all": {
-   "date": "2026-12-01",
-   "live": false,
-   "score": 24,
-   "prev": 21,
-   "week": 15,
+   "date": "2026-12-02",
+   "live": true,
+   "score": 28,
+   "prev": 24,
+   "week": 16,
    "month": 27,
    "parts": {
     "momentum": 11,
-    "high52": 72,
-    "rsi": 49,
-    "volatility": 27,
-    "safe": 29,
-    "breadth20": 56,
-    "breadth125": 21
+    "high52": 73,
+    "rsi": 50,
+    "volatility": 31,
+    "safe": 25,
+    "breadth20": 73,
+    "breadth125": 27
    },
    "hist": [
-    40,
     32,
     24,
     36,
@@ -233,25 +232,25 @@
     16,
     21,
     21,
-    24
+    24,
+    28
    ]
   },
   "semi": {
-   "date": "2026-12-01",
-   "live": false,
-   "score": 25,
-   "prev": 19,
-   "week": 18,
-   "month": 22,
+   "date": "2026-12-02",
+   "live": true,
+   "score": 22,
+   "prev": 25,
+   "week": 14,
+   "month": 21,
    "parts": {
     "momentum": 6,
-    "high52": 40,
-    "rsi": 49,
+    "high52": 38,
+    "rsi": 47,
     "volatility": 1,
-    "safe": 32
+    "safe": 19
    },
    "hist": [
-    47,
     48,
     43,
     45,
@@ -310,7 +309,8 @@
     13,
     16,
     19,
-    25
+    25,
+    22
    ]
   }
  }
