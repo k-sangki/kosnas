@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T17:14+09:00",
+ "updated": "2026-12-02T20:58+09:00",
  "rows": [
   {
    "d": "2026-11-19",
@@ -561,39 +561,39 @@
   },
   {
    "d": "2026-12-18",
-   "t": "07:00",
-   "c": "United Kingdom",
-   "n": "BoE Interest Rate Decision",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 1-Year Inflation Expectations",
    "a": "",
    "f": "",
-   "p": "4.00%"
+   "p": "3.7%"
   },
   {
    "d": "2026-12-18",
-   "t": "08:15",
-   "c": "Euro Zone",
-   "n": "Deposit Facility Rate",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 5-Year Inflation Expectations",
    "a": "",
    "f": "",
-   "p": "2.50%"
+   "p": "3.3%"
   },
   {
    "d": "2026-12-18",
-   "t": "08:15",
-   "c": "Euro Zone",
-   "n": "ECB Interest Rate Decision",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Expectations",
    "a": "",
    "f": "",
-   "p": "2.65%"
+   "p": "52.9"
   },
   {
    "d": "2026-12-18",
-   "t": "22:00",
-   "c": "Japan",
-   "n": "BoJ Interest Rate Decision",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Sentiment",
    "a": "",
    "f": "",
-   "p": "1.25%"
+   "p": "51.5"
   },
   {
    "d": "2026-12-19",
@@ -675,7 +675,7 @@
    "n": 7,
    "a": 1.43,
    "s": 11.01,
-   "ly": null,
+   "ly": 0.11,
    "src": "yahoo",
    "ra": 14547000000,
    "na": 1788000000,
@@ -696,7 +696,7 @@
    "n": 8,
    "a": 9.45,
    "s": 43.46,
-   "ly": null,
+   "ly": 2.28,
    "src": "yahoo",
    "ra": 54937000000,
    "na": 5673000000,
@@ -730,7 +730,7 @@
    "n": 12,
    "a": 1.11,
    "s": 0.82,
-   "ly": null,
+   "ly": 2.2,
    "src": "yahoo",
    "ra": 3155200000,
    "na": 693100000,
@@ -780,7 +780,7 @@
    "n": 13,
    "a": null,
    "s": null,
-   "ly": 2.66,
+   "ly": 2.19,
    "rf": 11462939140,
    "gf": 12344668100,
    "rly": 10259000000.0,
@@ -797,7 +797,7 @@
    "n": 11,
    "a": null,
    "s": null,
-   "ly": -0.84,
+   "ly": -0.87,
    "rf": 1654470430,
    "gf": 1721433800,
    "rly": 1212909000.0,
@@ -827,7 +827,7 @@
    "n": 10,
    "a": null,
    "s": null,
-   "ly": 1.61,
+   "ly": 1.74,
    "rf": 34906205760,
    "gf": 36988658030,
    "rly": 18015000000.0,
@@ -883,7 +883,7 @@
    "n": 10,
    "a": null,
    "s": null,
-   "ly": 1.95,
+   "ly": 2.1,
    "rf": 21325430780,
    "gf": 23366715390,
    "rly": 16058000000.0,
