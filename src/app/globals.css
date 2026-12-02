@@ -4982,6 +4982,17 @@ body:has(.tabbar) .toast {
 .fg-t-g {
   color: var(--up);
 }
+.fg-fomo {
+  margin-top: 8px;
+}
+.fg-fomo .fg-gauge {
+  width: 20%;
+}
+.fg-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
 .fg-sub {
   font-size: 11px;
   color: var(--muted);
