@@ -4984,9 +4984,79 @@ body:has(.tabbar) .toast {
 }
 .fg-fomo {
   margin-top: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
 }
-.fg-fomo .fg-gauge {
-  width: 20%;
+.fg-fomo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+}
+.fomo-path {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fomo-band {
+  fill: var(--card);
+}
+.fomo-band.alt {
+  fill: var(--chip);
+}
+.fomo-band.on.fg-xf,
+.fomo-band.on.fg-f {
+  fill: var(--down-soft);
+}
+.fomo-band.on.fg-n {
+  fill: var(--line);
+}
+.fomo-band.on.fg-g,
+.fomo-band.on.fg-xg {
+  fill: var(--up-soft);
+}
+.fomo-lab {
+  font-size: 10px;
+  fill: var(--muted);
+}
+.fomo-lab.on {
+  font-weight: 700;
+}
+.fomo-lab.on.fg-t-xf,
+.fomo-lab.on.fg-t-f {
+  fill: var(--down);
+}
+.fomo-lab.on.fg-t-xg,
+.fomo-lab.on.fg-t-g {
+  fill: var(--up);
+}
+.fomo-lab.on.fg-t-n {
+  fill: var(--ink);
+}
+.fomo-line {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.fomo-dot {
+  stroke: var(--card);
+  stroke-width: 1.5;
+  fill: var(--ink);
+}
+.fomo-dot.fg-xf,
+.fomo-dot.fg-f {
+  fill: var(--down);
+}
+.fomo-dot.fg-g,
+.fomo-dot.fg-xg {
+  fill: var(--up);
+}
+.fomo-axis {
+  font-size: 9px;
+  fill: var(--muted);
 }
 .fg-parts {
   display: flex;

@@ -138,8 +138,7 @@ function Fomo({ s }: { s: FomoSummary }) {
   const md = `${Number(s.date.slice(5, 7))}/${Number(s.date.slice(8, 10))}`;
   return (
     <div className="fg-panel fg-fomo">
-      <Gauge s={s} label="국장" what="FOMO 추정" name={name} />
-      <div className="fg-text">
+      <div className="fg-fomo-top">
         <span className="fg-val">
           <b className="fg-mkt">국장 FOMO</b>{" "}
           <b className={`fg-num fg-t-${band.tone}`}>{s.score}</b>{" "}
@@ -153,16 +152,80 @@ function Fomo({ s }: { s: FomoSummary }) {
           </b>{" "}
           · {md} 마감
         </span>
-        <span className="fg-sub fg-parts">
-          {FOMO_PARTS.map(([k, n]) => (
-            <span key={k}>
-              {n} {s.parts[k] ?? "−"}
-            </span>
-          ))}
-        </span>
       </div>
+      <FomoPath s={s} />
+      <span className="fg-sub fg-parts">
+        {FOMO_PARTS.map(([k, n]) => (
+          <span key={k}>
+            {n} {s.parts[k] ?? "−"}
+          </span>
+        ))}
+      </span>
     </div>
   );
+}
+
+/** 지나온 길: 최근 60거래일 선 그래프. 세로축에 다섯 단계를 띠로 깐다(2026-12-02 SK) */
+function FomoPath({ s }: { s: FomoSummary }) {
+  const W = 320;
+  const H = 128;
+  const L = 34; // 왼쪽 단계 이름 칸
+  const T = 4;
+  const B = 14; // 아래 날짜 칸
+  const ph = H - T - B;
+  const y = (v: number) => T + ph * (1 - v / 100);
+  const h = s.hist;
+  const x = (i: number) => L + ((W - L - 6) * i) / Math.max(1, h.length - 1);
+  const line = h
+    .map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`)
+    .join("");
+  const cur = bandOf(s.score);
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="fomo-path"
+      role="img"
+      aria-label={`국장 FOMO 추정 최근 ${h.length}거래일 추이, 오늘 ${s.score} ${fomoBandName(s.score)}`}
+    >
+      {BANDS.map((b, i) => (
+        <g key={b.name}>
+          <rect
+            x={L}
+            y={y(b.to)}
+            width={W - L}
+            height={y(b.from) - y(b.to)}
+            className={`fomo-band${i % 2 ? " alt" : ""}${b === cur ? ` on fg-${b.tone}` : ""}`}
+          />
+          <text
+            x={L - 4}
+            y={(y(b.from) + y(b.to)) / 2}
+            className={`fomo-lab${b === cur ? ` on fg-t-${b.tone}` : ""}`}
+            textAnchor="end"
+            dominantBaseline="middle"
+          >
+            {fomoBandName((b.from + b.to) / 2)}
+          </text>
+        </g>
+      ))}
+      <path d={line} className="fomo-line" />
+      <circle
+        cx={x(h.length - 1)}
+        cy={y(h[h.length - 1])}
+        r={3.5}
+        className={`fomo-dot fg-${cur.tone}`}
+      />
+      <text x={L} y={H - 2} className="fomo-axis">
+        {h.length}거래일 전
+      </text>
+      <text x={W - 6} y={H - 2} className="fomo-axis" textAnchor="end">
+        {md(s.date)}
+      </text>
+    </svg>
+  );
+}
+
+function md(d: string) {
+  return `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 }
 
 /**
