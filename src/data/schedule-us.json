@@ -1,75 +1,82 @@
 {
- "updated": "2026-12-02T17:20+09:00",
+ "updated": "2026-12-03T02:58+09:00",
  "events": [
   {
    "symbol": "CRM",
    "name": "세일즈포스",
    "date": "2026-12-02",
    "when": "after",
-   "capB": 159
+   "capB": 160
   },
   {
    "symbol": "SNOW",
    "name": "스노우플레이크",
    "date": "2026-12-02",
    "when": "after",
-   "capB": 103
+   "capB": 106
   },
   {
    "symbol": "RY",
    "name": "Royal Bank Of Canada",
    "date": "2026-12-03",
    "when": "pre",
-   "capB": 260
+   "capB": 257
+  },
+  {
+   "symbol": "BHP",
+   "name": "BHP",
+   "date": "2026-12-08",
+   "when": "",
+   "capB": 188
   },
   {
    "symbol": "AVGO",
    "name": "브로드컴",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 1548
+   "capB": 1632
   },
   {
    "symbol": "ADBE",
    "name": "어도비",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 88
+   "capB": 87
   },
   {
    "symbol": "COST",
    "name": "코스트코",
    "date": "2026-12-10",
    "when": "after",
-   "capB": 478
+   "capB": 477
   },
   {
    "symbol": "CIEN",
    "name": "시에나",
    "date": "2026-12-10",
    "when": "pre",
-   "capB": 39
+   "capB": 42
   },
   {
    "symbol": "ORCL",
    "name": "오라클",
    "date": "2026-12-14",
    "when": "after",
-   "capB": 334
+   "capB": 330
   },
   {
    "symbol": "MU",
    "name": "마이크론",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 782
+   "capB": 829
   },
   {
    "symbol": "NKE",
    "name": "나이키",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 54
+   "capB": 53
   }
  ]
 }
