@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:31+09:00",
+ "updated": "2026-12-02T16:57+09:00",
  "kr": {
   "all": {
    "date": "2026-12-02",
@@ -86,11 +86,11 @@
    "week": 16,
    "month": 23,
    "parts": {
-    "momentum": 14,
-    "high52": 29,
-    "rsi": 53,
+    "momentum": 13,
+    "high52": 28,
+    "rsi": 52,
     "volatility": 22,
-    "safe": 28
+    "safe": 27
    },
    "hist": [
     42,
