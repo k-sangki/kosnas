@@ -1,6 +1,6 @@
 name: Collect fear greed
 
-# 국장·미장 공포·탐욕 지수 추정(전체·반도체, collector/fear_greed.py)을 하루 두 번 다시 계산한다.
+# 국장·미장 공포·탐욕 지수 추정(전체·반도체, collector/fear_greed.py)과 국장 FOMO 지수 추정(collector/fomo.py)을 하루 두 번 다시 계산한다.
 # 16:20 KST(국장 마감 뒤)와 07:20 KST(미장 마감 뒤), 그리고 미국 장중 한 시간마다(23:50~05:50 KST —
 # CNN 지수가 장중에 실시간으로 움직여 마감 값만 두면 크게 달라 보인다, 2026-12-01). 바뀐 것이 있을 때만 main에 올려 배포한다.
 # collect-fear-greed-first 브랜치에 push하면 그 브랜치에서 한 번 돈다(시안 확인용).
@@ -22,7 +22,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
@@ -32,12 +32,16 @@ jobs:
           python-version: "3.12"
       - name: 계산
         run: python collector/fear_greed.py --out src/data/fear-greed.json
+      # 국장 FOMO 지수 추정(collector/fomo.py, 2026-12-02)은 국장 마감 뒤(16:20 KST)와 수동 실행 때만 — 종목 300개를 받는다
+      - name: FOMO 계산
+        if: github.event_name != 'schedule' || github.event.schedule == '20 7 * * 1-5'
+        run: python collector/fomo.py --stocks public/data/kr-stocks.json --out src/data/fomo.json
       - name: 올리기
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.event_name == 'push' && github.ref_name || 'main' }}
         run: |
-          git add src/data/fear-greed.json
+          git add src/data/fear-greed.json src/data/fomo.json
           git diff --cached --quiet && exit 0
           git config user.name "kosnas-bot"
           git config user.email "actions@users.noreply.github.com"
