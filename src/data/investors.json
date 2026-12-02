@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01",
- "since": "2026-11-01",
+ "updated": "2026-12-02",
+ "since": "2026-11-02",
  "window": 30,
  "failed": [],
  "investors": [
@@ -653,79 +653,151 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-01",
+  "asof": "2026-12-02",
   "trades": [
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "GOOG",
+    "name": "ALPHABET INC-CL C",
+    "kind": "new",
+    "shares": 27177,
+    "value": 8060698
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "HOOD",
+    "name": "ROBINHOOD MARKETS INC - A",
+    "kind": "buy",
+    "shares": 82708,
+    "value": 6106332
+   },
+   {
+    "date": "2026-12-02",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 10731777,
-    "value": 10731777
-   },
-   {
-    "date": "2026-12-01",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 4053,
-    "value": 4020573
-   },
-   {
-    "date": "2026-12-01",
-    "fund": "ARKK",
-    "ticker": "ILMN",
-    "name": "ILLUMINA INC",
     "kind": "sell",
-    "shares": 18403,
-    "value": 3919734
+    "shares": 5991538,
+    "value": 5991538
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "fund": "ARKK",
     "ticker": "",
     "name": "ANTHROPIC PBC-CL A",
     "kind": "buy",
-    "shares": 30076,
-    "value": 3201588
+    "shares": 51061,
+    "value": 5655504
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "OPENAI GROUP PBC SERIES C",
+    "kind": "buy",
+    "shares": 4752,
+    "value": 4714329
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKK",
+    "ticker": "ILMN",
+    "name": "ILLUMINA INC",
+    "kind": "sell",
+    "shares": 19264,
+    "value": 4013749
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "KSPI",
+    "name": "JSC KASPI.KZ ADR",
+    "kind": "exit",
+    "shares": 36432,
+    "value": 3269408
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKK",
+    "ticker": "NTLA",
+    "name": "INTELLIA THERAPEUTICS INC",
+    "kind": "sell",
+    "shares": 168230,
+    "value": 1826974
+   },
+   {
+    "date": "2026-12-02",
     "fund": "ARKK",
     "ticker": "",
     "name": "KALSHI INC.",
     "kind": "buy",
-    "shares": 1434,
-    "value": 1528877
+    "shares": 1681,
+    "value": 1792687
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "PLTR",
+    "name": "PALANTIR TECHNOLOGIES INC-A",
+    "kind": "sell",
+    "shares": 6604,
+    "value": 1192352
+   },
+   {
+    "date": "2026-12-02",
     "fund": "ARKK",
-    "ticker": "BEAM",
-    "name": "BEAM THERAPEUTICS INC",
-    "kind": "buy",
-    "shares": 50084,
-    "value": 1281658
+    "ticker": "ARKY",
+    "name": "ARK ACTIVE AUTOCALL INC ETF",
+    "kind": "sell",
+    "shares": 46616,
+    "value": 841420
    },
    {
-    "date": "2026-12-01",
-    "fund": "ARKG",
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "NVDA",
+    "name": "NVIDIA CORP",
+    "kind": "sell",
+    "shares": 2500,
+    "value": 391050
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKF",
+    "ticker": "CRWD",
+    "name": "CROWDSTRIKE HOLDINGS INC - A",
+    "kind": "sell",
+    "shares": 1378,
+    "value": 321033
+   },
+   {
+    "date": "2026-12-02",
+    "fund": "ARKQ",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 431117,
-    "value": 431117
+    "shares": 102924,
+    "value": 102924
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
+    "fund": "ARKG",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 88160,
+    "value": 88160
+   },
+   {
+    "date": "2026-12-02",
     "fund": "ARKK",
     "ticker": "",
     "name": "BRERA HOLDINGS PLC WTS",
     "kind": "buy",
-    "shares": 6874,
-    "value": 5843
+    "shares": 8060,
+    "value": 7335
    }
   ]
  }
