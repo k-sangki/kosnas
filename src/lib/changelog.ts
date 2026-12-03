@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-03",
+    items: ["가이드 추가: 미국 10년물 국채 금리 읽는 법 - 금리가 오르면 성장주·코스피에 생기는 일"],
+  },
+  {
     date: "2026-11-30",
     items: ["가이드 추가: 달러 인덱스(DXY) 읽는 법 - 구성 통화와 코스피·원화와의 관계"],
   },
