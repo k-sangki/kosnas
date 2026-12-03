@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:57+09:00",
+ "updated": "2026-12-04T06:36+09:00",
  "kr": {
   "all": {
    "date": "2026-12-03",
@@ -159,19 +159,19 @@
  "us": {
   "all": {
    "date": "2026-12-03",
-   "live": true,
-   "score": 26,
+   "live": false,
+   "score": 27,
    "prev": 28,
    "week": 16,
    "month": 27,
    "parts": {
     "momentum": 12,
     "high52": 72,
-    "rsi": 50,
-    "volatility": 33,
-    "safe": 18,
-    "breadth20": 67,
-    "breadth125": 23
+    "rsi": 49,
+    "volatility": 35,
+    "safe": 17,
+    "breadth20": 71,
+    "breadth125": 26
    },
    "hist": [
     24,
@@ -233,22 +233,22 @@
     21,
     24,
     28,
-    26
+    27
    ]
   },
   "semi": {
    "date": "2026-12-03",
-   "live": true,
+   "live": false,
    "score": 28,
    "prev": 22,
    "week": 13,
    "month": 22,
    "parts": {
     "momentum": 8,
-    "high52": 43,
+    "high52": 42,
     "rsi": 51,
     "volatility": 0,
-    "safe": 39
+    "safe": 38
    },
    "hist": [
     43,
