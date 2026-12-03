@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-03T21:56+09:00",
+ "updated": "2026-12-04T06:56+09:00",
  "events": [
   {
    "symbol": "RY",
    "name": "Royal Bank Of Canada",
    "date": "2026-12-03",
    "when": "pre",
-   "capB": 257
+   "capB": 261
   },
   {
    "symbol": "BHP",
    "name": "BHP",
    "date": "2026-12-08",
    "when": "",
-   "capB": 188
+   "capB": 189
   },
   {
    "symbol": "AVGO",
    "name": "브로드컴",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 1632
+   "capB": 1625
   },
   {
    "symbol": "ADBE",
@@ -34,28 +34,28 @@
    "name": "코스트코",
    "date": "2026-12-10",
    "when": "after",
-   "capB": 477
+   "capB": 483
   },
   {
    "symbol": "CIEN",
    "name": "시에나",
    "date": "2026-12-10",
    "when": "pre",
-   "capB": 42
+   "capB": 41
   },
   {
    "symbol": "ORCL",
    "name": "오라클",
    "date": "2026-12-14",
    "when": "after",
-   "capB": 330
+   "capB": 324
   },
   {
    "symbol": "MU",
    "name": "마이크론",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 829
+   "capB": 815
   },
   {
    "symbol": "NKE",
