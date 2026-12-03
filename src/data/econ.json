@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-03T02:50+09:00",
+ "updated": "2026-12-03T21:52+09:00",
  "rows": [
-  {
-   "d": "2026-11-19",
-   "t": "12:15",
-   "c": "United States",
-   "n": "FOMC Member Daly Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "13:35",
-   "c": "United States",
-   "n": "Fed Vice Chair for Supervision Barr Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "14:00",
-   "c": "United States",
-   "n": "FOMC Meeting Minutes",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "14:30",
-   "c": "United States",
-   "n": "FOMC Member Williams Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-19",
-   "t": "16:15",
-   "c": "United States",
-   "n": "FOMC Member Kashkari Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
   {
    "d": "2026-11-20",
    "t": "08:30",
@@ -322,7 +277,7 @@
    "c": "United States",
    "n": "Continuing Jobless Claims",
    "a": "",
-   "f": "",
+   "f": "1,720K",
    "p": "1,697K"
   },
   {
@@ -331,7 +286,7 @@
    "c": "United States",
    "n": "Initial Jobless Claims",
    "a": "",
-   "f": "188K",
+   "f": "192K",
    "p": "189K"
   },
   {
@@ -467,7 +422,7 @@
    "n": "CPI",
    "a": "",
    "f": "",
-   "p": "3.7%"
+   "p": "0.4%"
   },
   {
    "d": "2026-12-11",
@@ -476,7 +431,7 @@
    "n": "CPI",
    "a": "",
    "f": "",
-   "p": "0.4%"
+   "p": "3.7%"
   },
   {
    "d": "2026-12-11",
@@ -701,7 +656,7 @@
    "name": "크라우드스트라이크",
    "date": "2026-11-23",
    "when": "",
-   "capB": 240,
+   "capB": 247,
    "quarter": "Oct/2026",
    "f": 0.0,
    "n": 13,
@@ -714,7 +669,7 @@
    "name": "HPE",
    "date": "2026-11-23",
    "when": "after",
-   "capB": 62,
+   "capB": 61,
    "quarter": "Oct/2026",
    "f": 1.29,
    "n": 7,
@@ -735,7 +690,7 @@
    "name": "델",
    "date": "2026-11-24",
    "when": "after",
-   "capB": 224,
+   "capB": 227,
    "quarter": "Oct/2026",
    "f": 6.59,
    "n": 8,
@@ -780,7 +735,7 @@
    "name": "몽고DB",
    "date": "2026-12-01",
    "when": "after",
-   "capB": 27,
+   "capB": 22,
    "quarter": "Oct/2026",
    "f": 0.08,
    "n": 9,
@@ -793,7 +748,7 @@
    "name": "니오",
    "date": "2026-12-01",
    "when": "pre",
-   "capB": 7,
+   "capB": 6,
    "quarter": "Sep/2026",
    "f": -0.03,
    "n": 1,
@@ -808,15 +763,19 @@
    "when": "after",
    "capB": 160,
    "quarter": "Oct/2026",
-   "f": 2.41,
+   "f": 3.45,
    "n": 13,
-   "a": null,
-   "s": null,
-   "ly": 2.66,
+   "a": 4.14,
+   "s": 20.12,
+   "ly": null,
+   "src": "yahoo",
+   "ra": 11630000000,
+   "na": 2034000000,
    "rf": 11462939140,
    "gf": 12344668100,
    "rly": 10259000000.0,
-   "nly": 2086000000.0
+   "nly": 2086000000.0,
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm"
   },
   {
    "symbol": "SNOW",
@@ -825,15 +784,19 @@
    "when": "after",
    "capB": 106,
    "quarter": "Oct/2026",
-   "f": -0.32,
+   "f": 0.6,
    "n": 11,
-   "a": null,
-   "s": null,
-   "ly": -0.84,
+   "a": 0.57,
+   "s": -4.7,
+   "ly": null,
+   "src": "yahoo",
+   "ra": 1735375000,
+   "na": -228789000,
    "rf": 1654470430,
    "gf": 1721433800,
    "rly": 1212909000.0,
-   "nly": -293957000.0
+   "nly": -293957000.0,
+   "secUrl": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm"
   },
   {
    "symbol": "RY",
@@ -933,6 +896,36 @@
    "gf": 23366715390,
    "rly": 16058000000.0,
    "nly": 6135000000.0
+  },
+  {
+   "symbol": "MU",
+   "name": "마이크론",
+   "date": "2026-12-17",
+   "when": "after",
+   "capB": 815,
+   "quarter": "Nov/2026",
+   "f": 37.95,
+   "n": 8,
+   "a": null,
+   "s": null,
+   "ly": 4.61,
+   "rf": 61685378370,
+   "gf": 66696194670,
+   "rly": 13643000000.0,
+   "nly": 5240000000.0
+  },
+  {
+   "symbol": "NKE",
+   "name": "나이키",
+   "date": "2026-12-17",
+   "when": "after",
+   "capB": 53,
+   "quarter": "Nov/2026",
+   "f": 0.34,
+   "n": 12,
+   "a": null,
+   "s": null,
+   "ly": 0.53
   }
  ],
  "dots": {
