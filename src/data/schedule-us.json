@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-03T02:58+09:00",
+ "updated": "2026-12-03T21:56+09:00",
  "events": [
-  {
-   "symbol": "CRM",
-   "name": "세일즈포스",
-   "date": "2026-12-02",
-   "when": "after",
-   "capB": 160
-  },
-  {
-   "symbol": "SNOW",
-   "name": "스노우플레이크",
-   "date": "2026-12-02",
-   "when": "after",
-   "capB": 106
-  },
   {
    "symbol": "RY",
    "name": "Royal Bank Of Canada",
