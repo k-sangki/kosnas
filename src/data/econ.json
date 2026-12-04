@@ -1,141 +1,6 @@
 {
- "updated": "2026-12-04T06:48+09:00",
+ "updated": "2026-12-04T18:59+09:00",
  "rows": [
-  {
-   "d": "2026-11-20",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Continuing Jobless Claims",
-   "a": "1,763K",
-   "f": "1,710K",
-   "p": "1,693K"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Initial Jobless Claims",
-   "a": "203K",
-   "f": "198K",
-   "p": "202K"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "09:25",
-   "c": "United States",
-   "n": "Fed Governor Jefferson Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "12:30",
-   "c": "United States",
-   "n": "Fed Goolsbee Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "14:15",
-   "c": "United States",
-   "n": "Fed Vice Chair for Supervision Barr Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "16:00",
-   "c": "United States",
-   "n": "FOMC Member Barkin Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-20",
-   "t": "20:00",
-   "c": "China",
-   "n": "China Loan Prime Rate 5Y",
-   "a": "3.50%",
-   "f": "3.50%",
-   "p": "3.50%"
-  },
-  {
-   "d": "2026-11-20",
-   "t": "20:00",
-   "c": "China",
-   "n": "PBoC Loan Prime Rate",
-   "a": "3.00%",
-   "f": "3.00%",
-   "p": "3.00%"
-  },
-  {
-   "d": "2026-11-21",
-   "t": "08:25",
-   "c": "United States",
-   "n": "Fed Waller Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-21",
-   "t": "10:00",
-   "c": "United States",
-   "n": "Michigan 1-Year Inflation Expectations",
-   "a": "3.7%",
-   "f": "4.3%",
-   "p": "4.7%"
-  },
-  {
-   "d": "2026-11-21",
-   "t": "10:00",
-   "c": "United States",
-   "n": "Michigan 5-Year Inflation Expectations",
-   "a": "3.3%",
-   "f": "3.4%",
-   "p": "3.5%"
-  },
-  {
-   "d": "2026-11-21",
-   "t": "10:00",
-   "c": "United States",
-   "n": "Michigan Consumer Expectations",
-   "a": "52.9",
-   "f": "50.9",
-   "p": "48.8"
-  },
-  {
-   "d": "2026-11-21",
-   "t": "10:00",
-   "c": "United States",
-   "n": "Michigan Consumer Sentiment",
-   "a": "51.5",
-   "f": "51.0",
-   "p": "48.0"
-  },
-  {
-   "d": "2026-11-21",
-   "t": "12:15",
-   "c": "United States",
-   "n": "Fed Governor Cook Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-11-24",
-   "t": "16:00",
-   "c": "United States",
-   "n": "FOMC Member Williams Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
   {
    "d": "2026-11-25",
    "t": "10:00",
@@ -376,17 +241,8 @@
    "c": "United States",
    "n": "Michigan Consumer Sentiment",
    "a": "",
-   "f": "53.1",
+   "f": "53.4",
    "p": "51.5"
-  },
-  {
-   "d": "2026-12-08",
-   "t": "11:00",
-   "c": "United States",
-   "n": "NY Fed 1-Year Consumer Inflation Expectations",
-   "a": "",
-   "f": "",
-   "p": "3.9%"
   },
   {
    "d": "2026-12-10",
@@ -394,7 +250,7 @@
    "c": "United States",
    "n": "Fed Interest Rate Decision",
    "a": "",
-   "f": "",
+   "f": "4.25%",
    "p": "4.00%"
   },
   {
@@ -404,7 +260,7 @@
    "n": "Continuing Jobless Claims",
    "a": "",
    "f": "",
-   "p": ""
+   "p": "1,730K"
   },
   {
    "d": "2026-12-11",
@@ -412,7 +268,7 @@
    "c": "United States",
    "n": "Core CPI",
    "a": "",
-   "f": "",
+   "f": "0.2%",
    "p": "0.3%"
   },
   {
@@ -430,7 +286,7 @@
    "c": "United States",
    "n": "CPI",
    "a": "",
-   "f": "",
+   "f": "0.0%",
    "p": "0.4%"
   },
   {
@@ -449,13 +305,31 @@
    "n": "Initial Jobless Claims",
    "a": "",
    "f": "",
-   "p": ""
+   "p": "181K"
   },
   {
    "d": "2026-12-12",
    "t": "09:40",
    "c": "United States",
    "n": "Fed Goolsbee Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-12-12",
+   "t": "14:00",
+   "c": "United States",
+   "n": "Fed Governor Cook Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-12-12",
+   "t": "14:00",
+   "c": "United States",
+   "n": "Fed Waller Speaks",
    "a": "",
    "f": "",
    "p": ""
@@ -495,69 +369,6 @@
    "a": "",
    "f": "",
    "p": "6.5%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Core Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "0.6%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "0.2%"
-  },
-  {
-   "d": "2026-12-17",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "6.82%"
-  },
-  {
-   "d": "2026-12-18",
-   "t": "07:00",
-   "c": "United Kingdom",
-   "n": "BoE Interest Rate Decision",
-   "a": "",
-   "f": "",
-   "p": "4.00%"
-  },
-  {
-   "d": "2026-12-18",
-   "t": "08:15",
-   "c": "Euro Zone",
-   "n": "Deposit Facility Rate",
-   "a": "",
-   "f": "",
-   "p": "2.50%"
-  },
-  {
-   "d": "2026-12-18",
-   "t": "08:15",
-   "c": "Euro Zone",
-   "n": "ECB Interest Rate Decision",
-   "a": "",
-   "f": "",
-   "p": "2.65%"
-  },
-  {
-   "d": "2026-12-18",
-   "t": "22:00",
-   "c": "Japan",
-   "n": "BoJ Interest Rate Decision",
-   "a": "",
-   "f": "",
-   "p": "1.25%"
   },
   {
    "d": "2026-12-19",
@@ -661,40 +472,6 @@
  ],
  "earnings": [
   {
-   "symbol": "CRWD",
-   "name": "크라우드스트라이크",
-   "date": "2026-11-23",
-   "when": "",
-   "capB": 247,
-   "quarter": "Oct/2026",
-   "f": 0.0,
-   "n": 13,
-   "a": 0.05,
-   "s": null,
-   "ly": null
-  },
-  {
-   "symbol": "HPE",
-   "name": "HPE",
-   "date": "2026-11-23",
-   "when": "after",
-   "capB": 61,
-   "quarter": "Oct/2026",
-   "f": 1.29,
-   "n": 7,
-   "a": 1.43,
-   "s": 11.01,
-   "ly": 0.11,
-   "src": "yahoo",
-   "ra": 14547000000,
-   "na": 1788000000,
-   "rf": 14425411720,
-   "gf": 12978059410,
-   "rly": 9679000000.0,
-   "nly": 175000000.0,
-   "secUrl": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/ex-991x11232026x8k.htm"
-  },
-  {
    "symbol": "DELL",
    "name": "델",
    "date": "2026-11-24",
@@ -705,7 +482,7 @@
    "n": 8,
    "a": 9.45,
    "s": 43.46,
-   "ly": 2.28,
+   "ly": null,
    "src": "yahoo",
    "ra": 54937000000,
    "na": 5673000000,
@@ -726,7 +503,7 @@
    "n": 12,
    "a": 1.11,
    "s": 0.82,
-   "ly": 2.2,
+   "ly": null,
    "src": "yahoo",
    "ra": 3155200000,
    "na": 693100000,
@@ -776,7 +553,7 @@
    "n": 13,
    "a": 4.14,
    "s": 20.12,
-   "ly": 2.19,
+   "ly": null,
    "src": "yahoo",
    "ra": 11630000000,
    "na": 2034000000,
@@ -797,7 +574,7 @@
    "n": 11,
    "a": 0.57,
    "s": -4.7,
-   "ly": -0.87,
+   "ly": null,
    "src": "yahoo",
    "ra": 1735375000,
    "na": -228789000,
@@ -816,9 +593,9 @@
    "quarter": "Oct/2026",
    "f": 2.94,
    "n": 4,
-   "a": null,
+   "a": 2.76,
    "s": null,
-   "ly": 2.76
+   "ly": null
   },
   {
    "symbol": "BHP",
@@ -844,7 +621,7 @@
    "n": 10,
    "a": null,
    "s": null,
-   "ly": 1.74,
+   "ly": 1.61,
    "rf": 34892389970,
    "gf": 36945258030,
    "rly": 18015000000.0,
@@ -900,9 +677,9 @@
    "n": 10,
    "a": null,
    "s": null,
-   "ly": 2.1,
+   "ly": 1.95,
    "rf": 21325430780,
-   "gf": 23366715390,
+   "gf": 23366822530,
    "rly": 16058000000.0,
    "nly": 6135000000.0
   },
@@ -917,7 +694,7 @@
    "n": 8,
    "a": null,
    "s": null,
-   "ly": 4.6,
+   "ly": 4.61,
    "rf": 61685378370,
    "gf": 66696194670,
    "rly": 13643000000.0,
