@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-04T06:56+09:00",
+ "updated": "2026-12-04T20:20+09:00",
  "events": [
-  {
-   "symbol": "RY",
-   "name": "Royal Bank Of Canada",
-   "date": "2026-12-03",
-   "when": "pre",
-   "capB": 261
-  },
   {
    "symbol": "BHP",
    "name": "BHP",
