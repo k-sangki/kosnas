@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03",
- "since": "2026-11-03",
+ "updated": "2026-12-04",
+ "since": "2026-11-04",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,134 @@
   }
  ],
  "events": [
+  {
+   "kind": "stake",
+   "issuer": "Battalion Oil Corporation",
+   "ticker": "BATL",
+   "pct": 19.13,
+   "shares": 13136568.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": true,
+   "prev_pct": null,
+   "investor": "marks",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046890",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046890/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Ionic Digital Inc.",
+   "ticker": "IOND",
+   "pct": 7.72,
+   "shares": 3541777.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": null,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046866",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046866/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "TELEPHONE AND DATA SYSTEMS, INC.",
+   "ticker": "TDSPRV",
+   "pct": 6.73,
+   "shares": 6846273.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": 6.73,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046864",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046864/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Mayfair Gold Corp.",
+   "ticker": "MINE",
+   "pct": 8.55,
+   "shares": 7307500.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": null,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046862",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046862/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "QVC GROUP, INC.",
+   "ticker": "QVCG",
+   "pct": 14.41,
+   "shares": 7205667.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": 14.41,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046861",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046861/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "ITG, Inc.",
+   "ticker": "ITG",
+   "pct": 81.91,
+   "shares": 101718194.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": 81.93,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046860",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046860/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Rice Acquisition Corporation 3",
+   "ticker": "KRSP",
+   "pct": 8.02,
+   "shares": 2799999.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": null,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046859",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046859/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "MATTHEWS INTERNATIONAL CORPORATION",
+   "ticker": "MATW",
+   "pct": 9.68,
+   "shares": 3020171.0,
+   "event_date": "2026-12-01",
+   "amend": true,
+   "active": false,
+   "prev_pct": 9.68,
+   "investor": "marks",
+   "form": "SCHEDULE 13G/A",
+   "filed": "2026-12-03",
+   "acc": "0001140361-26-046858",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046858/xslSCHEDULE_13G_X02/primary_doc.xml"
+  },
   {
    "kind": "sell",
    "shares": 377872.0,
@@ -649,205 +777,128 @@
    "filed": "2026-11-05",
    "acc": "0000899140-26-001213",
    "url": "https://www.sec.gov/Archives/edgar/data/1040273/000089914026001213/xslSCHEDULE_13D_X02/primary_doc.xml"
-  },
-  {
-   "kind": "buy",
-   "shares": 924281.0,
-   "value": 26894245,
-   "price": 29.1,
-   "after": 125731398.0,
-   "from": "2026-10-30",
-   "to": "2026-11-03",
-   "issuer": "SIRIUS XM HOLDINGS INC.",
-   "ticker": "SIRI",
-   "investor": "buffett",
-   "form": "4",
-   "filed": "2026-11-03",
-   "acc": "0001193125-26-445930",
-   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526445930/xslF345X06/ownership.xml"
-  },
-  {
-   "kind": "stake",
-   "issuer": "CVR Energy, Inc.",
-   "ticker": "CVI",
-   "pct": 70.8,
-   "shares": 71201875.0,
-   "event_date": "2026-11-02",
-   "amend": true,
-   "active": true,
-   "prev_pct": 70.8,
-   "investor": "icahn",
-   "form": "SCHEDULE 13D/A",
-   "filed": "2026-11-03",
-   "acc": "0001193125-26-445965",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526445965/xslSCHEDULE_13D_X02/primary_doc.xml"
   }
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-03",
+  "asof": "2026-12-04",
   "trades": [
    {
-    "date": "2026-12-03",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 8063558,
-    "value": 8063552
-   },
-   {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKK",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "ticker": "NET",
+    "name": "CLOUDFLARE INC - CLASS A",
     "kind": "sell",
-    "shares": 5494527,
-    "value": 5494527
+    "shares": 46159,
+    "value": 17247319
    },
    {
-    "date": "2026-12-03",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
+    "date": "2026-12-04",
+    "fund": "ARKK",
+    "ticker": "COIN",
+    "name": "COINBASE GLOBAL INC -CLASS A",
     "kind": "buy",
-    "shares": 3037,
-    "value": 3012925
+    "shares": 119805,
+    "value": 11666650
    },
    {
-    "date": "2026-12-03",
-    "fund": "ARKF",
+    "date": "2026-12-04",
+    "fund": "ARKK",
+    "ticker": "CRCL",
+    "name": "CIRCLE INTERNET GROUP INC",
+    "kind": "buy",
+    "shares": 254686,
+    "value": 11616214
+   },
+   {
+    "date": "2026-12-04",
+    "fund": "ARKK",
     "ticker": "PLTR",
     "name": "PALANTIR TECHNOLOGIES INC-A",
     "kind": "sell",
-    "shares": 15448,
-    "value": 2840051
+    "shares": 31918,
+    "value": 5801761
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKK",
     "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 2744,
-    "value": 2722546
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 5384235,
+    "value": 5384236
    },
    {
-    "date": "2026-12-03",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 17915,
-    "value": 2002591
-   },
-   {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKF",
     "ticker": "",
     "name": "ARK BITCOIN ETF HOLDCO (ARKF)",
     "kind": "buy",
-    "shares": 100260,
-    "value": 1981133
+    "shares": 82182,
+    "value": 1429967
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
+    "fund": "ARKF",
+    "ticker": "COIN",
+    "name": "COINBASE GLOBAL INC -CLASS A",
+    "kind": "buy",
+    "shares": 14612,
+    "value": 1422917
+   },
+   {
+    "date": "2026-12-04",
+    "fund": "ARKF",
+    "ticker": "CRCL",
+    "name": "CIRCLE INTERNET GROUP INC",
+    "kind": "buy",
+    "shares": 31064,
+    "value": 1416829
+   },
+   {
+    "date": "2026-12-04",
+    "fund": "ARKF",
+    "ticker": "PLTR",
+    "name": "PALANTIR TECHNOLOGIES INC-A",
+    "kind": "sell",
+    "shares": 7785,
+    "value": 1415079
+   },
+   {
+    "date": "2026-12-04",
     "fund": "ARKF",
     "ticker": "CRWD",
     "name": "CROWDSTRIKE HOLDINGS INC - A",
     "kind": "sell",
-    "shares": 7410,
-    "value": 1772919
+    "shares": 5192,
+    "value": 1410251
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKF",
-    "ticker": "NVDA",
-    "name": "NVIDIA CORP",
+    "ticker": "NET",
+    "name": "CLOUDFLARE INC - CLASS A",
     "kind": "sell",
-    "shares": 10576,
-    "value": 1604558
+    "shares": 3754,
+    "value": 1402682
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKF",
     "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "buy",
-    "shares": 10501,
-    "value": 1173773
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 1068,
-    "value": 1139104
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 971,
-    "value": 1035285
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKF",
-    "ticker": "TOST",
-    "name": "TOAST INC-CLASS A",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 24371,
-    "value": 854947
+    "shares": 462013,
+    "value": 462014
    },
    {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "fund": "ARKK",
     "ticker": "ILMN",
     "name": "ILLUMINA INC",
-    "kind": "sell",
-    "shares": 2102,
-    "value": 453063
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 283741,
-    "value": 283741
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "buy",
-    "shares": 7481,
-    "value": 7930
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "buy",
-    "shares": 4655,
-    "value": 4934
-   },
-   {
-    "date": "2026-12-03",
-    "fund": "ARKQ",
-    "ticker": "BYDDY",
-    "name": "BYD CO LTD-UNSPONSORED ADR",
     "kind": "exit",
-    "shares": 100,
-    "value": 760
+    "shares": 183,
+    "value": 39341
    }
   ]
  }
