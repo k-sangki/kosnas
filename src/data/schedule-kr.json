@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-04T20:19+09:00",
+ "updated": "2026-12-05T04:33+09:00",
  "events": [
-  {
-   "type": "dividend",
-   "code": "200670",
-   "name": "휴메딕스",
-   "rcept": "20261112900355",
-   "record": "2026-12-04",
-   "perShare": 200.0,
-   "yield": 0.9,
-   "kind": "분기배당"
-  },
-  {
-   "type": "dividend",
-   "code": "243070",
-   "name": "휴온스",
-   "rcept": "20261112900575",
-   "record": "2026-12-04",
-   "perShare": 200.0,
-   "yield": 1.24,
-   "kind": "분기배당"
-  },
-  {
-   "type": "dividend",
-   "code": "084110",
-   "name": "휴온스글로벌",
-   "rcept": "20261112900454",
-   "record": "2026-12-04",
-   "perShare": 200.0,
-   "yield": 1.03,
-   "kind": "분기배당"
-  },
   {
    "type": "ipo",
    "name": "이노보테라퓨틱스",
