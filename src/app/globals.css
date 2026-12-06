@@ -4131,17 +4131,23 @@ body:has(.tabbar) .toast {
 }
 
 /* ---------- 경제지표 예상과 결과(/econ, 첫 화면 띠) 2026-11-11 SK ---------- */
-/* 노란 강조 띠(2026-12-06 SK: 예전 '챙길 일정' 띠의 강조를 옮김) */
 .econ-band {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin: 0 4px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+/* 결과가 나온 동안만 노란 강조 띠, 기다리는 중에는 얇은 줄(2026-12-06 SK) */
+.econ-band.done {
+  margin: 0;
   padding: 10px 14px;
   border: 1.5px solid var(--amber-ink);
   border-radius: var(--radius);
   background: var(--amber-soft);
-  color: var(--ink);
-  text-decoration: none;
 }
 .econ-band-emoji {
   font-size: 18px;
@@ -4178,6 +4184,10 @@ body:has(.tabbar) .toast {
   color: var(--ink);
 }
 .econ-band-go {
+  color: var(--muted);
+  font-size: 18px;
+}
+.econ-band.done .econ-band-go {
   color: var(--amber-ink);
   font-size: 20px;
   font-weight: 700;
