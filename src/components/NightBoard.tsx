@@ -24,7 +24,6 @@ import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
 import { FearGreed } from "./FearGreed";
 import { TestBand } from "./TestBand";
-import { ScheduleBand } from "./ScheduleBand";
 import { EconBand } from "./EconBand";
 import { LogoSvg } from "./Logo";
 
@@ -329,10 +328,8 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
             </span>
           )}
         </div>
-        {/* 가장 가까운 경제지표 발표 하나(결과가 나오면 한동안 결과). 강한 카드가 아니라 얇은 줄(2026-11-11 SK) */}
+        {/* 가장 가까운 경제지표 발표 하나(결과가 나오면 한동안 결과). 노란 강조 띠(2026-12-06 SK: 챙길 일정 띠는 겹쳐서 뺌) */}
         <EconBand />
-        {/* 주말에는 다음 주 일정이 평일보다 쓸모가 커서 맨 위에 둔다 */}
-        {weekend && <ScheduleBand weekend />}
         {/* 국장·미장 공포·탐욕 추정 계기판(2026-11-24 SK: 추정 카드 바로 위) */}
         <FearGreed />
         <section
@@ -377,7 +374,6 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         <Chat />
         <Dashboard d={d} />
         <TestBand />
-        {!weekend && <ScheduleBand />}
         <div className="cap-only cap-foot">
           <span>해외 무기한선물로 계산한 참고용 추정치입니다</span>
           <b>kosnas.com</b>
