@@ -20,10 +20,12 @@ interface Props {
   dock?: boolean;
   /** 하단탭이 없는 화면: 화면 오른쪽 아래 구석에 작은 '캡처' 버튼만 */
   corner?: boolean;
+  /** 캡처 시트에서 처음 골라 둘 카드([data-cap] id). 없으면 모든 카드 */
+  pick?: string[];
 }
 
 /** 감싼 카드들을 이미지로 저장·공유하는 떠 있는 버튼(홈 화면 추가 포함). 국장·미장 탭이 쓴다 */
-export function CaptureArea({ children, stamp, heading, name, title, url, foot, dock, corner }: Props) {
+export function CaptureArea({ children, stamp, heading, name, title, url, foot, dock, corner, pick }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const target = useCallback(() => ref.current, []);
   const [at, setAt] = useState<number | null>(null);
@@ -66,6 +68,7 @@ export function CaptureArea({ children, stamp, heading, name, title, url, foot, 
           shareTitle={`${title} ${stamp ?? `${day} ${hhmm(now)}`}`}
           shareUrl={url}
           onClose={() => setAt(null)}
+          pick={pick}
         />
       )}
     </>
