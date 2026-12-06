@@ -72,52 +72,54 @@ export function EconBoard() {
 
   return (
     <>
-      {recent.length > 0 && (
-        // 결과만 이미지로(다가오는 발표는 빼고, 2026-11-11 SK). 버튼은 오른쪽 아래에 작게
-        <CaptureArea
-          name="econ"
-          heading="경제지표 · 실적 결과"
-          title="경제지표 결과"
-          url="https://kosnas.com/econ"
-          foot="시장 예상치 대비 실제 값"
-          corner
-        >
-          <section className="card econ-top">
+      {/* 캡처: 최근 결과·다음 발표·집계 중·다가오는 발표를 카드마다 골라 넣는다(2026-12-06 SK — 결과가 없는 날에도 버튼).
+          처음엔 최근 결과(없으면 다음 발표)만 골라 둔다. 버튼은 오른쪽 아래에 작게 */}
+      <CaptureArea
+        name="econ"
+        heading={recent.length ? "경제지표 · 실적 결과" : "경제지표 · 실적 일정"}
+        title={recent.length ? "경제지표 결과" : "경제지표 일정"}
+        url="https://kosnas.com/econ"
+        foot={recent.length ? "시장 예상치 대비 실제 값" : "발표 일정과 시장 예상치"}
+        corner
+        pick={recent.length ? recent.map((r) => r.id) : next ? ["next"] : undefined}
+      >
+        {recent.length > 0 && (
+          <section className="card econ-top" data-cap-group>
             <p className="econ-kicker">최근 결과 · 하루 동안</p>
             {recent.map((r) => (
               <ReleaseCard key={r.id} r={r} now={now} dots={data.dots} big cap />
             ))}
           </section>
-        </CaptureArea>
-      )}
-      {next && (
-        <section className="card econ-top">
-          <p className="econ-kicker">{next.at <= now ? "방금 발표됨" : "다음 발표"}</p>
-          <ReleaseCard r={next} now={now} dots={data.dots} big />
-        </section>
-      )}
+        )}
+        {next && (
+          <section className="card econ-top" data-cap="next" data-cap-label={`다음 발표 · ${next.name}`}>
+            <p className="econ-kicker">{next.at <= now ? "방금 발표됨" : "다음 발표"}</p>
+            <ReleaseCard r={next} now={now} dots={data.dots} big />
+          </section>
+        )}
 
-      {pending.length > 0 && (
-        <section className="card">
-          <h2 className="card-title">발표됨 · 결과 집계 중</h2>
-          {pending.map((r) => (
-            <ReleaseCard key={r.id} r={r} now={now} dots={null} />
+        {pending.length > 0 && (
+          <section className="card" data-cap="pending" data-cap-label="결과 집계 중">
+            <h2 className="card-title">발표됨 · 결과 집계 중</h2>
+            {pending.map((r) => (
+              <ReleaseCard key={r.id} r={r} now={now} dots={null} />
+            ))}
+          </section>
+        )}
+
+        <section className="card" data-cap="upcoming" data-cap-label="다가오는 발표">
+          <h2 className="card-title">다가오는 발표</h2>
+          {byDay.size === 0 && <p className="muted">앞으로 1주일 안에 잡힌 발표가 없습니다.</p>}
+          {[...byDay].map(([d, rs]) => (
+            <div key={d} className="econ-day">
+              <h3 className="econ-date">{dayLabel(d)}</h3>
+              {rs.map((r) =>
+                r.band ? <UpFold key={r.id} r={r} now={now} dots={data.dots} /> : <MinorLine key={r.id} r={r} now={now} />,
+              )}
+            </div>
           ))}
         </section>
-      )}
-
-      <section className="card">
-        <h2 className="card-title">다가오는 발표</h2>
-        {byDay.size === 0 && <p className="muted">앞으로 1주일 안에 잡힌 발표가 없습니다.</p>}
-        {[...byDay].map(([d, rs]) => (
-          <div key={d} className="econ-day">
-            <h3 className="econ-date">{dayLabel(d)}</h3>
-            {rs.map((r) =>
-              r.band ? <UpFold key={r.id} r={r} now={now} dots={data.dots} /> : <MinorLine key={r.id} r={r} now={now} />,
-            )}
-          </div>
-        ))}
-      </section>
+      </CaptureArea>
 
       {earnings.length > 0 && <EarningsCard list={earnings.filter((e) => !EARN_FOCUS.has(e.symbol))} now={now} />}
 
