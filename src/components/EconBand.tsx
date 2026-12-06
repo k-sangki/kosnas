@@ -6,7 +6,7 @@ import { useEcon } from "./useEcon";
 
 /**
  * 첫 화면 한 줄 띠 → /econ. 캡처에는 들어가지 않는다.
- * 결과가 나오면 하루 동안 '결과 나왔어요'로 두고, 하루 안에 결과가 여러 개면 오른쪽에서 왼쪽으로 흘려 모두 보인다.
+ * 결과가 나오면 하루 동안 '결과 나왔어요'로 두고(이때만 노란 강조 띠 — 2026-12-06 SK), 하루 안에 결과가 여러 개면 오른쪽에서 왼쪽으로 흘려 모두 보인다.
  * 결과가 없으면 가장 가까운 발표의 예상치(2026-11-11 SK).
  * 엔비디아 실적·CPI·FOMC 같은 큰 발표는 48시간 앞서부터 결과와 함께 흘린다(2026-11-18 SK).
  */
@@ -19,7 +19,7 @@ export function EconBand() {
     const items = [...all, ...all];
     const anyNext = all.some((x) => x.mode === "next");
     return (
-      <div className="econ-band econ-ticker no-capture" aria-label={anyNext ? "주목할 발표" : "최근 발표 결과"}>
+      <div className={`econ-band econ-ticker no-capture${anyNext ? "" : " done"}`} aria-label={anyNext ? "주목할 발표" : "최근 발표 결과"}>
         <b className="econ-band-tag econ-ticker-tag">{anyNext ? "주목 발표" : "결과 나왔어요"}</b>
         <div className="econ-ticker-view">
           <div className="econ-ticker-track" style={{ animationDuration: `${all.length * 9}s` }}>
