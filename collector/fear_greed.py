@@ -1,12 +1,13 @@
 """국장·미장 공포·탐욕 지수 추정(전체·반도체)을 일봉으로 계산한다.
 
 CNN 공포·탐욕 지수의 생각(모멘텀·52주 위치·변동성·안전자산 대비)을 빌려 KosNas가 직접 계산한 추정치다.
-CNN 값을 가져오지 않는다. 다섯 항목을 0~100으로 바꿔 평균한다(높을수록 탐욕).
+CNN 값을 가져오지 않는다. 반도체 둘은 아래 다섯 항목을 0~100으로 바꿔 평균한다(높을수록 탐욕).
+미장 전체(us_all_series)와 국장 전체(kr_all_series)는 종목 폭을 넣은 따로 짠 항목을 쓴다(각 함수 설명).
 
   1. 모멘텀: 종가의 125일 이동평균 대비 괴리 — 지난 1년(252거래일) 안 백분위
   2. 52주 위치: (종가 − 52주 저가) ÷ (52주 고가 − 52주 저가)
   3. RSI 14일(와일더)
-  4. 변동성: 미장 전체는 VIX, 나머지는 20일 실현 변동성 — 지난 1년 안 백분위를 뒤집음(낮을수록 탐욕)
+  4. 변동성: 20일 실현 변동성 — 지난 1년 안 백분위를 뒤집음(낮을수록 탐욕)
   5. 안전자산 대비: 20일 수익률 − 국채 ETF 20일 수익률 — 지난 1년 안 백분위
 
 원천: 국장은 네이버 증권 차트 일봉(코스피200 KPI200, TIGER 반도체TOP10 396500, KOSEF 국고채10년 148070),
@@ -18,6 +19,10 @@ CNN 값을 가져오지 않는다. 다섯 항목을 0~100으로 바꿔 평균한
 그래서 CNN의 일곱 항목 짜임을 공개 일봉으로 옮겼다(us_all_series). 2023-12~2025-09로 평균만 맞추고(−1.1)
 안 쓴 2025-09~2026-12에서 CNN과 평균절대차 8.6 → 7.9점, 같은 구간 53 → 60%, 최근 석 달 5.5 → 4.9점.
 CNN 공개 과거 값은 비교에만 썼고 저장·표시하지 않는다.
+
+국장 전체(2026-12-06): 같은 생각으로 코스피 시가총액 상위 200종목의 신고가 − 신저가·50일선 위 비율을 넣고 2년 백분위로 바꿨다.
+12/4에 지수는 삼성전자·SK하이닉스가 받쳤지만 상위 200종목의 28%만 50일선 위였다 — 예전 판 35 → 새 판 28.
+맞대 볼 공식 지수가 없어 보정은 하지 않는다. 반도체 둘은 2년 창으로 바꿔도 1~4점 차이라 그대로 둔다.
 
 장중 갱신(2026-12-01): CNN 지수는 미국 장중에 실시간으로 움직이는데 우리는 마감 뒤(07:20 KST)에만 계산해
 월요일 장중 CNN 31 대 우리 금요일 마감 21처럼 달라 보였다(같은 금요일 마감끼리는 CNN 25 대 21).
@@ -43,7 +48,7 @@ UA = {"User-Agent": "Mozilla/5.0"}
 YEAR = 252
 # 미장 전체(CNN과 같은 짜임의 일곱 항목 평균)에 더하는 값 — 2023-12~2025-09 CNN과 맞춤
 US_ALL_SHIFT = -1.1
-# 미장 전체의 백분위 창(2년). 1년이면 오른 장이 1년 이어진 뒤 조금만 빠져도 공포로 치우쳤다
+# 미장·국장 전체의 백분위 창(2년). 1년이면 오른 장이 1년 이어진 뒤 조금만 빠져도 공포로 치우쳤다
 US_WIN = 504
 
 
@@ -53,10 +58,10 @@ def _get(url: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
-def naver(sym: str) -> dict[str, float]:
+def naver(sym: str, years: int = 3) -> dict[str, float]:
     """날짜 → 종가"""
     b = datetime.now(KST)
-    a = b - timedelta(days=365 * 3)
+    a = b - timedelta(days=365 * years)
     rows = ast.literal_eval(_get(NAVER.format(sym=sym, a=a.strftime("%Y%m%d"), b=b.strftime("%Y%m%d"))).strip().replace("\n", ""))
     out = {}
     for row in rows[1:]:
@@ -179,27 +184,45 @@ def _pct_series(arr: list, win: int) -> list[float | None]:
     return out
 
 
-def sp500_breadth(days: list[str]) -> tuple[list[float | None], list[float | None]]:
-    """S&P 500 구성 종목으로 (52주 신고가 − 신저가 종목 비율 %, 50일선 위 종목 비율 %)을 날짜별로.
-    CNN의 '주가 강도'(NYSE 신고가 − 신저가)와 '주가 폭'을 대신한다"""
-    from collections import deque
+def _fetch_all(fn, syms: list[str], need: int, what: str) -> list[dict[str, float]]:
     from concurrent.futures import ThreadPoolExecutor
-
-    uni = json.load(open("src/data/us-universe.json", encoding="utf-8"))
-    syms = [x["symbol"].replace(".", "-") for x in uni["stocks"] if "SP500" in x["indexes"]]
 
     def get(sym: str):
         for _ in range(3):
             try:
-                return yahoo(sym, "5y")
+                return fn(sym)
             except Exception:
                 continue
         return None
 
     with ThreadPoolExecutor(8) as ex:
         got = [g for g in ex.map(get, syms) if g]
-    if len(got) < 400:
-        raise RuntimeError(f"S&P 500 종목 시세를 {len(got)}개만 받았다")
+    if len(got) < need:
+        raise RuntimeError(f"{what} 종목 시세를 {len(got)}개만 받았다")
+    return got
+
+
+def sp500_breadth(days: list[str]) -> tuple[list[float | None], list[float | None]]:
+    """S&P 500 구성 종목으로 (52주 신고가 − 신저가 종목 비율 %, 50일선 위 종목 비율 %)을 날짜별로.
+    CNN의 '주가 강도'(NYSE 신고가 − 신저가)와 '주가 폭'을 대신한다"""
+    uni = json.load(open("src/data/us-universe.json", encoding="utf-8"))
+    syms = [x["symbol"].replace(".", "-") for x in uni["stocks"] if "SP500" in x["indexes"]]
+    return breadth(days, _fetch_all(lambda s: yahoo(s, "5y"), syms, 400, "S&P 500"), 300)
+
+
+def kr_breadth(days: list[str], stocks_path: str) -> tuple[list[float | None], list[float | None]]:
+    """코스피 시가총액 상위 200종목(코스피200 대신 — 지금 기준 목록)으로 같은 두 값"""
+    d = json.load(open(stocks_path, encoding="utf-8"))
+    c = d["cols"]
+    rows = [r for r in d["rows"] if r[c.index("market")] == "KOSPI"]
+    rows.sort(key=lambda r: -(r[c.index("capEok")] or 0))
+    syms = [r[c.index("code")] for r in rows[:200]]
+    return breadth(days, _fetch_all(lambda s: naver(s, 5), syms, 160, "코스피 상위"), 120)
+
+
+def breadth(days: list[str], got: list[dict[str, float]], min_n: int) -> tuple[list[float | None], list[float | None]]:
+    from collections import deque
+
     pos = {d: i for i, d in enumerate(days)}
     n = len(days)
     hi, lo, v52, ab, v50 = ([0] * n for _ in range(5))
@@ -236,8 +259,8 @@ def sp500_breadth(days: list[str]) -> tuple[list[float | None], list[float | Non
                 qmax.popleft()
             while qmin[0] <= k - 251:
                 qmin.popleft()
-    hl = [(hi[i] - lo[i]) / v52[i] * 100 if v52[i] > 300 else None for i in range(n)]
-    a50 = [ab[i] / v50[i] * 100 if v50[i] > 300 else None for i in range(n)]
+    hl = [(hi[i] - lo[i]) / v52[i] * 100 if v52[i] > min_n else None for i in range(n)]
+    a50 = [ab[i] / v50[i] * 100 if v50[i] > min_n else None for i in range(n)]
     return hl, a50
 
 
@@ -287,6 +310,48 @@ def us_all_series() -> list[dict]:
     return out
 
 
+def kr_all_series(stocks_path: str) -> list[dict]:
+    """국장 전체(2026-12-06): 코스피200에 미장 전체와 같은 종목 폭 두 항목을 더한 여섯 항목.
+    ① 125일선 괴리 ② 상위 200종목 52주 신고가 − 신저가 비율 ③ 50일선 위 종목 비율 ④ 20일 실현 변동성(뒤집음)
+    ⑤ 코스피200 − 국고채 ETF 20일 수익률 ⑥ RSI 14일. ①~⑤는 지난 2년 안 백분위. 보정 없음(맞대 볼 공식 지수가 없다)"""
+    k = naver("KPI200", 5)
+    days = sorted(k)
+    c = [k[d] for d in days]
+    bm = naver("148070", 5)
+    bk = sorted(bm)
+    b, j, last = [], 0, None
+    for d in days:
+        while j < len(bk) and bk[j] <= d:
+            last = bm[bk[j]]
+            j += 1
+        b.append(last)
+    n = len(days)
+
+    def vol(i):
+        if i < 20:
+            return None
+        r = [math.log(c[t] / c[t - 1]) for t in range(i - 19, i + 1)]
+        m = sum(r) / 20
+        return -math.sqrt(sum((x - m) ** 2 for x in r) / 19)
+
+    raw = {
+        "momentum": [c[i] / (sum(c[i - 124 : i + 1]) / 125) - 1 if i >= 124 else None for i in range(n)],
+        "volatility": [vol(i) for i in range(n)],
+        "safe": [(c[i] / c[i - 20] - 1) - (b[i] / b[i - 20] - 1) if i >= 20 and b[i] and b[i - 20] else None for i in range(n)],
+    }
+    raw["strength"], raw["breadth"] = kr_breadth(days, stocks_path)
+    P = {k2: _pct_series(v, US_WIN) for k2, v in raw.items()}
+    P["rsi"] = rsi(c)
+    order = ["momentum", "strength", "breadth", "volatility", "safe", "rsi"]
+    out = []
+    for i, d in enumerate(days):
+        parts = {k2: P[k2][i] for k2 in order}
+        if any(v is None for v in parts.values()):
+            continue
+        out.append({"d": d, "score": min(100, max(0, round(sum(parts.values()) / len(parts)))), "parts": {k2: round(v) for k2, v in parts.items()}})
+    return out
+
+
 def us_live(date: str) -> bool:
     """미국 정규장(평일 09:30~16:00 뉴욕) 중이고 마지막 봉이 오늘 봉이면 장중 값"""
     from zoneinfo import ZoneInfo
@@ -312,13 +377,13 @@ def summary(s: list[dict], live: bool = False) -> dict:
     }
 
 
-def build() -> dict:
+def build(stocks_path: str = "public/data/kr-stocks.json") -> dict:
     kr_bond = naver("148070")
     us_bond = yahoo("IEF")
     return {
         "updated": datetime.now(KST).isoformat(timespec="minutes"),
         "kr": {
-            "all": summary(series(naver("KPI200"), kr_bond, None)),
+            "all": summary(kr_all_series(stocks_path)),
             "semi": summary(series(naver("396500"), kr_bond, None)),
         },
         "us": {
