@@ -235,8 +235,9 @@ const ICONS: Record<string, () => React.ReactElement> = {
 /** 트레이딩뷰 심볼 로고(파일 이름). 못 불러오면 위의 직접 그린 아이콘을 쓴다 */
 const LOGO = "https://s3-symbol-logo.tradingview.com/";
 const LOGOS: Record<string, string> = {
-  SMSN: "samsung-electronics",
-  SKHX: "sk-hynix",
+  SMSN: "samsung",
+  // 트레이딩뷰에 SK하이닉스 로고 파일이 없어 위키미디어 공용의 SK 그룹 로고를 쓴다(2026-12-07 확인)
+  SKHX: "https://commons.wikimedia.org/wiki/Special:FilePath/SK_logo.svg?width=64",
   SOXX: "ishares",
   KR200: "country/KR",
   NIGHT: "country/KR",
@@ -245,14 +246,14 @@ const LOGOS: Record<string, string> = {
   SPY: "spdr-sandp500-etf-tr",
   QQQ: "invesco",
   KRW: "country/KR",
-  USO: "united-states-commodity-funds",
+  USO: "crude-oil",
   WTI: "crude-oil",
-  BRENT: "brent-oil",
+  BRENT: "crude-oil",
   GOLD: "metal/gold",
   DXY: "indices/u-s-dollar-index",
   BTC: "crypto/XTVCBTC",
   "P-CL": "crude-oil",
-  "P-BRENT": "brent-oil",
+  "P-BRENT": "crude-oil",
   "P-GOLD": "metal/gold",
   "P-SILVER": "metal/silver",
   "P-NVDA": "nvidia",
@@ -260,7 +261,7 @@ const LOGOS: Record<string, string> = {
   "P-MU": "micron-technology",
   "P-TSM": "taiwan-semiconductor",
   "P-DXY": "indices/u-s-dollar-index",
-  HYUNDAI: "hyundai-motor",
+  HYUNDAI: "hyundai",
   "P-AAPL": "apple",
   "P-MSFT": "microsoft",
   "P-GOOGL": "alphabet",
@@ -285,7 +286,7 @@ function Icon({ id }: { id: string }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={check} className="tile-icon tile-logo" src={`${LOGO}${slug}.svg`} alt="" onError={() => setBad(true)} />
+      <img ref={check} className="tile-icon tile-logo" src={slug.startsWith("https://") ? slug : `${LOGO}${slug}.svg`} alt="" onError={() => setBad(true)} />
       <span className="cap-icon">{ICONS[id]?.()}</span>
     </>
   );
