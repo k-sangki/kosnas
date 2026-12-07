@@ -1,0 +1,15 @@
+name: probe hl (임시)
+on:
+  push:
+    branches: [claude/project-thread-r1lgz9]
+    paths: [.github/workflows/probe-hl.yml]
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for c in xyz:KR200 xyz:SP500 xyz:XYZ100 xyz:SMSN xyz:SKHX xyz:EWY xyz:NVDA xyz:MU xyz:TSM xyz:AVGO xyz:GOLD xyz:VIX xyz:KRW; do
+            curl -s -X POST https://api.hyperliquid.xyz/info -H 'Content-Type: application/json' \
+              -d "{\"type\":\"candleSnapshot\",\"req\":{\"coin\":\"$c\",\"interval\":\"1d\",\"startTime\":0,\"endTime\":9999999999999}}" \
+              | jq -r --arg c "$c" 'if type=="array" and length>0 then "\($c) n=\(length) first=\(.[0].t/1000|strftime("%Y-%m-%d")) last=\(.[-1].t/1000|strftime("%Y-%m-%d"))" else "\($c) none" end'
+          done
