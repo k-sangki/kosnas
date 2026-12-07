@@ -2,14 +2,21 @@ name: probe hl (임시)
 on:
   push:
     branches: [claude/project-thread-r1lgz9]
-    paths: [.github/workflows/probe-hl.yml]
+    paths: [.github/workflows/probe-hl.yml, collector/fear_greed.py]
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: |
-          for c in xyz:KR200 xyz:SP500 xyz:XYZ100 xyz:SMSN xyz:SKHX xyz:EWY xyz:NVDA xyz:MU xyz:TSM xyz:AVGO xyz:GOLD xyz:VIX xyz:KRW; do
-            curl -s -X POST https://api.hyperliquid.xyz/info -H 'Content-Type: application/json' \
-              -d "{\"type\":\"candleSnapshot\",\"req\":{\"coin\":\"$c\",\"interval\":\"1d\",\"startTime\":0,\"endTime\":9999999999999}}" \
-              | jq -r --arg c "$c" 'if type=="array" and length>0 then "\($c) n=\(length) first=\(.[0].t/1000|strftime("%Y-%m-%d")) last=\(.[-1].t/1000|strftime("%Y-%m-%d"))" else "\($c) none" end'
-          done
+          python collector/fear_greed.py --out /tmp/fg.json
+          python - <<'PY'
+          import json
+          d=json.load(open('/tmp/fg.json'))
+          for m in ('kr','us'):
+            for k in ('all','semi'):
+              g=d[m][k]
+              print(m,k,g.get('date'),'score',g.get('score'),'prev',g.get('prev'),'week',g.get('week'),'month',g.get('month'),'parts',g.get('parts'),'hist',len(g.get('hist') or []))
+          PY
