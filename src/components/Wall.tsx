@@ -11,7 +11,7 @@ import { WALL_MAX, type Thumb, type WallAction, type WallPost, type WallState } 
  * 캡처에는 들어가지 않는다.
  */
 /** 애드센스 승인 전까지 꺼 둔다(2026-11-17 SK). 꺼져 있어도 운영자 키가 있는 브라우저에는 보인다 */
-export const WALL_ENABLED = false;
+export const WALL_ENABLED = true;
 
 /** 투표함과 같은 브라우저 익명 번호를 쓴다 */
 const VOTER_KEY = "kosnas:poll:voter";
@@ -82,7 +82,8 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
   const [error, setError] = useState("");
   const hint = useSyncExternalStore(noop, readHint, serverHint);
   const [busy, setBusy] = useState(false);
-  const [reported, setReported] = useState<number[]>([]);
+  const [replyTo, setReplyTo] = useState<number | null>(null);
+  const [reply, setReply] = useState("");
   const [now, setNow] = useState(() => Date.now());
 
   const load = useCallback(async () => {
@@ -114,7 +115,7 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
   }, [error]);
 
   const send = async (a: WallAction) => {
-    const r = await fetch("/api/wall", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(a) }).catch(() => null);
+    const r = await fetch(`/api/wall${full ? "?n=full" : ""}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(a) }).catch(() => null);
     if (!r) {
       setError("연결이 끊겼어요. 잠시 뒤에 다시 해 주세요.");
       return false;
@@ -136,30 +137,97 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
     setBusy(false);
   };
 
+  const submitReply = async (ev: React.FormEvent, parent: number) => {
+    ev.preventDefault();
+    if (!reply.trim() || busy) return;
+    setBusy(true);
+    if (await send({ type: "post", text: reply, voter: voterId(), parent, ...(admin ? { key: admin } : {}) })) {
+      setReply("");
+      setReplyTo(null);
+    }
+    setBusy(false);
+  };
+
   const thumb = (p: WallPost, v: Exclude<Thumb, 0>) => {
     const next: Thumb = p.mine === v ? 0 : v;
     // 먼저 화면에 반영하고 서버 답으로 맞춘다
-    setS((cur) =>
-      cur && {
-        ...cur,
-        posts: cur.posts.map((x) =>
-          x.id !== p.id
-            ? x
-            : {
-                ...x,
-                mine: next,
-                up: x.up - (x.mine === 1 ? 1 : 0) + (next === 1 ? 1 : 0),
-                down: x.down - (x.mine === -1 ? 1 : 0) + (next === -1 ? 1 : 0),
-              },
-        ),
-      },
-    );
+    const bump = (x: WallPost) =>
+      x.id !== p.id
+        ? x
+        : {
+            ...x,
+            mine: next,
+            up: x.up - (x.mine === 1 ? 1 : 0) + (next === 1 ? 1 : 0),
+            down: x.down - (x.mine === -1 ? 1 : 0) + (next === -1 ? 1 : 0),
+          };
+    setS((cur) => cur && { ...cur, posts: cur.posts.map(bump), replies: (cur.replies ?? []).map(bump) });
     send({ type: "thumb", id: p.id, voter: voterId(), v: next }).then((ok) => {
       if (!ok) load();
     });
   };
 
   const len = Array.from(text).length;
+
+  // 댓글은 parent로 이어 붙인다(오래된 것부터). 깊이는 서버가 3단까지로 맞춘다
+  const kids = new Map<number, WallPost[]>();
+  for (const r of s?.replies ?? []) {
+    if (r.parent == null) continue;
+    const list = kids.get(r.parent) ?? [];
+    list.push(r);
+    kids.set(r.parent, list);
+  }
+
+  // 신고·차단 버튼은 없다(2026-12-08 SK). 삭제는 운영자에게만 보인다
+  // 함수로 그린다(안에서 컴포넌트를 만들면 글자 칠 때마다 다시 만들어져 입력 칸이 초점을 잃는다)
+  const item = (p: WallPost) => {
+    const sub = kids.get(p.id) ?? [];
+    return (
+      <li key={p.id} className={p.depth ? "wall-item wall-reply" : "wall-item"}>
+        <span className="wall-tag">
+          {p.nick}
+          {p.own && <em className="wall-mine"> · 내 글</em>}
+        </span>
+        <p className="wall-text">
+          {p.text}
+          <small>{ago(p.at, now)}</small>
+        </p>
+        <div className="wall-actions">
+          {/* 좋아요(하트)만 — 싫어요는 뺐다(2026-12-07 SK) */}
+          <button type="button" className={`wall-thumb${p.mine === 1 ? " on up" : ""}`} aria-pressed={p.mine === 1} aria-label="좋아요" onClick={() => thumb(p, 1)}>
+            {p.mine === 1 ? "♥" : "♡"} <b>{p.up}</b>
+          </button>
+          <button
+            type="button"
+            className="wall-reply-btn"
+            onClick={() => {
+              setReplyTo(replyTo === p.id ? null : p.id);
+              setReply("");
+            }}
+          >
+            {replyTo === p.id ? "닫기" : sub.length ? `댓글 ${sub.length}` : "댓글"}
+          </button>
+          {admin && (
+            <button type="button" className="wall-report chat-admin" onClick={() => send({ type: "admin", id: p.id, key: admin, action: "delete" })}>
+              삭제
+            </button>
+          )}
+        </div>
+        {replyTo === p.id && (
+          <form className="wall-form wall-reply-form" onSubmit={(e) => submitReply(e, p.id)}>
+            <input value={reply} maxLength={WALL_MAX} onChange={(e) => setReply(e.target.value)} placeholder={`${p.nick}님에게 댓글`} aria-label="댓글" autoFocus />
+            <button type="submit" disabled={!reply.trim() || busy}>
+              달기
+            </button>
+          </form>
+        )}
+        {sub.length > 0 && (
+          <ul className="wall-list wall-sub">
+            {sub.map(item)}
+          </ul>
+        )}
+      </li>
+    );
+  };
 
   return (
     <section className="card wall no-capture" aria-label="오늘의 한마디">
@@ -201,55 +269,11 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
       {s && s.posts.length === 0 && <p className="muted wall-empty">아직 남긴 글이 없어요. 첫 한마디를 남겨 보세요.</p>}
       {!s && <p className="muted wall-empty">불러오는 중…</p>}
       <ul className="wall-list">
-        {s?.posts.map((p) => (
-          <li key={p.id} className="wall-item">
-            <span className="wall-tag">{p.nick}{p.own && <em className="wall-mine"> · 내 글</em>}</span>
-            <p className="wall-text">
-              {p.text}
-              <small>{ago(p.at, now)}</small>
-            </p>
-            <div className="wall-actions">
-              {/* 좋아요(하트)만 — 싫어요는 뺐다(2026-12-07 SK) */}
-              <button type="button" className={`wall-thumb${p.mine === 1 ? " on up" : ""}`} aria-pressed={p.mine === 1} aria-label="좋아요" onClick={() => thumb(p, 1)}>
-                {p.mine === 1 ? "♥" : "♡"} <b>{p.up}</b>
-              </button>
-              {!p.own && (
-                <button
-                  type="button"
-                  className="wall-report"
-                  disabled={reported.includes(p.id)}
-                  onClick={() => {
-                    if (!confirm("이 글을 신고할까요? 여러 사람이 신고하면 숨겨집니다.")) return;
-                    setReported((v) => [...v, p.id]);
-                    send({ type: "report", id: p.id, voter: voterId() });
-                  }}
-                >
-                  {reported.includes(p.id) ? "신고함" : "신고"}
-                </button>
-              )}
-              {admin && (
-                <>
-                  <button type="button" className="wall-report chat-admin" onClick={() => send({ type: "admin", id: p.id, key: admin, action: "delete" })}>
-                    삭제
-                  </button>
-                  <button
-                    type="button"
-                    className="wall-report chat-admin"
-                    onClick={() => {
-                      if (confirm(`${p.nick}의 그날 글을 모두 지우고 오늘 글쓰기를 막을까요?`)) send({ type: "admin", id: p.id, key: admin, action: "ban" });
-                    }}
-                  >
-                    차단
-                  </button>
-                </>
-              )}
-            </div>
-          </li>
-        ))}
+        {s?.posts.map(item)}
       </ul>
       <Fold small title="이용 규칙">
         <p className="muted small-note">
-        누구나 보는 익명 한마디예요. 욕설은 가려지고 링크·연락처·종목 추천·단톡방 홍보는 올릴 수 없으며, 신고가 3번 모이면 숨겨집니다. 닉네임은 이 브라우저에 고정으로 붙고, IP는 저장하지
+        누구나 보는 익명 한마디예요. 욕설은 가려지고 링크·연락처·종목 추천·단톡방 홍보는 올릴 수 없으며, 규칙에 어긋난 글은 운영자가 지웁니다. 닉네임은 이 브라우저에 고정으로 붙고, IP는 저장하지
         않아요. 투자 판단은 본인 몫이에요.
         </p>
       </Fold>

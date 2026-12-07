@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { WALL_GAP_MS, WALL_MAX, WALL_PER_DAY, checkWallText, isPromo, nickFromBytes, isThumb, isVoterId, wallDay, wallLimit } from "./wall";
+import { WALL_GAP_MS, WALL_MAX, WALL_PER_DAY, WALL_REPLY_GAP_MS, WALL_REPLY_PER_DAY, checkWallText, isPromo, nickFromBytes, isThumb, isVoterId, wallDay, wallLimit } from "./wall";
 
 describe("오늘의 한 줄 규칙", () => {
   it("담벼락 날짜는 아침 8시(KST)에 바뀐다", () => {
@@ -39,6 +39,15 @@ describe("오늘의 한 줄 규칙", () => {
     expect(wallLimit([1_000_000], 1_000_000 + WALL_GAP_MS)).toBeNull();
     const day = Array.from({ length: WALL_PER_DAY }, (_, k) => k * 3600_000);
     expect(wallLimit(day, 99 * 3600_000)).not.toBeNull();
+  });
+
+  it("댓글은 10초 간격, 하루 50개", () => {
+    expect(wallLimit([1_000_000], 1_000_000 + WALL_REPLY_GAP_MS - 1, true)).not.toBeNull();
+    expect(wallLimit([1_000_000], 1_000_000 + WALL_REPLY_GAP_MS, true)).toBeNull();
+    const ten = Array.from({ length: WALL_PER_DAY }, (_, k) => k * 60_000);
+    expect(wallLimit(ten, 99 * 3600_000, true)).toBeNull();
+    const day = Array.from({ length: WALL_REPLY_PER_DAY }, (_, k) => k * 60_000);
+    expect(wallLimit(day, 99 * 3600_000, true)).not.toBeNull();
   });
 
   it("닉네임은 같은 바이트면 늘 같고, 한글 두 단어", () => {

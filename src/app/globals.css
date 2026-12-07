@@ -5104,3 +5104,22 @@ body:has(.tabbar) .toast {
   color: var(--muted);
   text-decoration: none;
 }
+.wall-reply-btn {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wall-sub {
+  margin: 6px 0 0 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+.wall-item.wall-reply {
+  padding: 6px 0;
+  border-top: 0;
+}
+.wall-reply-form {
+  margin: 6px 0 0;
+}
