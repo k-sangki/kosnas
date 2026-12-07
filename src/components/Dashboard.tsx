@@ -752,7 +752,7 @@ export function Dashboard({ d }: { d: NightData | null }) {
               data-tile={id}
               // 캡처 공유에서 고를 수 있는 카드(위젯 카드는 찍히지 않아 뺀다)
               {...(t.kind !== "tv" && { "data-cap": id, "data-cap-label": t.label })}
-              className={`tile${held === id ? " held" : ""}${t.kind === "tv" ? " no-capture" : ""}${href ? " linked" : ""}`}
+              className={`tile${held === id ? " held" : ""}${t.kind === "tv" ? " no-capture tile-tv" : ""}${href ? " linked" : ""}`}
               {...props(id)}
               {...(go && {
                 role: "link",

@@ -1326,6 +1326,15 @@ body:has(.fab-bar) .foot {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+/* 트레이딩뷰 위젯은 좁은 칸에서 줄여 그려 글자가 아주 작아진다 → 휴대폰에서는 한 줄을 다 쓴다(2026-12-08 SK) */
+@media (max-width: 600px) {
+  .dash-grid {
+    grid-auto-flow: row dense;
+  }
+  .tile-tv {
+    grid-column: 1 / -1;
+  }
+}
 .tile {
   background: var(--card);
   border-radius: var(--radius-sm);
