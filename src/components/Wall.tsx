@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Fold } from "./Fold";
 import { WALL_MAX, type Thumb, type WallAction, type WallPost, type WallState } from "@/lib/wall";
 
@@ -15,6 +16,21 @@ export const WALL_ENABLED = false;
 /** 투표함과 같은 브라우저 익명 번호를 쓴다 */
 const VOTER_KEY = "kosnas:poll:voter";
 /** 운영자 키(채팅과 같다. https://kosnas.com/?chatadmin=<키> 로 한 번 열면 저장된다) */
+/** 입력 칸 안내 문구 — 열 때마다 하나 골라 보인다(SK 2026-12-07: 디시 느낌 약간). 서버 그림은 첫 문구. */
+const HINTS = [
+  "떡상각? 떡락각? 한 줄 ㄱㄱ",
+  "물렸냐? 한 줄로 털어놔",
+  "존버냐 손절이냐 그것이 문제로다",
+  "오늘 장 세 줄 요약은 사치, 한 줄 ㄱ",
+  "내일 시초가 예언 한 줄 (책임은 안 짐)",
+  "평단 공개 안 해도 됨. 기분만 한 줄",
+  "익절은 언제나 옳다. 님 한마디는?",
+  "개미 1의 한마디 ㄱ",
+];
+const pickHint = HINTS[Math.floor(Math.random() * HINTS.length)];
+const readHint = () => pickHint;
+const serverHint = () => HINTS[0];
+
 const ADMIN_KEY = "kosnas:chat:admin";
 const REFRESH_MS = 60_000;
 
@@ -53,27 +69,29 @@ function ago(at: number, now: number) {
   return `${Math.floor(m / 60)}시간 전`;
 }
 
-export function Wall() {
+/** full: 전용 페이지(/talk) — 글을 더 많이 보이고 '더 보기' 링크가 없다 */
+export function Wall({ full = false }: { full?: boolean }) {
   const admin = useSyncExternalStore(noop, readAdmin, () => "");
   if (!WALL_ENABLED && !admin) return null;
-  return <WallCard admin={admin} />;
+  return <WallCard admin={admin} full={full} />;
 }
 
-function WallCard({ admin }: { admin: string }) {
+function WallCard({ admin, full }: { admin: string; full: boolean }) {
   const [s, setS] = useState<WallState | null>(null);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
+  const hint = useSyncExternalStore(noop, readHint, serverHint);
   const [busy, setBusy] = useState(false);
   const [reported, setReported] = useState<number[]>([]);
   const [now, setNow] = useState(() => Date.now());
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch(`/api/wall?voter=${encodeURIComponent(voterId())}`, { cache: "no-store" });
+      const r = await fetch(`/api/wall?voter=${encodeURIComponent(voterId())}${full ? "&n=full" : ""}`, { cache: "no-store" });
       if (r.ok) setS(await r.json());
     } catch {}
     setNow(Date.now());
-  }, []);
+  }, [full]);
 
   useEffect(() => {
     const first = setTimeout(load, 0);
@@ -144,17 +162,16 @@ function WallCard({ admin }: { admin: string }) {
   const len = Array.from(text).length;
 
   return (
-    <section className="card wall no-capture" aria-label="투자자 한마디">
-      <h2 className="wall-title">
-        투자자 한마디
-        {!WALL_ENABLED && <span className="chat-admin-note">운영자에게만 보임</span>}
-      </h2>
+    <section className="card wall no-capture" aria-label="오늘의 한마디">
+      {/* 제목은 화면에 두지 않는다(2026-12-07 SK). 읽기 도구용 제목만 */}
+      <h2 className="sr-only">오늘의 한마디</h2>
+      {!WALL_ENABLED && <p className="chat-admin-note">운영자에게만 보임</p>}
       <form className="wall-form" onSubmit={submit}>
         <input
           value={text}
           maxLength={WALL_MAX}
           onChange={(e) => setText(e.target.value)}
-          placeholder="지금 시장 느낌을 한 줄로"
+          placeholder={hint}
           aria-label="한 줄"
         />
         {/* 글자 수는 거의 다 찼을 때만 보인다(2026-12-07 SK: 설명 줄 없이) */}
@@ -175,7 +192,11 @@ function WallCard({ admin }: { admin: string }) {
       )}
       <div className="wall-head">
         <span>{s ? `${s.total}개` : ""}</span>
-        {s && s.total > s.posts.length && <span className="muted">최근 {s.posts.length}개</span>}
+        {s && s.total > s.posts.length && !full && (
+          <Link className="wall-more" href="/talk">
+            더 보기 ›
+          </Link>
+        )}
       </div>
       {s && s.posts.length === 0 && <p className="muted wall-empty">아직 남긴 글이 없어요. 첫 한마디를 남겨 보세요.</p>}
       {!s && <p className="muted wall-empty">불러오는 중…</p>}

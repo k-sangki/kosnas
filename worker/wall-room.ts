@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import {
   WALL_HIDE_REPORTS,
   WALL_SHOW,
+  WALL_SHOW_FULL,
   checkWallText,
   isThumb,
   isVoterId,
@@ -49,7 +50,7 @@ export class WallRoom extends DurableObject {
     );
   }
 
-  private async state(now: number, voter: string | null): Promise<WallState> {
+  private async state(now: number, voter: string | null, limit = WALL_SHOW): Promise<WallState> {
     const sql = this.ctx.storage.sql;
     const day = wallDay(now);
     const rows = sql
@@ -60,7 +61,7 @@ export class WallRoom extends DurableObject {
            (SELECT v FROM thumb t WHERE t.post_id = p.id AND t.voter = ?) AS mine
          FROM post p WHERE p.hidden = 0 ORDER BY p.id DESC LIMIT ?`,
         voter ?? "",
-        WALL_SHOW,
+        limit,
       )
       .toArray();
     const total = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM post WHERE hidden = 0`).one().n;
@@ -90,7 +91,8 @@ export class WallRoom extends DurableObject {
     const url = new URL(req.url);
     if (req.method === "GET") {
       const v = url.searchParams.get("voter");
-      return json(await this.state(now, isVoterId(v) ? v : null));
+      // n=full: 전용 페이지(/talk)용으로 더 많이
+      return json(await this.state(now, isVoterId(v) ? v : null, url.searchParams.get("n") === "full" ? WALL_SHOW_FULL : WALL_SHOW));
     }
     if (req.method !== "POST") return new Response("method", { status: 405 });
     let a: WallAction;

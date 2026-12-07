@@ -5099,3 +5099,8 @@ body:has(.tabbar) .toast {
   color: var(--up);
   font-weight: 700;
 }
+.wall-more {
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}

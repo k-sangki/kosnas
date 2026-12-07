@@ -6,7 +6,10 @@
 import { checkText, randomNick } from "./chat";
 
 export const WALL_MAX = 60;
-export const WALL_SHOW = 30;
+/** 첫 화면에 보이는 글 수(2026-12-07 SK: 30개는 많다 → 10개, 더 보려면 /talk) */
+export const WALL_SHOW = 10;
+/** 전용 페이지(/talk)에 보이는 글 수 */
+export const WALL_SHOW_FULL = 100;
 /** 하루가 바뀌는 시각(KST 시). 이 시각에 담벼락을 비운다 */
 export const RESET_HOUR = 8;
 /** 같은 사람(그날 꼬리표)이 다음 글을 쓰기까지 기다리는 시간과 하루에 쓸 수 있는 수 */
