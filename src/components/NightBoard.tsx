@@ -19,7 +19,7 @@ import { CaptureSheet } from "./CaptureSheet";
 import { Fold } from "./Fold";
 import { Chat } from "./Chat";
 import { Wall } from "./Wall";
-import { Dashboard } from "./Dashboard";
+import { Dashboard, QuoteStrip } from "./Dashboard";
 import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
 import { FearGreed } from "./FearGreed";
@@ -333,6 +333,8 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         <EconBand />
         {/* 국장·미장 공포·탐욕 추정 계기판(2026-11-24 SK: 추정 카드 바로 위) */}
         {FEAR_GREED_VISIBLE && <FearGreed />}
+        {/* 공탐 자리에 원/달러·유가 한 줄(2026-12-07 SK) — 첫 화면만 */}
+        {!fixed && <QuoteStrip d={d} />}
         {/* 첫 화면은 큰 추정 카드 대신 시세 카드 하나(2026-12-07 SK) — 큰 카드는 /night(검색 주인 페이지)에만 */}
         {fixed && (
           <section

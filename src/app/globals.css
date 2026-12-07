@@ -5059,3 +5059,36 @@ body:has(.tabbar) .toast {
   font-weight: 500;
   color: var(--muted);
 }
+
+/* ---------- 첫 화면 원/달러·유가 한 줄(2026-12-07 SK) ---------- */
+.quote-strip {
+  display: flex;
+  /* 한 줄에 모두(2026-12-07 SK). 좁으면 글자를 줄인다 */
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 4px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(11px, 3.2vw, 14px);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.qs-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.qs-name {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.qs-price {
+  font-variant-numeric: tabular-nums;
+}
+.qs-chg {
+  font-size: 0.92em;
+  font-weight: 600;
+}

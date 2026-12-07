@@ -336,6 +336,52 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
   );
 }
 
+/** 무기한선물 한 종목의 지금 가격과 등락률(카드와 같은 기준: extra는 REF_RULES·주말 기준, 그 밖은 15:45 대비) */
+function quoteOf(coin: string, d: NightData | null) {
+  const x = d?.extra?.[coin];
+  if (x) {
+    const price = x.fri ? x.fri.close : x.price;
+    const ref = x.wk ? x.wk.close : x.fri ? x.fri.prev : x.prev;
+    return { price, chg: ref ? (price / ref - 1) * 100 : null };
+  }
+  const i = d?.inputs.find((v) => v.coin === coin);
+  return i ? { price: i.price, chg: i.chg } : null;
+}
+
+const STRIP: { coin: string; label: string; pre: string; post?: string; href?: string }[] = [
+  { coin: "KRW", label: "원/달러", pre: "₩", post: "원" },
+  { coin: "CL", label: "유가(WTI)", pre: "$", href: "/weekend-oil" },
+];
+
+/** 원/달러·유가 한 줄(그래프 없이). 2026-12-07 SK: 공탐 계기판이 있던 자리 */
+export function QuoteStrip({ d }: { d: NightData | null }) {
+  return (
+    <div className="quote-strip" data-cap="strip" data-cap-label="원/달러·유가">
+      {STRIP.map((s) => {
+        const q = quoteOf(s.coin, d);
+        const body = (
+          <>
+            <span className="qs-name">{s.label}</span>
+            <b className="qs-price">
+              {q ? `${s.pre}${fmt(q.price)}${s.post ?? ""}` : "…"}
+            </b>
+            {q?.chg != null && <span className={`qs-chg ${tone(q.chg)}`}>{`${q.chg > 0 ? "+" : ""}${fmt(q.chg)}%`}</span>}
+          </>
+        );
+        return s.href ? (
+          <a key={s.coin} className="qs-item" href={s.href}>
+            {body}
+          </a>
+        ) : (
+          <span key={s.coin} className="qs-item">
+            {body}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /** 코스피 야간선물 추정 카드: 지금 추정값·등락률과 야간 구간 선 차트(점선 = 등락 기준값) */
 function NightBody({ d }: { d: NightData | null }) {
   // data-snap: 서버(Worker)가 최근 추정값을 미리 넣는 자리(lib/snapshot.ts). 받아 오면 덮어쓴다
