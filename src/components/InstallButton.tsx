@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 interface InstallPrompt extends Event {
@@ -63,7 +63,7 @@ function remember() {
 }
 
 /**
- * 홈 화면에 추가 버튼.
+ * 앱 설치(홈 화면에 추가) 버튼.
  * 안드로이드·PC 크롬은 브라우저 설치 창을 띄우고, 이미 설치했으면 브라우저가 알려주지 않아 버튼이 숨는다.
  * 아이폰은 설치 창을 띄울 수 없어 공유 메뉴 안내를 보여주고, "이미 추가했어요"를 누르면 다시 보이지 않는다.
  * 네이버·카카오톡 같은 앱 안 브라우저는 홈 화면 추가가 안 된다. 카카오톡은 바깥 브라우저로,
@@ -139,52 +139,106 @@ export function InstallButton() {
 
   const close = () => setGuide(null);
   const shareIcon = (
-    <svg className="ios-share-icon" viewBox="0 0 24 24" aria-label="공유" role="img">
-      <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className="ig-svg" viewBox="0 0 24 24" aria-label="공유" role="img">
+      <path
+        d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
+  );
+  const addIcon = (
+    <svg className="ig-svg" viewBox="0 0 24 24" aria-hidden>
+      <rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+  const moreIcon = (
+    <svg className="ig-svg" viewBox="0 0 24 24" aria-label="더보기" role="img">
+      <circle cx="5.5" cy="12" r="1.8" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+      <circle cx="18.5" cy="12" r="1.8" fill="currentColor" />
+    </svg>
+  );
+  const compassIcon = (
+    <svg className="ig-svg" viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" />
+    </svg>
+  );
+  const checkIcon = (
+    <svg className="ig-svg" viewBox="0 0 24 24" aria-hidden>
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+
+  const head = (title: string) => (
+    <div className="ig-head">
+      <span className="ig-badge">
+        <DownloadIcon />
+      </span>
+      <div>
+        <b>{title}</b>
+        <small>무료 · 앱스토어 없이 10초면 끝</small>
+      </div>
+    </div>
+  );
+
+  const steps = (items: [ReactNode, ReactNode, ReactNode][]) => (
+    <ol className="ig-steps">
+      {items.map(([icon, title, sub], i) => (
+        <li key={i}>
+          <span className="ig-num">{i + 1}</span>
+          <div className="ig-text">
+            <b>{title}</b>
+            {sub && <small>{sub}</small>}
+          </div>
+          <span className="ig-icon">{icon}</span>
+        </li>
+      ))}
+    </ol>
   );
 
   return (
     <>
       <button className="fab fab-sub" onClick={click}>
-        <span aria-hidden>＋</span> 홈 화면에 추가
+        <DownloadIcon /> 앱 설치
       </button>
       {/* 버튼 줄이 transform을 써서, 안내 창은 body에 그려야 화면 전체를 덮는다 */}
       {guide &&
         createPortal(
-          <div className={`sheet-bg${guide === "ios" ? " install-ios" : ""}`} onClick={close} role="dialog" aria-modal="true" aria-label="홈 화면에 추가 방법">
+          <div className={`sheet-bg${guide === "ios" ? " install-ios" : ""}`} onClick={close} role="dialog" aria-modal="true" aria-label="KosNas 앱 설치 방법">
             <div className="sheet install-guide" onClick={(e) => e.stopPropagation()}>
               {guide === "ready" && (
                 <>
-                  <b>홈 화면에 KosNas 추가하기</b>
-                  <p>아래 버튼을 누르고, 뜨는 창에서 <b>설치</b>를 누르면 끝이에요.</p>
+                  {head("KosNas 앱 설치")}
+                  <p className="ig-lead">
+                    아래 <b>설치하기</b>를 누르고, 뜨는 창에서 <b>설치</b>만 누르면 끝이에요.
+                  </p>
                   <div className="install-actions">
                     <button className="share-btn" onClick={close}>
                       나중에
                     </button>
                     <button className="share-btn primary" onClick={install}>
-                      홈 화면에 추가
+                      설치하기
                     </button>
                   </div>
                 </>
               )}
               {guide === "inapp" && (
                 <>
-                  <b>지금 앱 안에서는 홈 화면에 추가할 수 없어요</b>
-                  <ol>
-                    <li>
-                      화면 아래(또는 위)의 <b>⋯</b> 또는 <b>공유</b> 버튼을 누르세요.
-                    </li>
-                    <li>
-                      <b>Safari로 열기</b>(또는 &lsquo;다른 브라우저로 열기&rsquo;)를 누르세요.
-                    </li>
-                    <li>
-                      Safari에서 {shareIcon} <b>공유 → 홈 화면에 추가</b>를 누르세요.
-                    </li>
-                  </ol>
+                  {head("Safari에서 설치할 수 있어요")}
+                  {steps([
+                    [moreIcon, <>더보기 또는 공유 누르기</>, "화면 아래나 위 모서리의 ⋯ 버튼"],
+                    [compassIcon, <>Safari로 열기</>, "‘다른 브라우저로 열기’도 괜찮아요"],
+                    [addIcon, <>공유 → 홈 화면에 추가</>, "Safari 아래 가운데 공유 버튼에서"],
+                  ])}
                   <div className="install-actions">
                     <button className="share-btn" onClick={done}>
-                      이미 추가했어요
+                      이미 설치했어요
                     </button>
                     <button className="share-btn primary" onClick={close}>
                       확인
@@ -194,21 +248,15 @@ export function InstallButton() {
               )}
               {guide === "ios" && (
                 <>
-                  <b>홈 화면에 KosNas 추가하기</b>
-                  <ol>
-                    <li>
-                      화면 아래의 {shareIcon} <b>공유</b> 버튼을 누르세요. 안 보이면 <b>⋯</b>를 먼저 누르세요.
-                    </li>
-                    <li>
-                      메뉴를 내려 <b>홈 화면에 추가</b>를 누르세요.
-                    </li>
-                    <li>
-                      오른쪽 위 <b>추가</b>를 누르면 끝이에요.
-                    </li>
-                  </ol>
+                  {head("KosNas 앱 설치")}
+                  {steps([
+                    [shareIcon, <>공유 버튼 누르기</>, <>화면 아래 가운데 · 안 보이면 ⋯ 먼저</>],
+                    [addIcon, <>홈 화면에 추가</>, "메뉴를 조금 내리면 있어요"],
+                    [checkIcon, <>오른쪽 위 추가</>, "홈 화면에 KosNas 아이콘이 생겨요"],
+                  ])}
                   <div className="install-actions">
                     <button className="share-btn" onClick={done}>
-                      이미 추가했어요
+                      이미 설치했어요
                     </button>
                     <button className="share-btn primary" onClick={close}>
                       확인
@@ -226,5 +274,14 @@ export function InstallButton() {
           document.body,
         )}
     </>
+  );
+}
+
+/** 설치(내려받기) 아이콘: 아래 화살표 + 받침 */
+function DownloadIcon() {
+  return (
+    <svg className="dl-icon" viewBox="0 0 24 24" aria-hidden>
+      <path d="M12 3.5v11M7 10l5 5 5-5M4.5 16v3.5h15V16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
