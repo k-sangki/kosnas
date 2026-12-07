@@ -266,7 +266,7 @@ function Chart({ d }: { d: NightData }) {
 }
 
 /** 캡처 공유에서 처음 골라 둘 카드(2026-11-10 SK) */
-const CAP_PICK = ["night", "SMSN", "SKHX"];
+const CAP_PICK = ["night", "NIGHT", "SMSN", "SKHX"];
 
 /**
  * heading: 카드 제목 태그. fixed: 검색용 고정 제목(/night의 h1). 주면 카드 제목을 이것으로 고정하고
@@ -333,47 +333,51 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         <EconBand />
         {/* 국장·미장 공포·탐욕 추정 계기판(2026-11-24 SK: 추정 카드 바로 위) */}
         {FEAR_GREED_VISIBLE && <FearGreed />}
-        <section
-          className="card night"
-          data-cap="night"
-          data-cap-label="코스피 야간선물"
-        >
-          <div className="night-top">
-            {fixed ? (
-              <Title className="night-title">
-                {fixed} <span className="night-kind">{kindOf(state)}</span>
-              </Title>
-            ) : (
-              <Title className="night-title">{titleOf(d, state)}</Title>
+        {/* 첫 화면은 큰 추정 카드 대신 시세 카드 하나(2026-12-07 SK) — 큰 카드는 /night(검색 주인 페이지)에만 */}
+        {fixed && (
+          <section
+            className="card night"
+            data-cap="night"
+            data-cap-label="코스피 야간선물"
+          >
+            <div className="night-top">
+              {fixed ? (
+                <Title className="night-title">
+                  {fixed} <span className="night-kind">{kindOf(state)}</span>
+                </Title>
+              ) : (
+                <Title className="night-title">{titleOf(d, state)}</Title>
+              )}
+              {d && <span className="night-upd">{hhmm(d.updated)} 갱신</span>}
+            </div>
+            {weekend && (
+              <p className="muted small-note night-wk">
+                주말은 거래가 얇아 월요일 시가와의 오차가 평일보다 커질 수 있어요.
+              </p>
             )}
-            {d && <span className="night-upd">{hhmm(d.updated)} 갱신</span>}
-          </div>
-          {weekend && (
-            <p className="muted small-note night-wk">
-              주말은 거래가 얇아 월요일 시가와의 오차가 평일보다 커질 수 있어요.
-            </p>
-          )}
-          {d ? (
-            <Main d={d} />
-          ) : (
-            // data-snap: 서버(Worker)가 최근 추정값·기준 시각을 미리 넣는 자리(lib/snapshot.ts). 받아 오면 덮어쓴다
-            <p className="muted" data-snap="night" suppressHydrationWarning>
-              {err
-                ? `자료를 불러오지 못했습니다. 잠시 뒤 다시 시도합니다. (${err})`
-                : "불러오는 중…"}
-            </p>
-          )}
-          {d && err && (
-            <p className="muted small-note">
-              마지막 갱신 뒤 자료를 받지 못했습니다.
-            </p>
-          )}
-          {d && state !== "day" && <NightContext pct={d.chgPct} at={d.updated} />}
-        </section>
+            {d ? (
+              <Main d={d} />
+            ) : (
+              // data-snap: 서버(Worker)가 최근 추정값·기준 시각을 미리 넣는 자리(lib/snapshot.ts). 받아 오면 덮어쓴다
+              <p className="muted" data-snap="night" suppressHydrationWarning>
+                {err
+                  ? `자료를 불러오지 못했습니다. 잠시 뒤 다시 시도합니다. (${err})`
+                  : "불러오는 중…"}
+              </p>
+            )}
+            {d && err && (
+              <p className="muted small-note">
+                마지막 갱신 뒤 자료를 받지 못했습니다.
+              </p>
+            )}
+            {d && state !== "day" && <NightContext pct={d.chgPct} at={d.updated} />}
+          </section>
+        )}
+        {/* 2026-12-07 SK: '오를까 내릴까' 한 표는 시세 카드 아래로 */}
+        <Dashboard d={d} />
         <Poll weekend={weekend} />
         <Wall />
         <Chat />
-        <Dashboard d={d} />
         <TestBand />
         <div className="cap-only cap-foot">
           <span>해외 무기한선물로 계산한 참고용 추정치입니다</span>

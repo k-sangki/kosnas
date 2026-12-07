@@ -3,7 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Fold } from "./Fold";
 import { useRouter } from "next/navigation";
-import { REF_RULES, type NightData } from "@/lib/night";
+import { REF_RULES, boardState, sparkEnd, type NightData } from "@/lib/night";
 import { NIGHT_STOCKS } from "@/lib/night-stocks";
 import { TvWidget } from "./TvWidget";
 
@@ -19,11 +19,14 @@ type Group = (typeof GROUPS)[number];
 type Tile = { id: string; label: string; group: Group; /** 검색에 함께 쓰는 다른 이름 */ alias?: string } & (
   | { kind: "hl"; coin: string; sub: string; unit?: "₩" | "$" }
   | { kind: "tv"; symbol: string; unit?: "$"; digits?: number; /** 금리처럼 % 값이라 등락을 %p로 */ pt?: boolean }
+  /** 코스피 야간선물 추정(/api/night 본값). 2026-12-07 SK: 첫 화면의 큰 추정 카드를 작은 카드 하나로 */
+  | { kind: "night"; sub: string }
 );
 
 const XSUB = "무기한선물 · 주말에도 거래";
 
 const TILES: Tile[] = [
+  { id: "NIGHT", label: "코스피 야간선물", group: "국내", kind: "night", sub: "실시간 추정", alias: "야선 코스피200 선물" },
   { id: "SMSN", label: "삼성전자", group: "국내", kind: "hl", coin: "SMSN", unit: "₩", sub: "무기한선물 · 원화 환산" },
   { id: "SKHX", label: "SK하이닉스", group: "국내", kind: "hl", coin: "SKHX", unit: "₩", sub: "무기한선물 · 원화 환산", alias: "하이닉스" },
   { id: "EWY", label: "EWY(한국 ETF)", group: "국내", kind: "hl", coin: "EWY", unit: "$", sub: "무기한선물 · 달러" },
@@ -63,7 +66,7 @@ const TILES: Tile[] = [
   { id: "US10Y", label: "미국 10년물 금리", group: "환율·금리", kind: "tv", symbol: "TVC:US10Y", digits: 3, pt: true, alias: "국채 금리 채권" },
 ];
 const BY_ID = new Map(TILES.map((t) => [t.id, t]));
-const DEFAULT = ["SMSN", "SKHX", "XYZ100", "P-CL", "BTC"];
+const DEFAULT = ["SMSN", "SKHX", "NIGHT", "XYZ100", "P-CL", "BTC"];
 
 // ---- 이 브라우저에만 남기는 카드 목록 ----
 const KEY = "kosnas:dashboard:v2";
@@ -81,6 +84,12 @@ const STEPS: [string, (v: string[]) => string[]][] = [
   ["default-4", () => DEFAULT],
   ["btc-5th", (v) => (v.includes("BTC") ? v : [...v.slice(0, 4), "BTC", ...v.slice(4)])],
   // 야후 시세를 쓰지 않으면서(2026-12-07, 상업적 재게시 불가) 유가·금 위젯 카드는 같은 상품의 24시간 무기한선물 카드로 바꾼다
+  // 첫 화면의 큰 야간선물 카드를 작은 카드로 바꾸면서(2026-12-07 SK) 삼성전자·SK하이닉스 다음 자리에 넣는다
+  ["night-tile", (v) => {
+    if (v.includes("NIGHT")) return v;
+    const k = Math.max(v.indexOf("SMSN"), v.indexOf("SKHX"));
+    return k < 0 ? ["NIGHT", ...v] : [...v.slice(0, k + 1), "NIGHT", ...v.slice(k + 1)];
+  }],
   ["no-yahoo", (v) => [...new Set(v.map((x) => ({ WTI: "P-CL", BRENT: "P-BRENT", GOLD: "P-GOLD" } as Record<string, string>)[x] ?? x))]],
 ];
 const ADDED_KEY = "kosnas:dashboard:added";
@@ -186,6 +195,7 @@ const ICONS: Record<string, () => React.ReactElement> = {
   SKHX: () => <Badge t="SK" bg="#ea002c" />,
   EWY: KrFlag,
   KR200: KrFlag,
+  NIGHT: KrFlag,
   XYZ100: UsFlag,
   SP500: UsFlag,
   SPY: UsFlag,
@@ -326,6 +336,37 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
   );
 }
 
+/** 코스피 야간선물 추정 카드: 지금 추정값·등락률과 야간 구간 선 차트(점선 = 등락 기준값) */
+function NightBody({ d }: { d: NightData | null }) {
+  // data-snap: 서버(Worker)가 최근 추정값을 미리 넣는 자리(lib/snapshot.ts). 받아 오면 덮어쓴다
+  if (!d)
+    return (
+      <p className="tile-sub" data-snap="night" suppressHydrationWarning>
+        불러오는 중…
+      </p>
+    );
+  const state = boardState(d.window, d.updated);
+  const pts = d.points;
+  const span = pts.length ? sparkEnd(d.window, pts[pts.length - 1][0]) - d.window.start : 0;
+  const basis = d.baseKind === "close" ? (state === "weekend" ? "금요일 종가 대비" : state === "day" ? "전일 종가 대비" : "주간 종가 대비") : "15:45 대비";
+  const kind = state === "weekend" ? "월요일 시작 추정" : state === "day" ? "장중 추정" : "실시간 추정";
+  return (
+    <>
+      <div className="tile-body">
+        <p className="tile-price">{fmt(d.est)}</p>
+        <p className={`tile-chg ${tone(d.chgPct)}`}>
+          {`${d.chgPct > 0 ? "+" : ""}${fmt(d.chgPct)}%`}
+          <span className="tile-won">{`${d.chg > 0 ? "▲" : d.chg < 0 ? "▼" : ""}${fmt(Math.abs(d.chg))}`}</span>
+        </p>
+        {pts.length > 1 && span > 0 && (
+          <Spark v={pts.map((p) => p[1])} t={pts.map((p) => Math.min(1, Math.max(0, (p[0] - d.window.start) / span)))} base={d.base} />
+        )}
+      </div>
+      <p className="tile-sub">{`${kind} · ${basis}`}</p>
+    </>
+  );
+}
+
 /** 위젯은 폭이 좁으면 등락을 숨긴다. 이 폭보다 좁은 카드에서는 이 폭으로 그린 뒤 줄여서 보인다 */
 const TV_MIN_W = 340;
 const TV_H = 150;
@@ -402,6 +443,7 @@ const PAGE: Record<string, string> = {
   ...Object.fromEntries(NIGHT_STOCKS.map((s) => [s.coin, `/night/${s.slug}`])),
   // 유가 카드는 주말 유가 페이지로
   "P-CL": "/weekend-oil",
+  NIGHT: "/night",
   XYZ100: "/live/nasdaq-100",
   SP500: "/live/sp-500",
   BTC: "/live/bitcoin",
@@ -556,7 +598,7 @@ function Picker({ rest, onPick }: { rest: Tile[]; onPick: (id: string) => void }
   const [g, setG] = useState<Group | null>(null);
   const k = norm(q);
   const shown = rest.filter(
-    (t) => (!g || t.group === g) && (!k || norm(`${t.label} ${t.id} ${t.kind === "hl" ? t.coin : t.symbol} ${t.alias ?? ""}`).includes(k)),
+    (t) => (!g || t.group === g) && (!k || norm(`${t.label} ${t.id} ${t.kind === "hl" ? t.coin : t.kind === "tv" ? t.symbol : ""} ${t.alias ?? ""}`).includes(k)),
   );
   const groups = GROUPS.filter((x) => rest.some((t) => t.group === x));
   return (
@@ -593,7 +635,7 @@ function Picker({ rest, onPick }: { rest: Tile[]; onPick: (id: string) => void }
                     <button type="button" onClick={() => onPick(t.id)}>
                       <Icon id={t.id} />
                       <span>{t.label}</span>
-                      <span className="muted">{t.kind === "hl" ? t.sub : "거래 시간에만 움직임"}</span>
+                      <span className="muted">{t.kind === "tv" ? "거래 시간에만 움직임" : t.sub}</span>
                     </button>
                   </li>
                 ))}
@@ -634,8 +676,8 @@ export function Dashboard({ d }: { d: NightData | null }) {
               key={id}
               data-tile={id}
               // 캡처 공유에서 고를 수 있는 카드(위젯 카드는 찍히지 않아 뺀다)
-              {...(t.kind === "hl" && { "data-cap": id, "data-cap-label": t.label })}
-              className={`tile${held === id ? " held" : ""}${t.kind === "hl" ? "" : " no-capture"}${href ? " linked" : ""}`}
+              {...(t.kind !== "tv" && { "data-cap": id, "data-cap-label": t.label })}
+              className={`tile${held === id ? " held" : ""}${t.kind === "tv" ? " no-capture" : ""}${href ? " linked" : ""}`}
               {...props(id)}
               {...(go && {
                 role: "link",
@@ -651,6 +693,8 @@ export function Dashboard({ d }: { d: NightData | null }) {
               </h3>
               {t.kind === "hl" ? (
                 <HlBody t={t} d={d} />
+              ) : t.kind === "night" ? (
+                <NightBody d={d} />
               ) : (
                 <TvBody t={t} />
               )}
