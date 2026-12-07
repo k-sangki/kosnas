@@ -326,9 +326,11 @@ async function load(now: number, cache: Cache | undefined, base: string) {
     return { price, prev: prev > 0 ? prev : null, ...(ref && prevAt ? { prevAt } : {}), ...(s ?? {}), ...(wk ? { wk } : {}), ...(fri ? { fri } : {}) };
   };
   let kr200: HlCtx | undefined;
+  let krwPrev = 0;
   ctx[0].universe.forEach((u, i) => {
     const c = u.name.replace(`${DEX}:`, "");
     if (c === "KR200") kr200 = ctx[1][i];
+    if (c === "KRW") krwPrev = Number(ctx[1][i]?.prevDayPx) || 0;
     if (coins.includes(c as (typeof coins)[number])) marks[c] = markOf(ctx[1][i]);
     if ((EXTRA_COINS as readonly string[]).includes(c) || (US_INDEX_COINS as readonly string[]).includes(c)) {
       const price = markOf(ctx[1][i]);
@@ -356,7 +358,10 @@ async function load(now: number, cache: Cache | undefined, base: string) {
   const closeAt = win.start - KRX_CLOSE_LAG;
   const fxNow = data.inputs.find((i) => i.coin === "KRW")?.price;
   const fxClose = priceAt(candles.KRW ?? [], closeAt)?.c;
-  const inputs = data.inputs.map((i) => toKrxClose(i, stockClose[i.coin], priceAt(candles[i.coin] ?? [], closeAt)?.c, fxNow, fxClose));
+  const inputs = data.inputs
+    .map((i) => toKrxClose(i, stockClose[i.coin], priceAt(candles[i.coin] ?? [], closeAt)?.c, fxNow, fxClose))
+    // 원/달러 무기한선물은 체결이 거의 없어 봉이 비고 등락률이 빈다(2026-12-08 확인: 30일 체결 0) → 원천의 24시간 전 가격 대비
+    .map((i) => (i.coin === "KRW" && i.chg == null && krwPrev > 0 ? { ...i, chg: Math.round((i.price / krwPrev - 1) * 10000) / 100 } : i));
   // 장중: 원화 환산 종목의 09:00 추정 원화 가격과 오늘 KRX 시가(적중 기록용)
   const stocks: NonNullable<NightData["stocks"]> = {};
   if (!win.live) {
