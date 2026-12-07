@@ -348,8 +348,9 @@ function quoteOf(coin: string, d: NightData | null) {
   return i ? { price: i.price, chg: i.chg } : null;
 }
 
-const STRIP: { coin: string; label: string; pre: string; post?: string; href?: string }[] = [
-  { coin: "KRW", label: "원/달러", pre: "₩", post: "원" },
+const STRIP: { coin: string; label: string; pre: string; post?: string; href?: string; digits?: number }[] = [
+  // 원/달러는 소수점 첫째 자리까지(2026-12-07 SK)
+  { coin: "KRW", label: "원/달러", pre: "₩", post: "원", digits: 1 },
   { coin: "CL", label: "유가(WTI)", pre: "$", href: "/weekend-oil" },
 ];
 
@@ -363,7 +364,7 @@ export function QuoteStrip({ d }: { d: NightData | null }) {
           <>
             <span className="qs-name">{s.label}</span>
             <b className="qs-price">
-              {q ? `${s.pre}${fmt(q.price)}${s.post ?? ""}` : "…"}
+              {q ? `${s.pre}${fmt(q.price, s.digits)}${s.post ?? ""}` : "…"}
             </b>
             {q?.chg != null && <span className={`qs-chg ${tone(q.chg)}`}>{`${q.chg > 0 ? "+" : ""}${fmt(q.chg)}%`}</span>}
           </>
