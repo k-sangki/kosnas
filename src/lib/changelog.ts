@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-07",
+    items: ["가이드 추가: WTI와 브렌트유 차이 - 국제유가가 코스피 업종에 주는 영향"],
+  },
+  {
     date: "2026-12-03",
     items: ["가이드 추가: 미국 10년물 국채 금리 읽는 법 - 금리가 오르면 성장주·코스피에 생기는 일"],
   },
