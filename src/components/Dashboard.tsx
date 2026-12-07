@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { REF_RULES, type NightData } from "@/lib/night";
 import { NIGHT_STOCKS } from "@/lib/night-stocks";
 import { TvWidget } from "./TvWidget";
-import type { Quote } from "@/lib/quotes-api";
 
 /**
  * 대시보드의 작은 카드들. 무기한선물 카드는 야간 추정과 같은 자료(/api/night)로 그리고,
@@ -34,11 +33,8 @@ const TILES: Tile[] = [
   { id: "USO", label: "유가(USO)", group: "원자재", kind: "tv", symbol: "AMEX:USO", unit: "$", alias: "원유" },
   { id: "QQQ", label: "QQQ", group: "미국 지수", kind: "tv", symbol: "NASDAQ:QQQ", unit: "$", alias: "나스닥" },
   { id: "KR200", label: "KR200", group: "국내", kind: "hl", coin: "KR200", sub: "코스피200 무기한선물 · 포인트", alias: "코스피 야간선물" },
-  { id: "WTI", label: "서부텍사스유(WTI)", group: "원자재", kind: "tv", symbol: "TVC:USOIL", unit: "$", alias: "유가 원유" },
-  { id: "BRENT", label: "브렌트유", group: "원자재", kind: "tv", symbol: "TVC:UKOIL", unit: "$", alias: "유가 원유" },
   { id: "SPY", label: "SPY", group: "미국 지수", kind: "tv", symbol: "AMEX:SPY", unit: "$", alias: "s&p 에스앤피" },
   { id: "SOXX", label: "반도체(SOXX)", group: "미국 지수", kind: "tv", symbol: "NASDAQ:SOXX", unit: "$", alias: "필라델피아" },
-  { id: "GOLD", label: "금", group: "원자재", kind: "tv", symbol: "TVC:GOLD", unit: "$", alias: "gold" },
   { id: "DXY", label: "달러 인덱스", group: "환율·금리", kind: "tv", symbol: "TVC:DXY", digits: 3 },
   { id: "BTC", label: "비트코인", group: "코인", kind: "hl", coin: "BTC", unit: "$", sub: XSUB, alias: "bitcoin 코인" },
   // 주말·새벽에도 거래되는 무기한선물. 등락 기준은 REF_RULES(전일 정산·미국 마감, 비트코인 09:00)
@@ -84,6 +80,8 @@ const STEPS: [string, (v: string[]) => string[]][] = [
   // 기본을 네 장으로 줄였다(10년물 금리는 트레이딩뷰 위젯이 외부 사이트에 보여 주지 않아 뺐다)
   ["default-4", () => DEFAULT],
   ["btc-5th", (v) => (v.includes("BTC") ? v : [...v.slice(0, 4), "BTC", ...v.slice(4)])],
+  // 야후 시세를 쓰지 않으면서(2026-12-07, 상업적 재게시 불가) 유가·금 위젯 카드는 같은 상품의 24시간 무기한선물 카드로 바꾼다
+  ["no-yahoo", (v) => [...new Set(v.map((x) => ({ WTI: "P-CL", BRENT: "P-BRENT", GOLD: "P-GOLD" } as Record<string, string>)[x] ?? x))]],
 ];
 const ADDED_KEY = "kosnas:dashboard:added";
 function migrate() {
@@ -326,65 +324,6 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
       <p className="tile-sub">{wk ? basis : `${t.sub} · ${basis}`}</p>
     </>
   );
-}
-
-/** 야후 시세로 직접 그리는 카드(상승 빨강·하락 파랑). 시세를 못 받으면 트레이딩뷰 위젯으로 되돌린다 */
-function QuoteBody({ q, unit, digits = 2, pt, sub }: { q: Quote; unit?: "₩" | "$"; digits?: number; pt?: boolean; sub: string }) {
-  // 금리는 % 값이라 등락을 %p(차이)로 보인다
-  const chg = pt ? q.price - q.prev : (q.price / q.prev - 1) * 100;
-  return (
-    <>
-      <div className="tile-body">
-        <p className="tile-price">
-          {unit && <span className="tile-unit">{unit}</span>}
-          {fmt(q.price, digits)}
-          {pt && <span className="tile-word">%</span>}
-          {unit && <span className="tile-word">{unit === "₩" ? "원" : "달러"}</span>}
-        </p>
-        <p className={`tile-chg ${tone(chg)}`}>{`${chg > 0 ? "+" : ""}${fmt(chg, pt ? 3 : 2)}${pt ? "%p" : "%"}`}</p>
-        {q.spark.length > 1 && <Spark v={q.spark} t={q.sparkT} base={q.prev} />}
-      </div>
-      <p className="tile-sub">{sub}</p>
-    </>
-  );
-}
-
-const QUOTE_SUB: Record<string, string> = {
-  KRW: "환율 · 전일 종가 대비",
-  WTI: "선물 · 전일 종가 대비",
-  BRENT: "선물 · 전일 종가 대비",
-  GOLD: "선물 · 전일 종가 대비",
-  DXY: "지수 · 전일 종가 대비",
-  US10Y: "국채 금리 · 전일 대비",
-};
-
-/** /api/quotes 를 1분마다(보이는 동안) 다시 읽는다 */
-function useQuotes() {
-  const [q, setQ] = useState<Record<string, Quote>>({});
-  useEffect(() => {
-    let stop = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const tick = async () => {
-      clearTimeout(timer);
-      try {
-        const r = await fetch("/api/quotes");
-        if (r.ok) {
-          const b = (await r.json()) as { quotes?: Record<string, Quote> };
-          if (!stop && b.quotes) setQ(b.quotes);
-        }
-      } catch {}
-      if (!stop) timer = setTimeout(tick, 60_000);
-    };
-    tick();
-    const vis = () => document.visibilityState === "visible" && tick();
-    document.addEventListener("visibilitychange", vis);
-    return () => {
-      stop = true;
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", vis);
-    };
-  }, []);
-  return q;
 }
 
 /** 위젯은 폭이 좁으면 등락을 숨긴다. 이 폭보다 좁은 카드에서는 이 폭으로 그린 뒤 줄여서 보인다 */
@@ -673,7 +612,6 @@ export function Dashboard({ d }: { d: NightData | null }) {
   const [picking, setPicking] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
   const { list, held, props, dragged } = useDrag(ids, grid);
-  const quotes = useQuotes();
   const router = useRouter();
   const rest = TILES.filter((t) => !ids.includes(t.id));
   // 캡처 이미지에는 앞쪽 무기한선물 카드 6개만 넣는다
@@ -696,8 +634,8 @@ export function Dashboard({ d }: { d: NightData | null }) {
               key={id}
               data-tile={id}
               // 캡처 공유에서 고를 수 있는 카드(위젯 카드는 찍히지 않아 뺀다)
-              {...((t.kind === "hl" || quotes[id]) && { "data-cap": id, "data-cap-label": t.label })}
-              className={`tile${held === id ? " held" : ""}${t.kind === "hl" || quotes[id] ? "" : " no-capture"}${href ? " linked" : ""}`}
+              {...(t.kind === "hl" && { "data-cap": id, "data-cap-label": t.label })}
+              className={`tile${held === id ? " held" : ""}${t.kind === "hl" ? "" : " no-capture"}${href ? " linked" : ""}`}
               {...props(id)}
               {...(go && {
                 role: "link",
@@ -711,15 +649,13 @@ export function Dashboard({ d }: { d: NightData | null }) {
                 <Icon id={id} />
                 {t.label}
               </h3>
-              {quotes[id] ? (
-                <QuoteBody q={quotes[id]} unit={t.unit} digits={t.kind === "tv" ? t.digits : undefined} pt={t.kind === "tv" && t.pt} sub={QUOTE_SUB[id] ?? "미국 정규장 · 전일 종가 대비"} />
-              ) : t.kind === "hl" ? (
+              {t.kind === "hl" ? (
                 <HlBody t={t} d={d} />
               ) : (
                 <TvBody t={t} />
               )}
               {/* 편집 중에는 위젯 위를 덮어 카드 어디를 잡아도 끌 수 있게 */}
-              {edit && t.kind === "tv" && !quotes[id] && <div className="tile-cover" />}
+              {edit && t.kind === "tv" && <div className="tile-cover" />}
               {edit && (
                 <button type="button" className="tile-remove no-capture" onClick={() => save(ids.filter((x) => x !== id))} aria-label={`${t.label} 빼기`}>
                   ×
