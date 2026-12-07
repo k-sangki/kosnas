@@ -23,6 +23,7 @@ import { Dashboard } from "./Dashboard";
 import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
 import { FearGreed } from "./FearGreed";
+import { FEAR_GREED_VISIBLE } from "@/lib/fear-greed";
 import { TestBand } from "./TestBand";
 import { EconBand } from "./EconBand";
 import { LogoSvg } from "./Logo";
@@ -331,7 +332,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         {/* 가장 가까운 경제지표 발표 하나(결과가 나오면 한동안 결과). 노란 강조 띠(2026-12-06 SK: 챙길 일정 띠는 겹쳐서 뺌) */}
         <EconBand />
         {/* 국장·미장 공포·탐욕 추정 계기판(2026-11-24 SK: 추정 카드 바로 위) */}
-        <FearGreed />
+        {FEAR_GREED_VISIBLE && <FearGreed />}
         <section
           className="card night"
           data-cap="night"
