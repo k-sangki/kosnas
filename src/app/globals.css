@@ -2778,7 +2778,7 @@ button.ft-row {
 }
 .wall-head {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin: 14px 0 2px;
   font-size: 13px;
   font-weight: 700;
@@ -2801,7 +2801,8 @@ button.ft-row {
   border-top: 0;
 }
 .wall-tag {
-  font-size: 11px;
+  margin-right: 8px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -2810,7 +2811,7 @@ button.ft-row {
   color: var(--mint-ink);
 }
 .wall-me {
-  margin: 6px 2px 0;
+  margin: 0 2px 6px;
   font-size: 12px;
 }
 .wall-text {
@@ -5184,6 +5185,8 @@ body:has(.tabbar) .toast {
 }
 /* 내가 쓴 글 표시(2026-12-07 SK) */
 .wall-mine {
+  margin-right: 2px;
+  font-size: 12px;
   font-style: normal;
   color: var(--up);
   font-weight: 700;

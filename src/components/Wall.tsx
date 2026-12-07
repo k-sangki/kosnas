@@ -182,15 +182,14 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
     const sub = kids.get(p.id) ?? [];
     return (
       <li key={p.id} className={p.depth ? "wall-item wall-reply" : "wall-item"}>
-        <span className="wall-tag">
-          {p.nick}
-          {p.own && <em className="wall-mine"> · 내 글</em>}
-        </span>
+        {/* 한 줄에 닉네임·글, 그 아래 내 글·하트·댓글(2026-12-08 SK) */}
         <p className="wall-text">
+          <span className="wall-tag">{p.nick}</span>
           {p.text}
           <small>{ago(p.at, now)}</small>
         </p>
         <div className="wall-actions">
+          {p.own && <em className="wall-mine">내 글</em>}
           {/* 좋아요(하트)만 — 싫어요는 뺐다(2026-12-07 SK) */}
           <button type="button" className={`wall-thumb${p.mine === 1 ? " on up" : ""}`} aria-pressed={p.mine === 1} aria-label="좋아요" onClick={() => thumb(p, 1)}>
             {p.mine === 1 ? "♥" : "♡"} <b>{p.up}</b>
@@ -233,6 +232,8 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
       {/* 제목은 화면에 두지 않는다(2026-12-07 SK). 읽기 도구용 제목만 */}
       <h2 className="sr-only">오늘의 한마디</h2>
       {!WALL_ENABLED && <p className="chat-admin-note">운영자에게만 보임</p>}
+      {/* 내 닉네임은 입력 칸 위에(2026-12-08 SK) */}
+      {s?.me && <p className="muted wall-me">내 닉네임 · {s.me}</p>}
       <form className="wall-form" onSubmit={submit}>
         <input
           value={text}
@@ -251,20 +252,19 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
           남기기
         </button>
       </form>
-      {s?.me && <p className="muted wall-me">내 닉네임 · {s.me}</p>}
       {error && (
         <p className="chat-error" role="alert">
           {error}
         </p>
       )}
-      <div className="wall-head">
-        <span>{s ? `${s.total}개` : ""}</span>
-        {s && s.total > s.posts.length && !full && (
+      {/* 글 수는 보이지 않는다(2026-12-08 SK). 더 있으면 '더 보기'만 */}
+      {s && s.total > s.posts.length && !full && (
+        <div className="wall-head">
           <Link className="wall-more" href="/talk">
             더 보기 ›
           </Link>
-        )}
-      </div>
+        </div>
+      )}
       {s && s.posts.length === 0 && <p className="muted wall-empty">아직 남긴 글이 없어요. 첫 한마디를 남겨 보세요.</p>}
       {!s && <p className="muted wall-empty">불러오는 중…</p>}
       <ul className="wall-list">
