@@ -5147,3 +5147,67 @@ body:has(.tabbar) .toast {
   font-weight: 500;
   color: var(--muted);
 }
+
+/* ---------- 첫 화면 원/달러·유가 한 줄(2026-12-07 SK) — 칸마다 테두리 ---------- */
+.quote-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: clamp(10.5px, 2.9vw, 14px);
+}
+.qs-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.qs-name {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.qs-price {
+  font-variant-numeric: tabular-nums;
+}
+.qs-chg {
+  font-size: 0.92em;
+  font-weight: 600;
+}
+/* 내가 쓴 글 표시(2026-12-07 SK) */
+.wall-mine {
+  font-style: normal;
+  color: var(--up);
+  font-weight: 700;
+}
+.wall-more {
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+}
+.wall-reply-btn {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wall-sub {
+  margin: 6px 0 0 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+.wall-item.wall-reply {
+  padding: 6px 0;
+  border-top: 0;
+}
+.wall-reply-form {
+  margin: 6px 0 0;
+}

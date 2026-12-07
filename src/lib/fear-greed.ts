@@ -36,6 +36,12 @@ export function bandOf(v: number): FgBand {
 }
 
 /**
+ * 공포·탐욕 추정 계기판(과 설명 글)을 보일지. 2026-12-07 SK: 원천 정리로 다시 짠 계산이 CNN·MacroMicro 값과 크게 달라
+ * 잠시 내린다 — 원천 문제 없이 비슷하게 맞출 방법을 찾으면 true로(갱신 작업 collect-fear-greed도 함께 다시 켤 것).
+ */
+export const FEAR_GREED_VISIBLE = false;
+
+/**
  * 국장 FOMO 지수 추정을 화면에 보일지. 2026-12-02 SK: 계산은 매일 돌리고 화면(계기판·설명 글)은 준비만 해 둔다 — 공개할 때 true로.
  */
 export const FOMO_VISIBLE = false;

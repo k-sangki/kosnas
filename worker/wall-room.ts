@@ -1,7 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
 import {
   WALL_HIDE_REPORTS,
+  WALL_DEPTH,
   WALL_SHOW,
+  WALL_SHOW_FULL,
   checkWallText,
   isThumb,
   isVoterId,
@@ -15,8 +17,8 @@ import {
 import { isAdmin } from "./chat-room";
 
 /**
- * 첫 화면 '오늘의 한 줄' 담벼락(글·👍👎·신고). 웹소켓 없이 화면이 1분마다 GET으로 받아 간다.
- * 글은 그날(아침 8시 기준) 것만 보이고 이틀 지난 것은 지운다. 글쓴이는 브라우저 익명 번호에서 만든 고정 한글 닉네임으로 보이고,
+ * 첫 화면 '오늘의 한마디'(글·좋아요·댓글 3단). 신고·차단 버튼은 2026-12-08 SK 결정으로 화면에서 뺐다(서버 처리는 남김). 웹소켓 없이 화면이 1분마다 GET으로 받아 간다.
+ * 글은 날마다 비우지 않고 쌓아 최근 글부터 보인다(2026-12-07 SK, 그 전에는 아침 8시에 비우고 이틀 뒤 지웠다). 글쓴이는 브라우저 익명 번호에서 만든 고정 한글 닉네임으로 보이고,
  * IP는 저장하지 않고 도배를 막는 그날의 해시 꼬리표(화면에는 안 보임)만 쓴다.
  * 운영자 키(채팅과 같은 키)로는 쓰기 제한 없이 쓰고, 글을 지우거나 그 꼬리표를 그날 막을 수 있다.
  */
@@ -33,7 +35,7 @@ async function whoOf(voter: string) {
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-type Row = { id: number; at: number; nick: string; who: string; text: string; up: number; down: number; mine: number | null };
+type Row = { id: number; at: number; nick: string; who: string; text: string; up: number; down: number; mine: number | null; parent: number | null; depth: number };
 
 export class WallRoom extends DurableObject {
   constructor(ctx: DurableObjectState, env: Cloudflare.Env) {
@@ -47,26 +49,37 @@ export class WallRoom extends DurableObject {
        CREATE TABLE IF NOT EXISTS report (post_id INTEGER NOT NULL, tag TEXT NOT NULL, PRIMARY KEY (post_id, tag));
        CREATE TABLE IF NOT EXISTS ban (tag TEXT NOT NULL, who TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY (tag, who, day));`,
     );
+    // 댓글(2026-12-08): parent = 단 글, root = 맨 위 글, depth = 깊이. 예전 표에는 열을 더한다
+    const cols = ctx.storage.sql.exec<{ name: string }>(`PRAGMA table_info(post)`).toArray().map((c) => c.name);
+    if (!cols.includes("parent")) ctx.storage.sql.exec(`ALTER TABLE post ADD COLUMN parent INTEGER`);
+    if (!cols.includes("root")) ctx.storage.sql.exec(`ALTER TABLE post ADD COLUMN root INTEGER`);
+    if (!cols.includes("depth")) ctx.storage.sql.exec(`ALTER TABLE post ADD COLUMN depth INTEGER NOT NULL DEFAULT 0`);
+    ctx.storage.sql.exec(`CREATE INDEX IF NOT EXISTS post_root ON post (root, hidden, id)`);
   }
 
-  private async state(now: number, voter: string | null): Promise<WallState> {
+  private async state(now: number, voter: string | null, limit = WALL_SHOW): Promise<WallState> {
     const sql = this.ctx.storage.sql;
     const day = wallDay(now);
-    const rows = sql
-      .exec<Row>(
-        `SELECT p.id, p.at, p.nick, p.who, p.text,
+    const cols = `p.id, p.at, p.nick, p.who, p.text, p.parent, p.depth,
            (SELECT COUNT(*) FROM thumb t WHERE t.post_id = p.id AND t.v = 1) AS up,
            (SELECT COUNT(*) FROM thumb t WHERE t.post_id = p.id AND t.v = -1) AS down,
-           (SELECT v FROM thumb t WHERE t.post_id = p.id AND t.voter = ?) AS mine
-         FROM post p WHERE p.day = ? AND p.hidden = 0 ORDER BY p.id DESC LIMIT ?`,
-        voter ?? "",
-        day,
-        WALL_SHOW,
-      )
+           (SELECT v FROM thumb t WHERE t.post_id = p.id AND t.voter = ?) AS mine`;
+    const rows = sql
+      .exec<Row>(`SELECT ${cols} FROM post p WHERE p.hidden = 0 AND p.parent IS NULL ORDER BY p.id DESC LIMIT ?`, voter ?? "", limit)
       .toArray();
-    const total = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM post WHERE day = ? AND hidden = 0`, day).one().n;
+    const ids = rows.map((r) => r.id);
+    const replyRows = ids.length
+      ? sql
+          .exec<Row>(
+            `SELECT ${cols} FROM post p WHERE p.hidden = 0 AND p.root IN (${ids.map(() => "?").join(",")}) ORDER BY p.id`,
+            voter ?? "",
+            ...ids,
+          )
+          .toArray()
+      : [];
+    const total = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM post WHERE hidden = 0 AND parent IS NULL`).one().n;
     const me = voter ? await whoOf(voter) : null;
-    const posts: WallPost[] = rows.map((r) => ({
+    const toPost = (r: Row): WallPost => ({
       id: r.id,
       at: r.at,
       nick: r.nick,
@@ -75,17 +88,17 @@ export class WallRoom extends DurableObject {
       up: r.up,
       down: r.down,
       mine: r.mine === 1 ? 1 : r.mine === -1 ? -1 : 0,
-    }));
-    return { day, total, posts, me: me?.nick ?? null };
+      parent: r.parent ?? null,
+      depth: r.depth ?? 0,
+    });
+    const posts = rows.map(toPost);
+    const replies = replyRows.map(toPost);
+    return { day, total, posts, replies, me: me?.nick ?? null };
   }
 
-  /** 이틀 지난 글과 거기 달린 표·신고, 지난 차단을 지운다 */
+  /** 지난 차단을 지운다(글은 쌓아 둔다 — 2026-12-07 SK) */
   private sweep(now: number) {
     const sql = this.ctx.storage.sql;
-    const old = wallDay(now - 2 * 86_400_000);
-    sql.exec(`DELETE FROM post WHERE day < ?`, old);
-    sql.exec(`DELETE FROM thumb WHERE post_id NOT IN (SELECT id FROM post)`);
-    sql.exec(`DELETE FROM report WHERE post_id NOT IN (SELECT id FROM post)`);
     sql.exec(`DELETE FROM ban WHERE day < ?`, wallDay(now));
   }
 
@@ -93,9 +106,11 @@ export class WallRoom extends DurableObject {
     const now = Date.now();
     const tag = await tagOf(req.headers.get("CF-Connecting-IP") ?? "", now);
     const url = new URL(req.url);
+    // n=full: 전용 페이지(/talk)용으로 더 많이(쓰기·좋아요 뒤의 답도 같은 수)
+    const limit = url.searchParams.get("n") === "full" ? WALL_SHOW_FULL : WALL_SHOW;
     if (req.method === "GET") {
       const v = url.searchParams.get("voter");
-      return json(await this.state(now, isVoterId(v) ? v : null));
+      return json(await this.state(now, isVoterId(v) ? v : null, limit));
     }
     if (req.method !== "POST") return new Response("method", { status: 405 });
     let a: WallAction;
@@ -112,21 +127,45 @@ export class WallRoom extends DurableObject {
       if (!voter) return json({ error: "잘못된 요청" }, 400);
       const { who, nick } = await whoOf(voter);
       const admin = await isAdmin(a.key);
+      // 댓글: 단 글이 살아 있어야 한다. 너무 깊으면 그 글과 같은 깊이(같은 부모)에 붙인다
+      let parent: number | null = null;
+      let root: number | null = null;
+      let depth = 0;
+      if (a.parent != null) {
+        const q = sql
+          .exec<{ id: number; parent: number | null; root: number | null; depth: number }>(`SELECT id, parent, root, depth FROM post WHERE id = ? AND hidden = 0`, Number(a.parent))
+          .toArray()[0];
+        if (!q) return json({ error: "지워진 글에는 댓글을 달 수 없어요." }, 404);
+        root = q.root ?? q.id;
+        if (q.depth >= WALL_DEPTH) {
+          parent = q.parent;
+          depth = q.depth;
+        } else {
+          parent = q.id;
+          depth = q.depth + 1;
+        }
+      }
       if (!admin) {
         if (sql.exec(`SELECT 1 FROM ban WHERE (tag = ? OR who = ?) AND day = ?`, tag, who, day).toArray().length) return json({ error: "운영 정책 위반으로 오늘은 글쓰기가 제한됐어요." }, 403);
-        const times = sql.exec<{ at: number }>(`SELECT at FROM post WHERE day = ? AND tag = ?`, day, tag).toArray().map((r) => r.at);
-        const slow = wallLimit(times, now);
+        const times = sql
+          .exec<{ at: number }>(`SELECT at FROM post WHERE day = ? AND tag = ? AND (parent IS NULL) = ?`, day, tag, parent == null ? 1 : 0)
+          .toArray()
+          .map((r) => r.at);
+        const slow = wallLimit(times, now, parent != null);
         if (slow) return json({ error: slow }, 429);
       }
       const c = checkWallText(a.text);
       if (!c.ok) return json({ error: c.why }, 400);
-      sql.exec(`INSERT INTO post (day, at, tag, who, nick, text) VALUES (?, ?, ?, ?, ?, ?)`, day, now, tag, who, nick, c.text);
+      sql.exec(
+        `INSERT INTO post (day, at, tag, who, nick, text, parent, root, depth) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        day, now, tag, who, nick, c.text, parent, root, depth,
+      );
       this.sweep(now);
-      return json(await this.state(now, voter));
+      return json(await this.state(now, voter, limit));
     }
 
     if (a?.type === "thumb" && typeof a.id === "number" && voter && isThumb(a.v)) {
-      const p = sql.exec<{ tag: string }>(`SELECT tag FROM post WHERE id = ? AND day = ? AND hidden = 0`, a.id, day).toArray()[0];
+      const p = sql.exec<{ tag: string }>(`SELECT tag FROM post WHERE id = ? AND hidden = 0`, a.id).toArray()[0];
       if (!p) return json({ error: "지금은 누를 수 없는 글이에요." }, 404);
       if (a.v === 0) sql.exec(`DELETE FROM thumb WHERE post_id = ? AND voter = ?`, a.id, voter);
       else {
@@ -136,7 +175,7 @@ export class WallRoom extends DurableObject {
         if (!had && n >= 3) return json({ error: "이미 눌렀어요." }, 429);
         sql.exec(`INSERT OR REPLACE INTO thumb (post_id, voter, tag, v) VALUES (?, ?, ?, ?)`, a.id, voter, tag, a.v);
       }
-      return json(await this.state(now, voter));
+      return json(await this.state(now, voter, limit));
     }
 
     if (a?.type === "report" && typeof a.id === "number") {
@@ -147,7 +186,7 @@ export class WallRoom extends DurableObject {
         const n = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM report WHERE post_id = ?`, a.id).one().n;
         if (n >= WALL_HIDE_REPORTS) sql.exec(`UPDATE post SET hidden = 1 WHERE id = ?`, a.id);
       }
-      return json(await this.state(now, voter));
+      return json(await this.state(now, voter, limit));
     }
 
     if (a?.type === "admin" && typeof a.id === "number") {
@@ -160,7 +199,7 @@ export class WallRoom extends DurableObject {
           sql.exec(`UPDATE post SET hidden = 1 WHERE (tag = ? OR who = ?) AND day = ?`, p.tag, p.who, p.day);
         } else sql.exec(`UPDATE post SET hidden = 1 WHERE id = ?`, a.id);
       }
-      return json(await this.state(now, voter));
+      return json(await this.state(now, voter, limit));
     }
 
     return json({ error: "잘못된 요청" }, 400);
