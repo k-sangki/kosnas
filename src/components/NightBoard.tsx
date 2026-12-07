@@ -24,7 +24,6 @@ import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
 import { FearGreed } from "./FearGreed";
 import { FEAR_GREED_VISIBLE } from "@/lib/fear-greed";
-import { TestBand } from "./TestBand";
 import { EconBand } from "./EconBand";
 import { LogoSvg } from "./Logo";
 
@@ -380,7 +379,6 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         <Poll weekend={weekend} />
         <Wall />
         <Chat />
-        <TestBand />
         <div className="cap-only cap-foot">
           <span>해외 무기한선물로 계산한 참고용 추정치입니다</span>
           <b>kosnas.com</b>
