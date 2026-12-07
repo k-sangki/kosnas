@@ -157,27 +157,6 @@ function Badge({ t, bg, size = 9 }: { t: string; bg: string; size?: number }) {
     </svg>
   );
 }
-/** 삼성전자: 파란 원에 SAMSUNG 글자(국내 앱 목록과 같은 모양). 2026-12-08 SK: 외부 로고가 원에 맞지 않았다 */
-function SamsungMark() {
-  return (
-    <svg className="tile-icon" viewBox="0 0 20 20" aria-hidden>
-      <circle cx="10" cy="10" r="10" fill="#1428a0" />
-      <text x="10" y="10" dy="0.36em" textAnchor="middle" fontSize="4.1" fontWeight="800" fill="#fff" textLength="15.5" lengthAdjust="spacingAndGlyphs">
-        SAMSUNG
-      </text>
-    </svg>
-  );
-}
-/** SK하이닉스: 흰 원에 빨강·주황 날개(SK 행복날개를 단순하게) */
-function SkMark() {
-  return (
-    <svg className="tile-icon" viewBox="0 0 20 20" aria-hidden>
-      <circle cx="10" cy="10" r="9.5" fill="#fff" stroke="#e5e8eb" />
-      <path d="M9.6 11.2C6.2 8.4 7.6 3.2 12.2 3.4 16.2 3.6 17.4 8.6 14.2 10.6 12.8 11.5 11 11.6 9.6 11.2z" fill="#ea002c" />
-      <path d="M9.4 10.6C6.4 10.2 3.4 12.2 4 14.8 4.6 17.2 8.4 17 9.8 14.6 10.6 13.2 10.4 11.6 9.4 10.6z" fill="#f47725" />
-    </svg>
-  );
-}
 function KrFlag() {
   return (
     <svg className="tile-icon" viewBox="0 0 20 20" aria-hidden>
@@ -212,8 +191,8 @@ function Drop() {
   );
 }
 const ICONS: Record<string, () => React.ReactElement> = {
-  SMSN: SamsungMark,
-  SKHX: SkMark,
+  SMSN: () => <Badge t="S" bg="#1428a0" size={11} />,
+  SKHX: () => <Badge t="SK" bg="#ea002c" />,
   EWY: KrFlag,
   KR200: KrFlag,
   NIGHT: KrFlag,
@@ -256,7 +235,6 @@ const ICONS: Record<string, () => React.ReactElement> = {
 /** 트레이딩뷰 심볼 로고(파일 이름). 못 불러오면 위의 직접 그린 아이콘을 쓴다 */
 const LOGO = "https://s3-symbol-logo.tradingview.com/";
 const LOGOS: Record<string, string> = {
-  // 삼성전자·SK하이닉스는 외부 로고가 원에 맞지 않아(트레이딩뷰 samsung = 다른 회사 'S', SK는 가로로 긴 그림) 직접 그린다(2026-12-08 SK)
   SOXX: "ishares",
   KR200: "country/KR",
   NIGHT: "country/KR",
@@ -293,8 +271,37 @@ const LOGOS: Record<string, string> = {
   US10Y: "country/US",
 };
 
+/**
+ * 원에 그대로 넣으면 맞지 않는 공식 로고(가로로 긴 그림)는 원 안의 자리·크기를 정해 넣는다(2026-12-08 SK: "공식 로고를 그대로").
+ * 위키미디어 공용 파일. x·y·w는 20×20 원 안 좌표, ratio = 그림 세로 ÷ 가로
+ */
+const FITTED: Record<string, { src: string; bg: string; x: number; y: number; w: number; ratio: number }> = {
+  SMSN: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg?width=200", bg: "#1428a0", x: -1, y: 6.3, w: 22, ratio: 84 / 250 },
+  SKHX: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/SK_logo.svg?width=200", bg: "#fff", x: 3, y: 4.5, w: 14, ratio: 196 / 250 },
+};
+function Fitted({ id, onBad }: { id: string; onBad: () => void }) {
+  const f = FITTED[id];
+  return (
+    <svg className="tile-icon tile-logo" viewBox="0 0 20 20" aria-hidden>
+      <clipPath id={`fit-${id}`}>
+        <circle cx="10" cy="10" r="10" />
+      </clipPath>
+      <circle cx="10" cy="10" r="10" fill={f.bg} />
+      <g clipPath={`url(#fit-${id})`}>
+        <image href={f.src} x={f.x} y={f.y} width={f.w} height={f.w * f.ratio} onError={onBad} />
+      </g>
+    </svg>
+  );
+}
 function Icon({ id }: { id: string }) {
   const [bad, setBad] = useState(false);
+  if (FITTED[id] && !bad)
+    return (
+      <>
+        <Fitted id={id} onBad={() => setBad(true)} />
+        <span className="cap-icon">{ICONS[id]?.()}</span>
+      </>
+    );
   const slug = LOGOS[id];
   if (!slug || bad) return ICONS[id]?.() ?? null;
   // 서버에서 그린 이미지는 화면이 살아나기 전에 실패할 수 있어, 붙을 때 한 번 더 본다
