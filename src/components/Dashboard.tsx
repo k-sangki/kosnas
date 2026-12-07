@@ -235,9 +235,6 @@ const ICONS: Record<string, () => React.ReactElement> = {
 /** 트레이딩뷰 심볼 로고(파일 이름). 못 불러오면 위의 직접 그린 아이콘을 쓴다 */
 const LOGO = "https://s3-symbol-logo.tradingview.com/";
 const LOGOS: Record<string, string> = {
-  SMSN: "samsung",
-  // 트레이딩뷰에 SK하이닉스 로고 파일이 없어 위키미디어 공용의 SK 그룹 로고를 쓴다(2026-12-07 확인)
-  SKHX: "https://commons.wikimedia.org/wiki/Special:FilePath/SK_logo.svg?width=64",
   SOXX: "ishares",
   KR200: "country/KR",
   NIGHT: "country/KR",
@@ -274,8 +271,37 @@ const LOGOS: Record<string, string> = {
   US10Y: "country/US",
 };
 
+/**
+ * 원에 그대로 넣으면 맞지 않는 공식 로고(가로로 긴 그림)는 원 안의 자리·크기를 정해 넣는다(2026-12-08 SK: "공식 로고를 그대로").
+ * 위키미디어 공용 파일. x·y·w는 20×20 원 안 좌표, ratio = 그림 세로 ÷ 가로
+ */
+const FITTED: Record<string, { src: string; bg: string; x: number; y: number; w: number; ratio: number }> = {
+  SMSN: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg?width=200", bg: "#1428a0", x: -1, y: 6.3, w: 22, ratio: 84 / 250 },
+  SKHX: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/SK_logo.svg?width=200", bg: "#fff", x: 3, y: 4.5, w: 14, ratio: 196 / 250 },
+};
+function Fitted({ id, onBad }: { id: string; onBad: () => void }) {
+  const f = FITTED[id];
+  return (
+    <svg className="tile-icon tile-logo" viewBox="0 0 20 20" aria-hidden>
+      <clipPath id={`fit-${id}`}>
+        <circle cx="10" cy="10" r="10" />
+      </clipPath>
+      <circle cx="10" cy="10" r="10" fill={f.bg} />
+      <g clipPath={`url(#fit-${id})`}>
+        <image href={f.src} x={f.x} y={f.y} width={f.w} height={f.w * f.ratio} onError={onBad} />
+      </g>
+    </svg>
+  );
+}
 function Icon({ id }: { id: string }) {
   const [bad, setBad] = useState(false);
+  if (FITTED[id] && !bad)
+    return (
+      <>
+        <Fitted id={id} onBad={() => setBad(true)} />
+        <span className="cap-icon">{ICONS[id]?.()}</span>
+      </>
+    );
   const slug = LOGOS[id];
   if (!slug || bad) return ICONS[id]?.() ?? null;
   // 서버에서 그린 이미지는 화면이 살아나기 전에 실패할 수 있어, 붙을 때 한 번 더 본다
@@ -352,7 +378,7 @@ function quoteOf(coin: string, d: NightData | null) {
 
 const STRIP: { coin: string; label: string; pre: string; post?: string; href?: string; digits?: number }[] = [
   // 원/달러는 소수점 첫째 자리까지(2026-12-07 SK)
-  { coin: "KRW", label: "원/달러", pre: "₩", post: "원", digits: 1 },
+  { coin: "KRW", label: "원/달러", pre: "", post: "원", digits: 1 },
   { coin: "CL", label: "유가(WTI)", pre: "$", href: "/weekend-oil" },
 ];
 
