@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
+  // 아이폰 홈 화면에 추가할 때 기본 이름(없으면 긴 페이지 제목이 들어간다)
+  appleWebApp: { title: SITE_NAME },
   keywords: ["코스나스", "KosNas", "코스피 야간선물", "코스피200 야간선물", "야간선물 실시간", "나스닥 선물", "나스닥 선물 실시간", "실시간 나스닥 선물 지수", "실시간 미국 선물 지수", "실시간 세계 증시", "달러 인덱스", "VIX 지수", "국제유가 실시간", "섹터 순환", "코스피 섹터", "코스닥 섹터", "나스닥 섹터", "주도 섹터", "상대강도"],
   openGraph: { type: "website", siteName: SITE_NAME, locale: "ko_KR", title: "코스나스 - 코스피 야간선물·나스닥 선물 실시간 대시보드", description: DESCRIPTION, url: "/", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
