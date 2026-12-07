@@ -144,12 +144,11 @@ function WallCard({ admin }: { admin: string }) {
   const len = Array.from(text).length;
 
   return (
-    <section className="card wall no-capture" aria-label="오늘의 한 줄">
+    <section className="card wall no-capture" aria-label="투자자 한마디">
       <h2 className="wall-title">
-        오늘 시장, 한 줄로
+        투자자 한마디
         {!WALL_ENABLED && <span className="chat-admin-note">운영자에게만 보임</span>}
       </h2>
-      <p className="muted wall-sub">가입 없이 · {WALL_MAX}자 · 매일 아침 8시에 비워져요</p>
       <form className="wall-form" onSubmit={submit}>
         <input
           value={text}
@@ -158,9 +157,12 @@ function WallCard({ admin }: { admin: string }) {
           placeholder="지금 시장 느낌을 한 줄로"
           aria-label="한 줄"
         />
-        <span className="wall-count">
-          {len}/{WALL_MAX}
-        </span>
+        {/* 글자 수는 거의 다 찼을 때만 보인다(2026-12-07 SK: 설명 줄 없이) */}
+        {len > WALL_MAX - 10 && (
+          <span className="wall-count">
+            {len}/{WALL_MAX}
+          </span>
+        )}
         <button type="submit" disabled={!text.trim() || busy}>
           남기기
         </button>
@@ -172,31 +174,23 @@ function WallCard({ admin }: { admin: string }) {
         </p>
       )}
       <div className="wall-head">
-        <span>오늘 남긴 한 줄{s ? ` · ${s.total}개` : ""}</span>
+        <span>{s ? `${s.total}개` : ""}</span>
         {s && s.total > s.posts.length && <span className="muted">최근 {s.posts.length}개</span>}
       </div>
-      {s && s.posts.length === 0 && <p className="muted wall-empty">아직 오늘 남긴 한 줄이 없어요. 첫 줄을 남겨 보세요.</p>}
+      {s && s.posts.length === 0 && <p className="muted wall-empty">아직 남긴 글이 없어요. 첫 한마디를 남겨 보세요.</p>}
       {!s && <p className="muted wall-empty">불러오는 중…</p>}
       <ul className="wall-list">
         {s?.posts.map((p) => (
           <li key={p.id} className="wall-item">
-            <span className="wall-tag">{p.nick}{p.own && <em> · 나</em>}</span>
+            <span className="wall-tag">{p.nick}{p.own && <em className="wall-mine"> · 내 글</em>}</span>
             <p className="wall-text">
               {p.text}
               <small>{ago(p.at, now)}</small>
             </p>
             <div className="wall-actions">
+              {/* 좋아요(하트)만 — 싫어요는 뺐다(2026-12-07 SK) */}
               <button type="button" className={`wall-thumb${p.mine === 1 ? " on up" : ""}`} aria-pressed={p.mine === 1} aria-label="좋아요" onClick={() => thumb(p, 1)}>
-                👍 <b>{p.up}</b>
-              </button>
-              <button
-                type="button"
-                className={`wall-thumb${p.mine === -1 ? " on down" : ""}`}
-                aria-pressed={p.mine === -1}
-                aria-label="싫어요"
-                onClick={() => thumb(p, -1)}
-              >
-                👎 <b>{p.down}</b>
+                {p.mine === 1 ? "♥" : "♡"} <b>{p.up}</b>
               </button>
               {!p.own && (
                 <button
@@ -221,7 +215,7 @@ function WallCard({ admin }: { admin: string }) {
                     type="button"
                     className="wall-report chat-admin"
                     onClick={() => {
-                      if (confirm(`${p.nick}의 오늘 글을 모두 지우고 오늘 글쓰기를 막을까요?`)) send({ type: "admin", id: p.id, key: admin, action: "ban" });
+                      if (confirm(`${p.nick}의 그날 글을 모두 지우고 오늘 글쓰기를 막을까요?`)) send({ type: "admin", id: p.id, key: admin, action: "ban" });
                     }}
                   >
                     차단
@@ -234,7 +228,7 @@ function WallCard({ admin }: { admin: string }) {
       </ul>
       <Fold small title="이용 규칙">
         <p className="muted small-note">
-        누구나 보는 익명 한 줄이에요. 욕설은 가려지고 링크·연락처·종목 추천·단톡방 홍보는 올릴 수 없으며, 신고가 3번 모이면 숨겨집니다. 닉네임은 이 브라우저에 고정으로 붙고, IP는 저장하지
+        누구나 보는 익명 한마디예요. 욕설은 가려지고 링크·연락처·종목 추천·단톡방 홍보는 올릴 수 없으며, 신고가 3번 모이면 숨겨집니다. 닉네임은 이 브라우저에 고정으로 붙고, IP는 저장하지
         않아요. 투자 판단은 본인 몫이에요.
         </p>
       </Fold>

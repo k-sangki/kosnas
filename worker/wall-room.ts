@@ -16,7 +16,7 @@ import { isAdmin } from "./chat-room";
 
 /**
  * 첫 화면 '오늘의 한 줄' 담벼락(글·👍👎·신고). 웹소켓 없이 화면이 1분마다 GET으로 받아 간다.
- * 글은 그날(아침 8시 기준) 것만 보이고 이틀 지난 것은 지운다. 글쓴이는 브라우저 익명 번호에서 만든 고정 한글 닉네임으로 보이고,
+ * 글은 날마다 비우지 않고 쌓아 최근 글부터 보인다(2026-12-07 SK, 그 전에는 아침 8시에 비우고 이틀 뒤 지웠다). 글쓴이는 브라우저 익명 번호에서 만든 고정 한글 닉네임으로 보이고,
  * IP는 저장하지 않고 도배를 막는 그날의 해시 꼬리표(화면에는 안 보임)만 쓴다.
  * 운영자 키(채팅과 같은 키)로는 쓰기 제한 없이 쓰고, 글을 지우거나 그 꼬리표를 그날 막을 수 있다.
  */
@@ -58,13 +58,12 @@ export class WallRoom extends DurableObject {
            (SELECT COUNT(*) FROM thumb t WHERE t.post_id = p.id AND t.v = 1) AS up,
            (SELECT COUNT(*) FROM thumb t WHERE t.post_id = p.id AND t.v = -1) AS down,
            (SELECT v FROM thumb t WHERE t.post_id = p.id AND t.voter = ?) AS mine
-         FROM post p WHERE p.day = ? AND p.hidden = 0 ORDER BY p.id DESC LIMIT ?`,
+         FROM post p WHERE p.hidden = 0 ORDER BY p.id DESC LIMIT ?`,
         voter ?? "",
-        day,
         WALL_SHOW,
       )
       .toArray();
-    const total = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM post WHERE day = ? AND hidden = 0`, day).one().n;
+    const total = sql.exec<{ n: number }>(`SELECT COUNT(*) AS n FROM post WHERE hidden = 0`).one().n;
     const me = voter ? await whoOf(voter) : null;
     const posts: WallPost[] = rows.map((r) => ({
       id: r.id,
@@ -79,13 +78,9 @@ export class WallRoom extends DurableObject {
     return { day, total, posts, me: me?.nick ?? null };
   }
 
-  /** 이틀 지난 글과 거기 달린 표·신고, 지난 차단을 지운다 */
+  /** 지난 차단을 지운다(글은 쌓아 둔다 — 2026-12-07 SK) */
   private sweep(now: number) {
     const sql = this.ctx.storage.sql;
-    const old = wallDay(now - 2 * 86_400_000);
-    sql.exec(`DELETE FROM post WHERE day < ?`, old);
-    sql.exec(`DELETE FROM thumb WHERE post_id NOT IN (SELECT id FROM post)`);
-    sql.exec(`DELETE FROM report WHERE post_id NOT IN (SELECT id FROM post)`);
     sql.exec(`DELETE FROM ban WHERE day < ?`, wallDay(now));
   }
 
@@ -126,7 +121,7 @@ export class WallRoom extends DurableObject {
     }
 
     if (a?.type === "thumb" && typeof a.id === "number" && voter && isThumb(a.v)) {
-      const p = sql.exec<{ tag: string }>(`SELECT tag FROM post WHERE id = ? AND day = ? AND hidden = 0`, a.id, day).toArray()[0];
+      const p = sql.exec<{ tag: string }>(`SELECT tag FROM post WHERE id = ? AND hidden = 0`, a.id).toArray()[0];
       if (!p) return json({ error: "지금은 누를 수 없는 글이에요." }, 404);
       if (a.v === 0) sql.exec(`DELETE FROM thumb WHERE post_id = ? AND voter = ?`, a.id, voter);
       else {

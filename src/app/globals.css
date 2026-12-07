@@ -5093,3 +5093,9 @@ body:has(.tabbar) .toast {
   font-size: 0.92em;
   font-weight: 600;
 }
+/* 내가 쓴 글 표시(2026-12-07 SK) */
+.wall-mine {
+  font-style: normal;
+  color: var(--up);
+  font-weight: 700;
+}
