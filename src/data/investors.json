@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "since": "2026-11-06",
+ "updated": "2026-12-07",
+ "since": "2026-11-07",
  "window": 30,
  "failed": [],
  "investors": [
@@ -682,38 +682,6 @@
    "filed": "2026-11-12",
    "acc": "0001539497-26-002941",
    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002941/xslF345X06/ownership.xml"
-  },
-  {
-   "kind": "stake",
-   "issuer": "Tempus AI, Inc.",
-   "ticker": "TEM",
-   "pct": 4.91,
-   "shares": 8607836.0,
-   "event_date": "2026-10-31",
-   "amend": true,
-   "active": false,
-   "prev_pct": null,
-   "investor": "wood",
-   "form": "SCHEDULE 13G/A",
-   "filed": "2026-11-06",
-   "acc": "0001104659-26-123788",
-   "url": "https://www.sec.gov/Archives/edgar/data/1697748/000110465926123788/xslSCHEDULE_13G_X02/primary_doc.xml"
-  },
-  {
-   "kind": "stake",
-   "issuer": "CVR Energy, Inc.",
-   "ticker": "CVI",
-   "pct": 64.1,
-   "shares": 71201875.0,
-   "event_date": "2026-11-05",
-   "amend": true,
-   "active": true,
-   "prev_pct": 70.8,
-   "investor": "icahn",
-   "form": "SCHEDULE 13D/A",
-   "filed": "2026-11-06",
-   "acc": "0001193125-26-451979",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526451979/xslSCHEDULE_13D_X02/primary_doc.xml"
   }
  ],
  "ark": {
