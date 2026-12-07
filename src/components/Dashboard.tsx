@@ -239,6 +239,7 @@ const LOGOS: Record<string, string> = {
   SKHX: "sk-hynix",
   SOXX: "ishares",
   KR200: "country/KR",
+  NIGHT: "country/KR",
   XYZ100: "indices/nasdaq-100",
   SP500: "indices/s-and-p-500",
   SPY: "spdr-sandp500-etf-tr",
