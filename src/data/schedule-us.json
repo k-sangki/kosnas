@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T17:00+09:00",
+ "updated": "2026-12-09T07:13+09:00",
  "events": [
   {
    "symbol": "BHP",
@@ -13,49 +13,49 @@
    "name": "브로드컴",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 1514
+   "capB": 1481
   },
   {
    "symbol": "ADBE",
    "name": "어도비",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 85
+   "capB": 84
   },
   {
    "symbol": "COST",
    "name": "코스트코",
    "date": "2026-12-10",
    "when": "after",
-   "capB": 490
+   "capB": 486
   },
   {
    "symbol": "CIEN",
    "name": "시에나",
    "date": "2026-12-10",
    "when": "pre",
-   "capB": 39
+   "capB": 38
   },
   {
    "symbol": "ORCL",
    "name": "오라클",
    "date": "2026-12-14",
    "when": "after",
-   "capB": 295
+   "capB": 287
   },
   {
    "symbol": "MU",
    "name": "마이크론",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 824
+   "capB": 768
   },
   {
    "symbol": "NKE",
    "name": "나이키",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 52
+   "capB": 51
   }
  ]
 }
