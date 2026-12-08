@@ -750,88 +750,205 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-07",
+  "asof": "2026-12-08",
   "trades": [
    {
-    "date": "2026-12-07",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 10798,
-    "value": 10712447
-   },
-   {
-    "date": "2026-12-07",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 3820,
-    "value": 4073552
-   },
-   {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "fund": "ARKK",
     "ticker": "SHOP",
     "name": "SHOPIFY INC - CLASS A",
     "kind": "sell",
-    "shares": 27654,
-    "value": 3917760
+    "shares": 93879,
+    "value": 13802091
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "fund": "ARKK",
-    "ticker": "AMZN",
-    "name": "AMAZON.COM INC",
+    "ticker": "ARKY",
+    "name": "ARK ACTIVE AUTOCALL INC ETF",
     "kind": "sell",
-    "shares": 15383,
-    "value": 3915256
+    "shares": 529590,
+    "value": 9574980
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "fund": "ARKK",
-    "ticker": "NET",
-    "name": "CLOUDFLARE INC - CLASS A",
+    "ticker": "META",
+    "name": "META PLATFORMS INC-CLASS A",
     "kind": "sell",
-    "shares": 10156,
-    "value": 3900126
+    "shares": 12771,
+    "value": 8308932
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
+    "fund": "ARKK",
+    "ticker": "AMD",
+    "name": "ADVANCED MICRO DEVICES",
+    "kind": "buy",
+    "shares": 18358,
+    "value": 7869997
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKK",
+    "ticker": "SPCX",
+    "name": "SPACE EXPLORATION TECHN-CL A",
+    "kind": "buy",
+    "shares": 61022,
+    "value": 7822971
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKK",
+    "ticker": "CBRS",
+    "name": "CEREBRAS SYSTEMS INC - A",
+    "kind": "buy",
+    "shares": 37260,
+    "value": 3661908
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKK",
+    "ticker": "CRWV",
+    "name": "COREWEAVE INC-CL A",
+    "kind": "buy",
+    "shares": 79424,
+    "value": 3592348
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "PLTR",
+    "name": "PALANTIR TECHNOLOGIES INC-A",
+    "kind": "sell",
+    "shares": 11965,
+    "value": 2124465
+   },
+   {
+    "date": "2026-12-08",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 338952,
-    "value": 338952
+    "shares": 2045182,
+    "value": 2045181
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "OPENAI GROUP PBC SERIES C",
+    "kind": "buy",
+    "shares": 2031,
+    "value": 2014829
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "ARK BITCOIN ETF HOLDCO (ARKF)",
+    "kind": "buy",
+    "shares": 72264,
+    "value": 1142492
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKK",
+    "ticker": "RXRX",
+    "name": "RECURSION PHARMACEUTICALS-A",
+    "kind": "buy",
+    "shares": 341510,
+    "value": 1062097
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "KALSHI INC.",
+    "kind": "buy",
+    "shares": 714,
+    "value": 761751
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "RBLX",
+    "name": "ROBLOX CORP -CLASS A",
+    "kind": "sell",
+    "shares": 11124,
+    "value": 717517
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "CRWD",
+    "name": "CROWDSTRIKE HOLDINGS INC - A",
+    "kind": "sell",
+    "shares": 2871,
+    "value": 704755
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "NET",
+    "name": "CLOUDFLARE INC - CLASS A",
+    "kind": "sell",
+    "shares": 1919,
+    "value": 695180
+   },
+   {
+    "date": "2026-12-08",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 96103,
-    "value": 96103
+    "shares": 145807,
+    "value": 145807
    },
    {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 42547,
+    "value": 42547
+   },
+   {
+    "date": "2026-12-08",
     "fund": "ARKF",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 27162,
-    "value": 27162
+    "kind": "buy",
+    "shares": 6936,
+    "value": 6936
    },
    {
-    "date": "2026-12-07",
-    "fund": "ARKK",
+    "date": "2026-12-08",
+    "fund": "ARKF",
     "ticker": "",
     "name": "BRERA HOLDINGS PLC WTS",
     "kind": "buy",
-    "shares": 18315,
-    "value": 16117
+    "shares": 5003,
+    "value": 4253
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "ETHQ/U",
+    "name": "3IQ ETHER STAKING ETF",
+    "kind": "buy",
+    "shares": 663,
+    "value": 3737
+   },
+   {
+    "date": "2026-12-08",
+    "fund": "ARKF",
+    "ticker": "SOLQ/U",
+    "name": "3IQ SOLANA STAKING ETF",
+    "kind": "buy",
+    "shares": 285,
+    "value": 1394
    }
   ]
  }
