@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08",
- "since": "2026-11-08",
+ "updated": "2026-12-09",
+ "since": "2026-11-09",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,54 @@
   }
  ],
  "events": [
+  {
+   "kind": "sell",
+   "shares": 2800000.0,
+   "value": 19600000,
+   "price": 7.0,
+   "after": 2278573.0,
+   "from": "2026-12-04",
+   "to": "2026-12-04",
+   "issuer": "MONRO, INC.",
+   "ticker": "MNRO",
+   "investor": "icahn",
+   "form": "4",
+   "filed": "2026-12-08",
+   "acc": "0001539497-26-003273",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003273/xslF345X06/ownership.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "MONRO, INC.",
+   "ticker": "MNRO",
+   "pct": 7.27,
+   "shares": 2278573.0,
+   "event_date": "2026-12-04",
+   "amend": true,
+   "active": true,
+   "prev_pct": null,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-08",
+   "acc": "0001539497-26-003274",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003274/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Centuri Holdings, Inc.",
+   "ticker": "CTRI",
+   "pct": 8.06,
+   "shares": 8142310.0,
+   "event_date": "2026-12-04",
+   "amend": true,
+   "active": true,
+   "prev_pct": 9.45,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-08",
+   "acc": "0001539497-26-003272",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003272/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
   {
    "kind": "stake",
    "issuer": "Twist Bioscience Corp",
