@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:12+09:00",
+ "updated": "2026-12-09T16:12+09:00",
  "events": [
   {
    "type": "ipo",
@@ -166,6 +166,26 @@
   },
   {
    "type": "dividend",
+   "code": "200780",
+   "name": "비씨월드제약",
+   "rcept": "20261209900317",
+   "record": "2026-12-31",
+   "perShare": 100.0,
+   "yield": 3.47,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "086670",
+   "name": "비엠티",
+   "rcept": "20261209900199",
+   "record": "2026-12-31",
+   "perShare": 600.0,
+   "yield": 3.51,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "006730",
    "name": "서부T&D",
    "rcept": "20261203900522",
@@ -182,6 +202,16 @@
    "record": "2026-12-31",
    "perShare": 50.0,
    "yield": null,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "009180",
+   "name": "한솔로지스틱스",
+   "rcept": "20261209800250",
+   "record": "2026-12-31",
+   "perShare": 140.0,
+   "yield": 4.8,
    "kind": "결산배당"
   },
   {
