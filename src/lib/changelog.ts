@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-10",
+    items: ["가이드 추가: 서킷브레이커와 사이드카 차이 - 발동 조건과 거래가 멈추는 시간"],
+  },
+  {
     date: "2026-12-07",
     items: [
       "가이드 추가: WTI와 브렌트유 차이 - 국제유가가 코스피 업종에 주는 영향",
