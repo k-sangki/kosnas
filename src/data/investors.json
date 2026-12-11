@@ -814,340 +814,97 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-10",
+  "asof": "2026-12-11",
   "trades": [
    {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "ANT",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "new",
-    "shares": 1638899,
-    "value": 194160365
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "exit",
-    "shares": 1638903,
-    "value": 191423828
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKQ",
-    "ticker": "ANT",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "new",
-    "shares": 279898,
-    "value": 33159516
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "exit",
-    "shares": 279898,
-    "value": 32692086
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKG",
-    "ticker": "ANT",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "new",
-    "shares": 253476,
-    "value": 30029302
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "exit",
-    "shares": 253476,
-    "value": 29605997
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "ANT",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "new",
-    "shares": 95361,
-    "value": 11297418
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "exit",
-    "shares": 95350,
-    "value": 11136823
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "ANT",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "new",
-    "shares": 83696,
-    "value": 9915465
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "ANTHROPIC PBC-CL A",
-    "kind": "exit",
-    "shares": 83696,
-    "value": 9775693
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "sell",
-    "shares": 8900,
-    "value": 8829660
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "NTLA",
-    "name": "INTELLIA THERAPEUTICS INC",
-    "kind": "sell",
-    "shares": 462853,
-    "value": 5100645
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "SHOP",
-    "name": "SHOPIFY INC - CLASS A",
-    "kind": "sell",
-    "shares": 22751,
-    "value": 3505477
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "sell",
-    "shares": 3149,
-    "value": 3357597
-   },
-   {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 3000427,
-    "value": 3000427
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "LHX",
-    "name": "L3HARRIS TECHNOLOGIES INC",
-    "kind": "sell",
-    "shares": 10942,
-    "value": 2883217
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "PLTR",
-    "name": "PALANTIR TECHNOLOGIES INC-A",
-    "kind": "sell",
-    "shares": 14319,
-    "value": 2697919
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
     "kind": "buy",
-    "shares": 2284,
-    "value": 2266046
+    "shares": 20500805,
+    "value": 20500806
    },
    {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "AVAV",
-    "name": "AEROVIRONMENT INC",
-    "kind": "buy",
-    "shares": 15672,
-    "value": 2194864
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "NVDA",
-    "name": "NVIDIA CORP",
-    "kind": "sell",
-    "shares": 15328,
-    "value": 2035915
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "ARKY",
-    "name": "ARK ACTIVE AUTOCALL INC ETF",
-    "kind": "sell",
-    "shares": 108496,
-    "value": 1996334
-   },
-   {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "fund": "ARKK",
     "ticker": "XE",
     "name": "X-ENERGY INC",
     "kind": "buy",
-    "shares": 206478,
-    "value": 1627048
+    "shares": 351689,
+    "value": 2655250
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "fund": "ARKG",
     "ticker": "ARCT",
     "name": "ARCTURUS THERAPEUTICS HOLDIN",
     "kind": "buy",
-    "shares": 172006,
-    "value": 1591056
+    "shares": 228958,
+    "value": 2035433
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "fund": "ARKG",
     "ticker": "SDGR",
     "name": "SCHRODINGER INC",
     "kind": "sell",
-    "shares": 61518,
-    "value": 1455516
+    "shares": 75610,
+    "value": 1739038
    },
    {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "ARK BITCOIN ETF HOLDCO (ARKF)",
-    "kind": "buy",
-    "shares": 81274,
-    "value": 1350774
-   },
-   {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "fund": "ARKX",
     "ticker": "KTOS",
     "name": "KRATOS DEFENSE & SECURITY",
     "kind": "buy",
-    "shares": 37140,
-    "value": 1216706
+    "shares": 13805,
+    "value": 454599
    },
    {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 443701,
+    "value": 443701
+   },
+   {
+    "date": "2026-12-11",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 374017,
+    "value": 374017
+   },
+   {
+    "date": "2026-12-11",
+    "fund": "ARKX",
+    "ticker": "GRMN",
+    "name": "GARMIN LTD",
+    "kind": "sell",
+    "shares": 1087,
+    "value": 300958
+   },
+   {
+    "date": "2026-12-11",
+    "fund": "ARKQ",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 79306,
+    "value": 79306
+   },
+   {
+    "date": "2026-12-11",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 1066861,
-    "value": 1066861
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "KTOS",
-    "name": "KRATOS DEFENSE & SECURITY",
-    "kind": "buy",
-    "shares": 32534,
-    "value": 1065802
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 803,
-    "value": 856729
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "AMD",
-    "name": "ADVANCED MICRO DEVICES",
-    "kind": "sell",
-    "shares": 778,
-    "value": 340828
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 310917,
-    "value": 310917
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 137538,
-    "value": 137538
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKX",
-    "ticker": "HEI",
-    "name": "HEICO CORP",
-    "kind": "exit",
-    "shares": 170,
-    "value": 60734
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "sell",
-    "shares": 15096,
-    "value": 12681
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "buy",
-    "shares": 5627,
-    "value": 4726
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "SOLQ/U",
-    "name": "3IQ SOLANA STAKING ETF",
-    "kind": "buy",
-    "shares": 321,
-    "value": 1606
-   },
-   {
-    "date": "2026-12-10",
-    "fund": "ARKF",
-    "ticker": "ETHQ/U",
-    "name": "3IQ ETHER STAKING ETF",
-    "kind": "buy",
-    "shares": 54,
-    "value": 315
+    "shares": 41666,
+    "value": 41666
    }
   ]
  }
