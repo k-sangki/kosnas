@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T12:50+09:00",
+ "updated": "2026-12-11T15:48+09:00",
  "rows": [
   {
    "d": "2026-12-02",
@@ -45,42 +45,6 @@
    "a": "76K",
    "f": "80K",
    "p": "67K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Continuing Jobless Claims",
-   "a": "1,730K",
-   "f": "1,720K",
-   "p": "1,686K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Initial Jobless Claims",
-   "a": "181K",
-   "f": "192K",
-   "p": "191K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "10:00",
-   "c": "United States",
-   "n": "ISM Non-Manufacturing PMI",
-   "a": "55.8",
-   "f": "54.6",
-   "p": "54.5"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "10:00",
-   "c": "United States",
-   "n": "ISM Non-Manufacturing Prices",
-   "a": "68.5",
-   "f": "70.8",
-   "p": "73.0"
   },
   {
    "d": "2026-12-05",
@@ -264,6 +228,24 @@
   },
   {
    "d": "2026-12-16",
+   "t": "07:00",
+   "c": "United States",
+   "n": "FOMC Member Bowman Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-12-16",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Core PPI",
+   "a": "",
+   "f": "",
+   "p": "0.3%"
+  },
+  {
+   "d": "2026-12-16",
    "t": "08:30",
    "c": "United States",
    "n": "Core PPI",
@@ -275,28 +257,37 @@
    "d": "2026-12-16",
    "t": "08:30",
    "c": "United States",
-   "n": "Core PPI",
-   "a": "",
-   "f": "",
-   "p": "0.3%"
-  },
-  {
-   "d": "2026-12-16",
-   "t": "08:30",
-   "c": "United States",
-   "n": "PPI",
-   "a": "",
-   "f": "",
-   "p": "0.3%"
-  },
-  {
-   "d": "2026-12-16",
-   "t": "08:30",
-   "c": "United States",
    "n": "PPI",
    "a": "",
    "f": "",
    "p": "6.5%"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "08:30",
+   "c": "United States",
+   "n": "PPI",
+   "a": "",
+   "f": "",
+   "p": "0.3%"
+  },
+  {
+   "d": "2026-12-16",
+   "t": "10:00",
+   "c": "United States",
+   "n": "FOMC Member Bowman Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-12-16",
+   "t": "13:15",
+   "c": "United States",
+   "n": "FOMC Member Williams Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
   },
   {
    "d": "2026-12-17",
@@ -314,7 +305,7 @@
    "n": "Retail Sales",
    "a": "",
    "f": "",
-   "p": "6.82%"
+   "p": "0.2%"
   },
   {
    "d": "2026-12-17",
@@ -323,7 +314,16 @@
    "n": "Retail Sales",
    "a": "",
    "f": "",
-   "p": "0.2%"
+   "p": "6.82%"
+  },
+  {
+   "d": "2026-12-17",
+   "t": "09:00",
+   "c": "United States",
+   "n": "FOMC Member Bowman Speaks",
+   "a": "",
+   "f": "",
+   "p": ""
   },
   {
    "d": "2026-12-18",
@@ -331,7 +331,7 @@
    "c": "United Kingdom",
    "n": "BoE Interest Rate Decision",
    "a": "",
-   "f": "",
+   "f": "4.00%",
    "p": "4.00%"
   },
   {
@@ -340,7 +340,7 @@
    "c": "Euro Zone",
    "n": "Deposit Facility Rate",
    "a": "",
-   "f": "",
+   "f": "2.75%",
    "p": "2.50%"
   },
   {
@@ -359,7 +359,7 @@
    "n": "Continuing Jobless Claims",
    "a": "",
    "f": "",
-   "p": ""
+   "p": "1,661K"
   },
   {
    "d": "2026-12-18",
@@ -368,7 +368,7 @@
    "n": "Initial Jobless Claims",
    "a": "",
    "f": "",
-   "p": ""
+   "p": "193K"
   },
   {
    "d": "2026-12-18",
@@ -376,7 +376,7 @@
    "c": "Japan",
    "n": "BoJ Interest Rate Decision",
    "a": "",
-   "f": "",
+   "f": "1.50%",
    "p": "1.25%"
   },
   {
@@ -624,9 +624,9 @@
    "quarter": "Nov/2026",
    "f": 4.92,
    "n": 11,
-   "a": null,
+   "a": 4.34,
    "s": null,
-   "ly": 4.34
+   "ly": null
   },
   {
    "symbol": "CIEN",
@@ -637,9 +637,9 @@
    "quarter": "Oct/2026",
    "f": 1.76,
    "n": 8,
-   "a": null,
+   "a": 0.64,
    "s": null,
-   "ly": 0.64
+   "ly": null
   },
   {
    "symbol": "ORCL",
