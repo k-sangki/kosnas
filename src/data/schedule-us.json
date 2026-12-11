@@ -1,20 +1,6 @@
 {
- "updated": "2026-12-11T12:59+09:00",
+ "updated": "2026-12-11T20:53+09:00",
  "events": [
-  {
-   "symbol": "COST",
-   "name": "코스트코",
-   "date": "2026-12-10",
-   "when": "after",
-   "capB": 479
-  },
-  {
-   "symbol": "CIEN",
-   "name": "시에나",
-   "date": "2026-12-10",
-   "when": "pre",
-   "capB": 37
-  },
   {
    "symbol": "ORCL",
    "name": "오라클",
