@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-10",
- "since": "2026-11-10",
+ "updated": "2026-12-11",
+ "since": "2026-11-11",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,22 @@
   }
  ],
  "events": [
+  {
+   "kind": "sell",
+   "shares": 43868.0,
+   "value": 355331,
+   "price": 8.1,
+   "after": 7161797.0,
+   "from": "2026-12-08",
+   "to": "2026-12-08",
+   "issuer": "QVC Group, Inc.",
+   "ticker": "QVCG",
+   "investor": "marks",
+   "form": "4",
+   "filed": "2026-12-10",
+   "acc": "0001193125-26-493639",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000119312526493639/xslF345X06/ownership.xml"
+  },
   {
    "kind": "sell",
    "shares": 2800000.0,
