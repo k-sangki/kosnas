@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-11T20:53+09:00",
+ "updated": "2026-12-12T12:54+09:00",
  "events": [
   {
    "symbol": "ORCL",
    "name": "오라클",
    "date": "2026-12-14",
    "when": "after",
-   "capB": 300
+   "capB": 293
   },
   {
    "symbol": "BHP",
    "name": "BHP",
    "date": "2026-12-15",
    "when": "",
-   "capB": 195
+   "capB": 190
   },
   {
    "symbol": "MU",
    "name": "마이크론",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 837
+   "capB": 804
   },
   {
    "symbol": "NKE",
    "name": "나이키",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 52
+   "capB": 51
   }
  ]
 }
