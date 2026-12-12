@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11",
- "since": "2026-11-11",
+ "updated": "2026-12-12",
+ "since": "2026-11-12",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,22 @@
   }
  ],
  "events": [
+  {
+   "kind": "stake",
+   "issuer": "Centuri Holdings, Inc.",
+   "ticker": "CTRI",
+   "pct": 6.28,
+   "shares": 6340570.0,
+   "event_date": "2026-12-09",
+   "amend": true,
+   "active": true,
+   "prev_pct": 8.06,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-11",
+   "acc": "0001539497-26-003324",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003324/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
   {
    "kind": "sell",
    "shares": 43868.0,
