@@ -1,4 +1,5 @@
 "use client";
+import { announce } from "@/lib/live-stamp";
 
 import { useEffect, useRef, useState } from "react";
 import { hhmm } from "@/lib/night";
@@ -131,6 +132,7 @@ export function UsBoard() {
           live.current = j.session?.live !== false;
           if (!stop) {
             setD(j);
+            announce(j.updated);
             setErr(null);
           }
         } catch (e) {
