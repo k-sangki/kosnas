@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12",
- "since": "2026-11-12",
+ "updated": "2026-12-13",
+ "since": "2026-11-13",
  "window": 30,
  "failed": [],
  "investors": [
@@ -810,22 +810,6 @@
    "filed": "2026-11-13",
    "acc": "0001539497-26-002987",
    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002987/xslSCHEDULE_13D_X02/primary_doc.xml"
-  },
-  {
-   "kind": "sell",
-   "shares": 1500433.0,
-   "value": 30147705,
-   "price": 20.09,
-   "after": 13710474.0,
-   "from": "2026-11-09",
-   "to": "2026-11-12",
-   "issuer": "Centuri Holdings, Inc.",
-   "ticker": "CTRI",
-   "investor": "icahn",
-   "form": "4",
-   "filed": "2026-11-12",
-   "acc": "0001539497-26-002941",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726002941/xslF345X06/ownership.xml"
   }
  ],
  "ark": {
