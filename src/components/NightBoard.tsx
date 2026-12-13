@@ -1,4 +1,5 @@
 "use client";
+import { announce } from "@/lib/live-stamp";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
@@ -19,6 +20,7 @@ import { CaptureSheet } from "./CaptureSheet";
 import { Fold } from "./Fold";
 import { Chat } from "./Chat";
 import { Wall } from "./Wall";
+import { BriefCards } from "./BriefCards";
 import { Dashboard, QuoteStrip } from "./Dashboard";
 import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
@@ -293,6 +295,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
           live.current = true;
           if (!stop) {
             setD(j);
+            announce(j.updated);
             setErr(null);
           }
         } catch (e) {
@@ -376,6 +379,8 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         )}
         {/* 2026-12-07 SK: '오를까 내릴까' 한 표는 시세 카드 아래로 */}
         <Dashboard d={d} />
+        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다 */}
+        {!fixed && <BriefCards />}
         <Poll weekend={weekend} />
         <Wall />
         <Chat />

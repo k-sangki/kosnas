@@ -5215,3 +5215,225 @@ body:has(.tabbar) .toast {
 .wall-reply-form {
   margin: 6px 0 0;
 }
+
+/* ---------- 시장 요약 카드 뉴스(2026-12-14 SK 확정 시안) ---------- */
+.brief {
+  padding: 12px 0 14px;
+  overflow: hidden;
+}
+.brief-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 9px;
+}
+.brief-pill {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--down-soft);
+  color: var(--down);
+  font-size: 12px;
+  font-weight: 700;
+}
+.brief-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brief-at {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.brief-more {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.brief-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  scrollbar-width: none;
+  padding: 0 16px;
+}
+.brief-row::-webkit-scrollbar {
+  display: none;
+}
+.brief-card {
+  flex: 0 0 74%;
+  max-width: 320px;
+  scroll-snap-align: start;
+  padding: 12px 14px 13px;
+  border-radius: 16px;
+  color: #fff;
+  cursor: pointer;
+}
+.brief-card.g0 { background: linear-gradient(155deg, #2b3cff, #7a2bff); }
+.brief-card.g1 { background: linear-gradient(155deg, #0f8b6c, #0a5d7a); }
+.brief-card.g2 { background: linear-gradient(155deg, #ff5a3c, #c2246b); }
+.brief-card.g3 { background: linear-gradient(155deg, #3a3f52, #1f2330); }
+.brief-no {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.brief-card h3 {
+  margin: 7px 0 6px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.brief-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0.9;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.brief-card.open p {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+/* ---------- 머리줄 시계·최종 업데이트, 시장 탭 안 국장·미장(2026-12-14 SK) ---------- */
+.hclock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 10px;
+  min-width: 0;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.hclock b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.hclock small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.hclock small i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2fbf71;
+  flex: none;
+}
+.hclock small.stale i {
+  background: #f5a623;
+}
+.mkt-switch {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 10px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--chip);
+}
+.mkt-switch a {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mkt-switch a[aria-current="page"] {
+  background: var(--card);
+  color: var(--ink);
+}
+@media (max-width: 374px) {
+  .hclock {
+    margin-left: 6px;
+  }
+  .hclock b {
+    font-size: 12.5px;
+  }
+  .hclock small {
+    font-size: 9.5px;
+  }
+}
+.topbar .hclock,
+.topbar .theme-toggle,
+.topbar .brand {
+  flex: none;
+}
+/* 시계가 들어갈 자리: 휴대폰에서는 조건검색 국기를 빼고 탭 안쪽 여백을 줄인다 */
+@media (max-width: 430px) {
+  .hclock {
+    margin-left: 8px;
+  }
+  .hclock b {
+    font-size: 13px;
+  }
+  .top-nav a {
+    padding: 6px 7px;
+  }
+  .top-nav-scr .kr-flag {
+    display: none;
+  }
+}
+.brief-day h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.brief-day-item + .brief-day-item {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.brief-day-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.brief-day-item h3 small {
+  font-weight: 500;
+  color: var(--muted);
+}
+.brief-day-item ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.brief-day-item li {
+  margin: 6px 0;
+}
+.brief-day-item li p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.brief-day-links {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.brief-day-links a {
+  color: var(--ink-2);
+}

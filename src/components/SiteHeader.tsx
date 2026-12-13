@@ -3,39 +3,51 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { TAB_NAME } from "@/lib/session";
 import { KrFlag } from "./KrFlag";
+import { HeaderClock } from "./HeaderClock";
 
 export function SiteHeader({
   active,
 }: {
   active?: "kr" | "us" | "night" | "guide" | "screener" | "schedule";
 }) {
+  // 국장·미장은 '시장' 탭 하나로 묶고 그 안에서 다시 나눈다(2026-12-14 SK)
+  const market = active === "kr" || active === "us";
   return (
-    <header className="topbar">
-      <Link href="/" aria-label="코스나스 홈" className="brand">
-        <Logo />
-      </Link>
-      <nav className="top-nav">
-        {(["night", "kr", "us"] as const).map((t) => (
-          <Link
-            key={t}
-            href={`/${t}`}
-            aria-current={active === t ? "page" : undefined}
-          >
-            {TAB_NAME[t]}
-          </Link>
-        ))}
-        <Link
-          href="/kr/screener"
-          aria-current={active === "screener" ? "page" : undefined}
-          className="top-nav-scr"
-          aria-label="종목 조건검색"
-        >
-          <KrFlag />
-          <span>조건검색</span>
+    <>
+      <header className="topbar">
+        <Link href="/" aria-label="코스나스 홈" className="brand">
+          <Logo />
         </Link>
-      </nav>
-      <ThemeToggle />
-    </header>
+        <HeaderClock />
+        <nav className="top-nav">
+          <Link href="/" aria-current={active === "night" ? "page" : undefined}>
+            {TAB_NAME.night}
+          </Link>
+          <Link href="/kr" aria-current={market ? "page" : undefined}>
+            시장
+          </Link>
+          <Link
+            href="/kr/screener"
+            aria-current={active === "screener" ? "page" : undefined}
+            className="top-nav-scr"
+            aria-label="종목 조건검색"
+          >
+            <KrFlag />
+            <span>조건검색</span>
+          </Link>
+        </nav>
+        <ThemeToggle />
+      </header>
+      {market && (
+        <nav className="mkt-switch" aria-label="시장 고르기">
+          {(["kr", "us"] as const).map((t) => (
+            <Link key={t} href={`/${t}`} aria-current={active === t ? "page" : undefined}>
+              {TAB_NAME[t]}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </>
   );
 }
 
