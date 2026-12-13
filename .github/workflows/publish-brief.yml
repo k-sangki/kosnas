@@ -1,0 +1,45 @@
+name: Publish brief
+
+# 시장 요약 예약 작업(Claude)이 자기 브랜치(claude/**)에 brief-feed/next.json 하나만 올리면
+# 이 작업이 그 글을 main의 src/data/brief-*.json에 넣고 배포한 뒤 그 브랜치를 지운다(2026-12-14 SK).
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["brief-feed/next.json"]
+
+concurrency: publish-brief
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 글 가져오기
+        run: |
+          git fetch -q origin "${GITHUB_REF}"
+          git show FETCH_HEAD:brief-feed/next.json > /tmp/next.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: main에 반영·배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/brief-add.mjs /tmp/next.json
+          git add src/data/brief-latest.json src/data/brief-archive.json
+          git diff --cached --quiet && exit 0
+          git config user.name "kosnas-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -qm "시장 요약 $(jq -r '.date + " " + .slot' /tmp/next.json)"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run deploy.yml --ref main
+      - name: 글 브랜치 지우기
+        if: always()
+        run: git push -q origin --delete "${GITHUB_REF#refs/heads/}" || true

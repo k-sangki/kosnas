@@ -5399,3 +5399,41 @@ body:has(.tabbar) .toast {
     display: none;
   }
 }
+.brief-day h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.brief-day-item + .brief-day-item {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.brief-day-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.brief-day-item h3 small {
+  font-weight: 500;
+  color: var(--muted);
+}
+.brief-day-item ol {
+  margin: 0;
+  padding-left: 18px;
+}
+.brief-day-item li {
+  margin: 6px 0;
+}
+.brief-day-item li p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.brief-day-links {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.brief-day-links a {
+  color: var(--ink-2);
+}

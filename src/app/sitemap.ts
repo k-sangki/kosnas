@@ -1,3 +1,4 @@
+import { archive } from "@/lib/brief-archive";
 import { krUpdated } from "@/lib/schedule";
 import { LIVE_QUOTES } from "@/lib/live-quotes";
 import { INVESTORS } from "@/lib/investors13f";
@@ -98,6 +99,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
           }),
         ),
     ),
+    // 시장 요약 모음 — 요약이 하나라도 쌓인 뒤에만(2026-12-14)
+    ...(archive.length ? [at("/brief", { lastModified: day(archive[0].date), changeFrequency: "daily", priority: 0.7 })] : []),
     at("/econ", {
       lastModified: day(econUpdated.slice(0, 10)),
       changeFrequency: "daily",

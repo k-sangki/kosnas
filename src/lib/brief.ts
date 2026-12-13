@@ -6,7 +6,7 @@ import latestJson from "@/data/brief-latest.json";
  * src/data/brief-latest.json(첫 화면)과 brief-archive.json(지난 요약 모음)에 커밋한다.
  * 기사 본문을 옮기거나 한 기사를 바꿔 쓰지 않는다 — 참고 기사는 제목·언론사·링크만.
  */
-export type BriefSlot = "us-close" | "kr-pre" | "kr-close" | "us-pre";
+export type BriefSlot = "am" | "pm" | "us-close" | "kr-pre" | "kr-close" | "us-pre";
 
 export interface BriefCard {
   head: string;
@@ -32,6 +32,8 @@ export interface Brief {
 }
 
 export const SLOTS: Record<BriefSlot, { name: string; short: string; title: string; order: number }> = {
+  am: { name: "아침 브리핑", short: "아침", title: "지난밤·오늘 볼 것", order: 0 },
+  pm: { name: "저녁 브리핑", short: "저녁", title: "국장 정리·오늘 밤 볼 것", order: 2 },
   "us-close": { name: "간밤 미 증시 요약", short: "간밤 미장", title: "지난밤 요약", order: 0 },
   "kr-pre": { name: "오늘 국장 주목할 것", short: "국장 장전", title: "오늘 국장 볼 것", order: 1 },
   "kr-close": { name: "국장 마감 요약", short: "국장 마감", title: "오늘 국장 정리", order: 2 },
