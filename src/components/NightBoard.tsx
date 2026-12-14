@@ -378,12 +378,21 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
           </section>
         )}
         {/* 2026-12-07 SK: '오를까 내릴까' 한 표는 시세 카드 아래로 */}
-        <Dashboard d={d} />
-        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다 */}
-        {!fixed && <BriefCards />}
-        <Poll weekend={weekend} />
-        <Wall />
-        <Chat />
+        <Dashboard
+          d={d}
+          excludeCoins={fixed ? ["NIGHT"] : undefined}
+          title={fixed ? "야간선물과 함께 보는 핵심 시세" : undefined}
+          showGuide={!fixed}
+        />
+        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다. 커뮤니티(투표·한 줄·채팅)와 함께 첫 화면 전용 */}
+        {!fixed && (
+          <>
+            <BriefCards />
+            <Poll weekend={weekend} />
+            <Wall />
+            <Chat />
+          </>
+        )}
         <div className="cap-only cap-foot">
           <span>해외 무기한선물로 계산한 참고용 추정치입니다</span>
           <b>kosnas.com</b>
@@ -405,10 +414,14 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
       {capturing && (
         <CaptureSheet
           target={target}
-          fileName={`kosnas-dashboard-${stamp.toISOString().slice(0, 16).replace(/[-:T]/g, "")}.png`}
-          shareTitle={`코스피 야간선물 실시간 추정 ${day} ${d ? hhmm(d.updated) : ""}`}
+          fileName={`kosnas-${fixed ? "night" : "dashboard"}-${stamp.toISOString().slice(0, 16).replace(/[-:T]/g, "")}.png`}
+          shareTitle={
+            fixed
+              ? `코스피200 야간선물 실시간 추정 ${day} ${d ? hhmm(d.updated) : ""}`
+              : `코스나스 실시간 금융 대시보드 ${day} ${d ? hhmm(d.updated) : ""}`
+          }
           // t: 카톡이 같은 주소의 미리보기(그 순간 추정값 그림)를 오래 기억하지 않게 자료 시각의 5분 단위로 바꾼다
-          shareUrl={`https://kosnas.com/night?t=${Math.floor((d?.updated ?? 0) / 300_000).toString(36)}`}
+          shareUrl={`https://kosnas.com${fixed ? "/night" : "/"}?t=${Math.floor((d?.updated ?? 0) / 300_000).toString(36)}`}
           onClose={() => setCapturing(false)}
           pick={CAP_PICK}
         />

@@ -14,21 +14,22 @@ const ADSENSE = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-280742
 // Google 애널리틱스 4 측정 ID (공개 값)
 const GA_ID = "G-Z3JCEMSBJT";
 
+const TITLE = "코스나스 | 국내외 증시·선물·환율 실시간 금융 대시보드";
 const DESCRIPTION =
-  "코스피 야간선물 실시간 추정, 나스닥 선물·S&P 500 선물·달러 인덱스·VIX 지수·국제유가(WTI)·원/달러 등 실시간 세계 증시 시세, 삼성전자·SK하이닉스 야간 시세, 코스피·코스닥 섹터 순환과 미국 증시 흐름을 한곳에서.";
+  "코스피200 야간선물 추정, 나스닥100·S&P 500 해외 시세, 원/달러 환율, 국제유가(WTI), 주요 경제지표·일정, 국내외 섹터 순환과 테마 흐름을 한 화면에서 확인하고 전용 페이지로 바로 이동하는 실시간 금융 대시보드입니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "코스나스 - 코스피 야간선물·나스닥 선물 실시간 대시보드",
+    default: TITLE,
     template: `%s | ${SITE_NAME}`,
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   // 아이폰 홈 화면에 추가할 때 기본 이름(없으면 긴 페이지 제목이 들어간다)
   appleWebApp: { title: SITE_NAME },
-  keywords: ["코스나스", "KosNas", "코스피 야간선물", "코스피200 야간선물", "야간선물 실시간", "나스닥 선물", "나스닥 선물 실시간", "실시간 나스닥 선물 지수", "실시간 미국 선물 지수", "실시간 세계 증시", "달러 인덱스", "VIX 지수", "국제유가 실시간", "섹터 순환", "코스피 섹터", "코스닥 섹터", "나스닥 섹터", "주도 섹터", "상대강도"],
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "ko_KR", title: "코스나스 - 코스피 야간선물·나스닥 선물 실시간 대시보드", description: DESCRIPTION, url: "/", images: [OG_IMAGE] },
+  keywords: ["코스나스", "KosNas", "실시간 금융 대시보드", "코스피200 야간선물", "코스피 야간선물", "나스닥 선물", "S&P 500 선물", "원/달러 환율", "국제유가 실시간", "WTI 유가", "경제지표", "주요 일정", "국내 섹터 순환", "미국 증시", "테마 관련주", "유명 투자자 포트폴리오"],
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "ko_KR", title: TITLE, description: DESCRIPTION, url: "/", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   formatDetection: { telephone: false },
