@@ -102,7 +102,7 @@ export function tileSnap(d: NightData, coin: string, name: string, unit: string)
   const krx = "krxClose" in i && i.krxClose;
   const value = i.krw ? `${i.krw.toLocaleString("en-US")}원` : `${unit === "₩" ? "" : unit}${two(i.price)}${unit === "₩" ? "원" : ""}`;
   const kind = i.krw ? "해외 무기한선물 원화 환산" : "해외 무기한선물";
-  const chg = i.chg != null ? ` (${pct(i.chg)}, ${krx ? "KRX 정규장 종가 대비" : "15:45 대비"})` : "";
+  const chg = i.chg != null ? ` (${pct(i.chg)}, ${krx ? "KRX 정규장 종가 대비" : "fxClose" in i && i.fxClose ? "전일 서울 종가(15:30) 대비" : coin === "KRW" ? "24시간 전 대비" : "15:45 대비"})` : "";
   return `${name}(${kind}) ${value}${chg}${tail(d.updated)}`;
 }
 

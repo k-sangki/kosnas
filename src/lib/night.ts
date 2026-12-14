@@ -232,6 +232,8 @@ export type NightInput = {
   krw?: number;
   /** 원화 환산 종목의 등락률 기준인 KRX 정규장 종가(받았을 때). 없으면 15:45 무기한선물 가격 대비 */
   krxClose?: number;
+  /** 원/달러: 등락률 기준(전 거래일 서울 15:30 종가)을 받았을 때 그 값 */
+  fxClose?: number;
   /** 15:45부터 지금까지의 가격(처음 값이 15:45, 많아야 80개) — 작은 카드의 선 차트 */
   spark?: number[];
   /** spark 각 점의 시각을 야간 구간(15:45~09:00) 안의 위치(0~1)로 */
@@ -436,6 +438,25 @@ export function lastRefTime(now: number, r: RefRule): number {
     if (t <= now) return t;
   }
   return now - DAY;
+}
+
+/**
+ * 원/달러 등락 기준 시각: 전 거래일 서울 외환시장 주간 종가(15:30 KST). 토스증권 등 국내 앱과 같은 기준(2026-12-14 SK).
+ * 그날 09:00(개장)부터 다음 거래일 09:00 전까지는 그 전 거래일 15:30을 쓴다. 국내 휴장일은 따로 빼지 않는다
+ */
+export function fxRefTime(now: number): number {
+  let start = kstMidnight(now) + 9 * HOUR;
+  for (let k = 0; k < 8 && (start > now || !isWeekday(start)); k++) start -= DAY;
+  let ref = kstMidnight(start) - DAY + 15 * HOUR + 30 * MIN;
+  for (let k = 0; k < 8 && !isWeekday(ref); k++) ref -= DAY;
+  return ref;
+}
+
+/** 봉(시작 시각 t, 길이 len) 가운데 at까지 끝난 마지막 봉의 종가 */
+export function closeBy(cs: readonly Candle[], at: number, len: number): number | null {
+  let v: number | null = null;
+  for (const k of cs) if (k.t + len <= at && k.c > 0) v = k.c;
+  return v;
 }
 
 /** 기준 시각까지 끝난 마지막 15분봉 종가 */
