@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { TextPage } from "@/components/TextPage";
+import { archive } from "@/lib/brief-archive";
 import { CHANGELOG } from "@/lib/changelog";
+import { econUpdated } from "@/lib/econ-pages";
+import { krUpdated } from "@/lib/schedule";
 import { sectorData } from "@/lib/sectors";
 import { DATA as RECENT } from "@/lib/investors";
 import F13 from "@/data/investors-13f.json";
@@ -24,17 +27,26 @@ export default function Updates() {
       <h2>지금 실린 자료</h2>
       <ul>
         <li>
-          <b>국장 섹터·산업·테마·종목</b>: {sectorData("kr").asof} 종가 기준. 금융위원회 주식시세정보가 다음 영업일 오후에 올라오면 거래일 오후 2시 무렵 다시
+          <b>국장 섹터·산업·테마·종목</b>: {sectorData("kr").asof} 종가 기준. 금융위원회 주식시세정보가 다음 영업일 13시 이후 올라오면 거래일 오후 2시 무렵 다시
           계산합니다.
+        </li>
+        <li>
+          <b>경제지표·연준 점도표</b>: {econUpdated.replace("T", " ").slice(0, 16)} KST 갱신. Nasdaq 경제달력·연준 SEP·주요 기업 실적 일정을 수집합니다.
+        </li>
+        <li>
+          <b>주요 일정</b>: {krUpdated ? `${krUpdated.replace("T", " ").slice(0, 16)} KST` : "정기"} 갱신. DART 배당·공모주·국내외 휴장·실적 일정을 하루 두 번 확인합니다.
         </li>
         <li>
           <b>유명 투자자 최근 매매</b>: {RECENT.updated} 갱신. SEC 공시와 ARK 보유 내역을 매일 아침과 저녁에 다시 받습니다.
         </li>
         <li>
-          <b>유명 투자자 13F 포트폴리오</b>: {F13.updated} 확인. 매일 새 분기 보고서가 나왔는지 확인합니다.
+          <b>유명 투자자 13F 포트폴리오</b>: {F13.updated} 확인. 새 SEC 분기 보고서가 제출된 투자자만 반영합니다.
         </li>
         <li>
-          <b>코스피 야간 추정·대시보드 시세</b>: 실시간. 해외 무기한선물 시세를 몇 초에서 30초마다 받습니다.
+          <b>시장 요약 모음</b>: {archive.length > 0 ? `${archive[0].date} 최신 (${archive.length}건)` : "게시 대기 중(게시된 요약이 쌓이면 공개)"}.
+        </li>
+        <li>
+          <b>코스피 야간 추정·대시보드 시세</b>: 실시간. 해외 무기한선물 시세를 5~30초마다 받습니다.
         </li>
       </ul>
 

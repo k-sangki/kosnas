@@ -7,7 +7,7 @@
  * - 경제지표·주요 일정: 바탕 자료가 정적 파일이라 빌드할 때 서버 렌더링으로 넣는다(자료가 바뀌면 다시 배포된다).
  * 숫자는 모두 '추정'·'참고' 값이며 기준 시각을 함께 적는다.
  */
-import { boardState, hhmm, type NightData } from "./night";
+import { REF_RULES, boardState, hhmm, type NightData } from "./night";
 import type { UsData } from "./us";
 
 const KST = 9 * 3600_000;
@@ -78,6 +78,53 @@ export function usSnap(u: UsData) {
   return `S&P 500 ${v(u.sp)} · 나스닥 100 ${v(u.nd)} · ${when}, 전일 마감 대비${tail(u.updated)}`;
 }
 
+/**
+ * 첫 화면 시세 카드 한 장(2026-12-14 검색 진단: 기본 카드 5장·시세 줄이 첫 HTML에 '…'로만 있었다).
+ * 기준은 화면(Dashboard HlBody)과 같고, 상품 종류(해외 무기한선물·원화 환산)를 함께 적어 거래소 공식 시세와 헷갈리지 않게 한다.
+ */
+export function tileSnap(d: NightData, coin: string, name: string, unit: string) {
+  const x = d.extra?.[coin];
+  if (x) {
+    const price = x.fri ? x.fri.close : x.price;
+    const ref = x.wk ? x.wk.close : x.fri ? x.fri.prev : x.prev;
+    const why = x.wk
+      ? "금요일 마감 대비 · 주말 추정"
+      : x.fri
+        ? "금요일 미국 마감 · 전 거래일 대비"
+        : x.prev && REF_RULES[coin] && x.prevAt
+          ? REF_RULES[coin].label
+          : "24시간 전 대비";
+    const chg = ref ? ` (${pct((price / ref - 1) * 100)}, ${why})` : "";
+    return `${name}(해외 무기한선물) ${unit === "₩" ? "" : unit}${two(price)}${unit === "₩" ? "원" : ""}${chg}${tail(d.updated)}`;
+  }
+  const i = d.inputs.find((v) => v.coin === coin);
+  if (!i) return null;
+  const krx = "krxClose" in i && i.krxClose;
+  const value = i.krw ? `${i.krw.toLocaleString("en-US")}원` : `${unit === "₩" ? "" : unit}${two(i.price)}${unit === "₩" ? "원" : ""}`;
+  const kind = i.krw ? "해외 무기한선물 원화 환산" : "해외 무기한선물";
+  const chg = i.chg != null ? ` (${pct(i.chg)}, ${krx ? "KRX 정규장 종가 대비" : "15:45 대비"})` : "";
+  return `${name}(${kind}) ${value}${chg}${tail(d.updated)}`;
+}
+
+/** 첫 화면 위 원/달러·유가 한 줄의 값. 자리가 좁아 값과 등락률만 넣는다(기준 시각은 아래 카드 줄에 있다) */
+export function quoteSnap(d: NightData, coin: string, pre: string, post: string, digits: number) {
+  const x = d.extra?.[coin];
+  let price: number;
+  let chg: number | null;
+  if (x) {
+    price = x.fri ? x.fri.close : x.price;
+    const ref = x.wk ? x.wk.close : x.fri ? x.fri.prev : x.prev;
+    chg = ref ? (price / ref - 1) * 100 : null;
+  } else {
+    const i = d.inputs.find((v) => v.coin === coin);
+    if (!i) return null;
+    price = i.price;
+    chg = i.chg;
+  }
+  const v = price.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${pre}${v}${post}${chg != null ? ` ${pct(chg)}` : ""}`;
+}
+
 /** Worker가 [data-snap] 요소에 넣을 글자. 자료가 없으면 null(원래 '불러오는 중…' 그대로) */
 export function snapFor(kind: string, attr: (name: string) => string | null, night: NightData | null, us: UsData | null): string | null {
   if (kind === "night") return night && nightSnap(night);
@@ -85,6 +132,9 @@ export function snapFor(kind: string, attr: (name: string) => string | null, nig
   if (kind === "live") return night && liveSnap(night, attr("data-coin") ?? "", attr("data-name") ?? "", attr("data-unit") ?? "", attr("data-basis") ?? "");
   if (kind === "oil") return night && oilSnap(night);
   if (kind === "us") return us && usSnap(us);
+  if (kind === "tile") return night && tileSnap(night, attr("data-coin") ?? "", attr("data-name") ?? "", attr("data-unit") ?? "");
+  if (kind === "quote")
+    return night && quoteSnap(night, attr("data-coin") ?? "", attr("data-pre") ?? "", attr("data-post") ?? "", Number(attr("data-digits") ?? 2) || 0);
   return null;
 }
 

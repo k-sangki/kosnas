@@ -1,7 +1,8 @@
 "use client";
 
+import { announce, clearStamp } from "@/lib/live-stamp";
 import { useEffect, useRef, useState } from "react";
-import { hhmm, type NightData } from "@/lib/night";
+import { MAIN_COINS, hhmm, type NightData } from "@/lib/night";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { PriceLine } from "./PriceLine";
 
@@ -33,6 +34,7 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
           live.current = j.window?.live !== false;
           if (!stop) {
             setD(j);
+            announce(j.updated, live.current ? 30_000 : 300_000);
             setErr(null);
           }
         } catch (e) {
@@ -48,6 +50,7 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", vis);
+      clearStamp();
     };
   }, []);
 
@@ -73,7 +76,12 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
         <>
           <div className="night-head">
             <div>
-              <p className="muted">실시간 · 30초마다 갱신 · 주말에도 거래</p>
+              <p className="muted">
+                실시간 · 30초마다 갱신 · 주말에도 거래 ·{" "}
+                {MAIN_COINS.includes(q.coin as (typeof MAIN_COINS)[number])
+                  ? "Hyperliquid 기본 거래소 무기한선물"
+                  : "Hyperliquid(trade.xyz) 무기한선물 참고 시세(정규 거래소 공식 시세 아님)"}
+              </p>
               <p className="night-price">
                 <b className={tone(chg ?? 0)}>
                   {u}

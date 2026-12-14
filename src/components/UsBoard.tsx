@@ -1,5 +1,5 @@
 "use client";
-import { announce } from "@/lib/live-stamp";
+import { announce, clearStamp } from "@/lib/live-stamp";
 
 import { useEffect, useRef, useState } from "react";
 import { hhmm } from "@/lib/night";
@@ -132,7 +132,8 @@ export function UsBoard() {
           live.current = j.session?.live !== false;
           if (!stop) {
             setD(j);
-            announce(j.updated);
+            if (live.current) announce(j.updated, 15_000);
+            else clearStamp();
             setErr(null);
           }
         } catch (e) {
@@ -148,6 +149,7 @@ export function UsBoard() {
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", vis);
+      clearStamp();
     };
   }, []);
 
@@ -169,7 +171,7 @@ export function UsBoard() {
       <div className="night-head">
         <div>
           <p className="muted">
-            {s.live ? "정규장 진행 중 · 15초마다 갱신" : `지난 정규장 · ${hhmm(s.close)} 마감`} · 한국 시각 {hhmm(s.open)}~{hhmm(s.close)}
+            {s.live ? "정규장 진행 중 · 15초마다 갱신" : `지난 정규장 · ${hhmm(s.close)} 마감`} · 한국 시각 {hhmm(s.open)}~{hhmm(s.close)} · Hyperliquid(trade.xyz) 무기한선물 참고값
           </p>
           <dl className="us-price">
             <div>
@@ -184,7 +186,7 @@ export function UsBoard() {
         </div>
         <dl className="night-stats">
           <div>
-            <dt>갱신</dt>
+            <dt>{s.live ? "갱신" : "마감 기준"}</dt>
             <dd>{hhmm(d.updated)}</dd>
           </div>
         </dl>

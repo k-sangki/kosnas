@@ -27,7 +27,7 @@ export class NightRecord extends DurableObject {
 
   private rows(): RecordRow[] {
     return this.ctx.storage.sql
-      .exec<{ day: string; est: number; open: number; base: number; base_kind: string; weekend: number }>(`SELECT * FROM rec ORDER BY day DESC LIMIT 60`)
+      .exec<{ day: string; est: number; open: number; base: number; base_kind: string; weekend: number }>(`SELECT * FROM rec ORDER BY day DESC LIMIT 120`)
       .toArray()
       .map((r) => ({ day: r.day, est: r.est, open: r.open, base: r.base, baseKind: r.base_kind === "close" ? "close" : "est", weekend: !!r.weekend }));
   }
@@ -85,6 +85,6 @@ export class NightRecord extends DurableObject {
     const today = kst.toISOString().slice(0, 10);
     const have = this.complete(today);
     if (!have && hm >= 9 * 60 + 20 && hm < 15 * 60 + 45) await this.fill(url.origin, url.searchParams.has("force")).catch(() => undefined);
-    return Response.json({ ...summarize(this.rows()), stocks: summarizeStocks(this.stockRows()) }, { headers: { "Cache-Control": "no-store" } });
+    return Response.json({ ...summarize(this.rows(), 120), stocks: summarizeStocks(this.stockRows()) }, { headers: { "Cache-Control": "no-store" } });
   }
 }

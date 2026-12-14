@@ -68,8 +68,9 @@ export default async function NightStockPage({ params }: PageProps<"/night/[stoc
         <section className="card seo-text">
           <Fold title="어떻게 계산하나요">
             <p>
-              Hyperliquid의 trade.xyz 시장에는 {s.name} 한 주를 따르는 무기한선물이 달러로 거래됩니다. 이 가격에 같은 시장의 원/달러 무기한선물 값을 곱해 원화로 바꾸고,
-              그날 한국거래소 종가와 비교해 등락률을 냅니다. 지수 전체의 밤사이 흐름은{" "}
+              Hyperliquid의 trade.xyz 시장에는 {s.name} 한 주를 따르는 무기한선물이 달러로 거래됩니다. 이 가격에 같은 시장의 원/달러 무기한선물 값을 곱해 원화로 바꿉니다.
+              그날 한국거래소 종가가 나온 뒤에는 그 종가를 출발점으로 삼아, 15:30 무렵 원화 환산값 대비 지금 원화 환산값이 오르내린 비율만큼 종가를 움직여 보여 주고(종가 ×
+              지금 환산값 ÷ 15:30 환산값) 그 종가와 비교해 등락률을 냅니다. 해외 가격과 국내 종가 사이의 고정된 차이가 밤사이 값에 섞이지 않게 하기 위해서입니다. 지수 전체의 밤사이 흐름은{" "}
               <Link href="/night">코스피 야간선물 실시간 추정</Link>에서, {s.name}가 속한 반도체 섹터의 최근 등락과 순위는{" "}
               <Link href={`/kr/sector/${s.sector}`}>반도체 섹터 페이지</Link>에서 볼 수 있습니다.
             </p>

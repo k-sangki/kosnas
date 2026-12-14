@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p worker",
     "test": "vitest run",
     "sample": "node scripts/make-sample.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"

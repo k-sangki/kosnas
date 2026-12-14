@@ -174,6 +174,8 @@ export async function econGET(req: Request) {
   } catch {
     body = { rows: [], earnings: [], live: false, at: Date.now() };
   }
+  // 실패 응답(live: false)은 엣지에 담지 않는다. 담으면 원천이 살아나도 TTL 동안 빈 자료를 낸다(2026-12-14 진단)
+  if (!body.live) return Response.json(body, { headers: { "Cache-Control": "no-store" } });
   const res = Response.json(body, { headers: { "Cache-Control": `public, max-age=${TTL}` } });
   await cache?.put(key, res.clone()).catch(() => undefined);
   return res;

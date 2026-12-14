@@ -37,7 +37,7 @@ export function CaptureArea({ children, stamp, heading, name, title, url, foot, 
       <div className="dash-cap" ref={ref}>
         <div className="cap-only cap-head">
           <LogoSvg />
-          <span>{stamp ?? (at ? `${day} ${hhmm(now)} 기준` : "")}</span>
+          <span>{stamp ?? (at ? `${day} ${hhmm(now)} 캡처` : "")}</span>
         </div>
         <h2 className="cap-only cap-title">{heading}</h2>
         {children}

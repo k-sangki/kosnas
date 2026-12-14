@@ -194,18 +194,42 @@ export default async function IndustryPage({
             {ind.rsLeaders != null
               ? ` · 상대강도 80 이상 ${ind.rsLeaders}종목`
               : ""}
+            {ind.capShare != null
+              ? ` · 국내 시총 비중 ${ind.capShare.toFixed(2)}%${ind.capShareChg?.[20] != null ? ` (20일 ${signed(ind.capShareChg[20])}%p)` : ""}`
+              : ""}
+            {ind.dShare?.[20] != null ? ` · 거래대금 비중 변화 ${signed(ind.dShare[20])}%p` : ""}
+            {ind.hold?.[20] != null ? ` · 하락일 버팀 ${signed(ind.hold[20])}%p` : ""}
+            {ind.x?.[20] != null && sector.x?.[20] != null
+              ? ` · ${sector.name} 섹터 대비 20일 상대강도 ${signed(ind.x[20] - sector.x[20])}%p`
+              : ""}
           </p>
+          {stocks.length > 0 && (() => {
+            const up20 = stocks.filter((s) => (s.r?.[20] ?? 0) > 0).length;
+            const totalCap = stocks.reduce((a, s) => a + (s.capEok ?? 0), 0);
+            const top3Cap = [...stocks]
+              .sort((a, b) => (b.capEok ?? 0) - (a.capEok ?? 0))
+              .slice(0, 3)
+              .reduce((a, s) => a + (s.capEok ?? 0), 0);
+            const conc = totalCap > 0 ? (top3Cap / totalCap) * 100 : null;
+            return (
+              <p className="muted small-note">
+                기본 필터 통과 {stocks.length}종목 중 20거래일 상승 {up20}종목·하락 {stocks.length - up20}종목
+                {conc != null ? ` · 상위 3종목 시총 편중도 ${conc.toFixed(1)}%` : ""}
+                {ind.rsMedian != null ? ` · 상대강도 중앙값 ${ind.rsMedian}` : ""}.
+              </p>
+            );
+          })()}
         </section>
         <AdSlot slot={AD_SLOTS.sector} />
         <section className="card">
           <h2 className="card-title">{ind.name} 관련주 · 상대강도 순</h2>
           {stocks.length ? (
-            <StockList stocks={stocks} from={data.sparkFrom} asof={data.asof} />
+            <StockList stocks={stocks} from={data.sparkFrom} asof={data.asof} period={20} />
           ) : (
             <p className="muted">지금은 기본 필터를 통과한 종목이 없습니다.</p>
           )}
           <p className="muted small-note">
-            기본 필터({BASE_FILTER}) 통과 종목만 보입니다. 계산 방법은{" "}
+            기본 필터({BASE_FILTER}) 통과 종목만 보입니다. 종목 아래에는 20거래일 등락률과 52주 고점 대비가 표시됩니다. 계산 방법은{" "}
             <Link href="/guide/relative-strength">상대강도</Link>·
             <Link href="/guide/quadrant">네 칸 읽는 법</Link>·
             <Link href="/guide/industry">섹터와 산업 나누기</Link>에 있습니다.

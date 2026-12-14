@@ -24,7 +24,13 @@ const Row = ({ head, items }: { head: string; items: [string, string][] }) => (
 
 export function SiteLinks({ show = ["live", "econ", "sectors", "investors"] }: { show?: Kind[] }) {
   const rows: Record<Kind, () => React.ReactNode> = {
-    live: () => <Row key="live" head="24시간 실시간 시세" items={LIVE_QUOTES.map((q) => [q.name, `/live/${q.slug}`])} />,
+    live: () => (
+      <Row
+        key="live"
+        head="24시간 실시간 시세"
+        items={[["코스피200 야간선물 실시간 추정", "/night"], ...LIVE_QUOTES.map((q): [string, string] => [q.name, `/live/${q.slug}`])]}
+      />
+    ),
     econ: () => (
       <Row
         key="econ"
@@ -40,7 +46,11 @@ export function SiteLinks({ show = ["live", "econ", "sectors", "investors"] }: {
       <Row key="sectors" head="국장 섹터 대장주·등락률" items={sectorData("kr").sectors.map((s) => [s.name, `/kr/sector/${s.id}`])} />
     ),
     investors: () => (
-      <Row key="investors" head="유명 투자자 포트폴리오" items={INVESTORS.map((v) => [v.person, `/investors/${v.id}`])} />
+      <Row
+        key="investors"
+        head="유명 투자자 포트폴리오"
+        items={[["전체 포트폴리오 보기", "/investors"], ...INVESTORS.map((v): [string, string] => [v.person, `/investors/${v.id}`])]}
+      />
     ),
   };
   return <>{show.map((k) => rows[k]())}</>;

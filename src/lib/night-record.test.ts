@@ -12,7 +12,22 @@ describe("추정 적중 기록", () => {
     expect(s.dirN).toBe(3);
     expect(s.dirHit).toBe(2);
     expect(s.mae).toBeCloseTo((0.75 + 0.5 + 1.5 + 0.25) / 4, 3);
+    expect(s.medianAe).toBeCloseTo((0.5 + 0.75) / 2, 3);
+    expect(s.maxAe).toBeCloseTo(1.5, 3);
+    expect(s.maxAeDay).toBe("2026-11-11");
+    expect(s.dirRate).toBeCloseTo(66.7, 1);
     expect(s.since).toBe("2026-11-09");
+    expect(s.until).toBe("2026-11-12");
+    expect(s.windows).toBeUndefined();
+  });
+  it("20거래일 이상 모이면 구간 통계(windows.d20)를 계산한다", () => {
+    const many = Array.from({ length: 22 }, (_, i) => row(`2026-11-${String(i + 1).padStart(2, "0")}`, 804, 800));
+    const s = summarize(many, 120);
+    expect(s.n).toBe(22);
+    expect(s.windows?.d20?.n).toBe(20);
+    expect(s.windows?.d20?.mae).toBeCloseTo(0.5, 3);
+    expect(s.windows?.d20?.medianAe).toBeCloseTo(0.5, 3);
+    expect(s.windows?.d60).toBeUndefined();
   });
   it("빈 기록", () => expect(summarize([]).mae).toBeNull());
 });

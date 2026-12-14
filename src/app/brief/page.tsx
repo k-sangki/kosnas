@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
-import { briefDays } from "@/lib/brief-archive";
+import { archive, briefDays } from "@/lib/brief-archive";
 import { SLOTS, dayName, kstHm } from "@/lib/brief";
 import { pageMeta } from "@/lib/seo";
 
 // 첫 화면 시장 요약 카드의 '모음 ›' — 지난 요약을 날짜별로 쌓는다(2026-12-09 SK). 최근 60일만 그린다.
-export const metadata: Metadata = pageMeta({
-  title: "시장 요약 모음 - 지난밤·오늘 볼 것",
-  description: "미국 증시와 국내 증시에서 지난밤과 주말에 있었던 일 중 앞으로 볼 것을 날마다 짧게 정리해 모았습니다.",
-  path: "/brief",
-});
+// 모인 요약이 없을 때는 사이트맵에서도 빼고 검색 색인도 막아 빈 페이지 색인을 피한다(2026-12-14 진단).
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: "시장 요약 모음 - 지난밤·오늘 볼 것",
+    description: "미국 증시와 국내 증시에서 지난밤과 주말에 있었던 일 중 앞으로 볼 것을 날마다 짧게 정리해 모았습니다.",
+    path: "/brief",
+  }),
+  ...(archive.length === 0 ? { robots: { index: false, follow: true } } : {}),
+};
 
 export default function BriefArchive() {
   const days = briefDays.slice(0, 60);
