@@ -33,7 +33,7 @@ const hms = (t: number) => {
 };
 
 /**
- * 로고 오른쪽 지금 시각(한국 시각)과 이 화면 자료의 최종 업데이트(2026-12-14 SK).
+ * 로고 오른쪽 이 화면 자료의 최종 업데이트(2026-12-14 SK). 같은 날 SK: 큰 현재 시각은 빼고 이 한 줄만.
  * 실시간 자료가 그 화면의 갱신 간격보다 오래(최소 1분) 멈추면 점이 주황색이 된다.
  */
 export function HeaderClock() {
@@ -44,7 +44,6 @@ export function HeaderClock() {
   const stale = at > 0 && t - at > limit;
   return (
     <span className="hclock" suppressHydrationWarning>
-      <b>{hms(t).slice(0, 5)}</b>
       {at > 0 && (
         <small className={stale ? "stale" : ""}>
           <i aria-hidden />
