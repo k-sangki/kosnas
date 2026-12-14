@@ -1,5 +1,6 @@
 "use client";
 
+import { announce, clearStamp } from "@/lib/live-stamp";
 import { useEffect, useRef, useState } from "react";
 import { hhmm, type NightData } from "@/lib/night";
 import { PriceLine } from "./PriceLine";
@@ -34,6 +35,7 @@ export function WeekendOil() {
           live.current = j.window?.live !== false;
           if (!stop) {
             setD(j);
+            announce(j.updated, live.current ? 30_000 : 300_000);
             setErr(null);
           }
         } catch (e) {
@@ -49,6 +51,7 @@ export function WeekendOil() {
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", vis);
+      clearStamp();
     };
   }, []);
 
@@ -64,7 +67,8 @@ export function WeekendOil() {
       ) : (
         <>
           <p className="muted">
-            {weekend ? "주말 거래 중 · 금요일 뉴욕 마감 대비 · 추정치" : "평일 · 전일 CME 정산 대비"} · {hhmm(d.updated)} 갱신
+            {weekend ? "주말 거래 중 · 금요일 뉴욕 마감 대비 · 추정치" : "평일 · 전일 CME 정산 대비"} · Hyperliquid(trade.xyz) 무기한선물(공식 CME 선물 아님) ·{" "}
+            {hhmm(d.updated)} 갱신
           </p>
           {ITEMS.map((it) => {
             const x = d.extra?.[it.coin];

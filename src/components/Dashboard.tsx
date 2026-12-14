@@ -339,7 +339,14 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
   // 원화 환산 종목은 등락률이 KRX 종가 대비라, 선 차트 점선도 그 종가를 달러 가격으로 되돌린 값에 둔다
   const krxBase = !x && i && "krxClose" in i && i.krxClose && i.krw ? (i.price * i.krxClose) / i.krw : undefined;
   const basis = wk ? "주말 거래 · 금요일 마감 대비 · 추정치" : fri ? "금요일 미국 마감 · 전 거래일 대비" : x?.prev && REF_RULES[t.coin] && x.prevAt ? REF_RULES[t.coin].label : x ? "24시간 전 대비" : i && "krxClose" in i && i.krxClose ? "KRX 정규장 종가 대비" : "15:45 대비";
-  if (!i) return <p className="tile-price muted">{d ? "자료 없음" : "…"}</p>;
+  // 자료를 받기 전: 서버(Worker)가 최근 값·기준·시각을 미리 넣는 자리(lib/snapshot.ts tileSnap). 받아 오면 덮어쓴다
+  if (!i && !d)
+    return (
+      <p className="tile-sub" data-snap="tile" data-coin={t.coin} data-name={t.label} data-unit={t.unit ?? ""} suppressHydrationWarning>
+        불러오는 중…
+      </p>
+    );
+  if (!i) return <p className="tile-price muted">자료 없음</p>;
   return (
     <>
       {/* 가격·등락 오른쪽 남는 자리를 선 차트가 채운다(좁은 카드에서는 아래로) */}
@@ -392,9 +399,13 @@ export function QuoteStrip({ d }: { d: NightData | null }) {
         const body = (
           <>
             <span className="qs-name">{s.label}</span>
-            <b className="qs-price">
-              {q ? `${s.pre}${fmt(q.price, s.digits)}${s.post ?? ""}` : "…"}
-            </b>
+            {q ? (
+              <b className="qs-price">{`${s.pre}${fmt(q.price, s.digits)}${s.post ?? ""}`}</b>
+            ) : (
+              <b className="qs-price" data-snap="quote" data-coin={s.coin} data-pre={s.pre} data-post={s.post ?? ""} data-digits={s.digits ?? 2} suppressHydrationWarning>
+                …
+              </b>
+            )}
             {q?.chg != null && <span className={`qs-chg ${tone(q.chg)}`}>{`${q.chg > 0 ? "+" : ""}${fmt(q.chg)}%`}</span>}
           </>
         );
@@ -883,7 +894,7 @@ export function Dashboard({
           <p>
             카드를 길게 누르거나(마우스는 끌어서) 원하는 자리로 옮길 수 있어요. 무기한선물 카드는 Hyperliquid(trade.xyz·기본 거래소) 시세이고, 등락률은 카드 아래에 적힌
             기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스·현대차는 그날 KRX 종가,
-            KR200과 원/달러는 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
+            KR200과 원/달러는 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값을, 그날 KRX 종가가 있으면 15:30 무렵 대비 움직인 비율만큼 종가에서 옮긴 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
             카드 아래 &lsquo;주말 거래&rsquo;에 따로 적어요. ETF·금리 등 그 밖의 카드는 트레이딩뷰 위젯으로 보여 줍니다. 카드 배치는 이 브라우저에만 저장됩니다.
           </p>
         </Fold>

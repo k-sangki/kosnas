@@ -9,6 +9,7 @@ import { Fold } from "@/components/Fold";
 import { LiveQuoteView } from "@/components/LiveQuoteView";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { LIVE_QUOTES, findLiveQuote } from "@/lib/live-quotes";
+import { MAIN_COINS } from "@/lib/night";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -53,7 +54,7 @@ export default async function LiveQuotePage({ params }: PageProps<"/live/[slug]"
         <section className="card seo-text">
           <Fold title="어떻게 계산하나요">
             <p>
-              Hyperliquid(trade.xyz) 시장에서 24시간 거래되는 {q.short} 무기한선물 가격을 30초마다 받아 보여 주고, {q.basis}의 같은 무기한선물 가격과 비교해 등락률을 냅니다.
+              Hyperliquid{MAIN_COINS.includes(q.coin as (typeof MAIN_COINS)[number]) ? " 기본 거래소" : "(trade.xyz) 시장"}에서 24시간 거래되는 {q.short} 무기한선물 가격을 30초마다 받아 보여 주고, {q.basis}의 같은 무기한선물 가격과 비교해 등락률을 냅니다.
               정규 시장에서는 {q.official}가 같은 흐름을 보여 줍니다. 밤사이 국내 시장 흐름은 <Link href="/night">코스피 야간선물 실시간 추정</Link>에서 볼 수 있습니다.
             </p>
           </Fold>

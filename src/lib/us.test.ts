@@ -33,4 +33,12 @@ describe("미장 등락", () => {
   it("기준 가격이 없으면 null", () => {
     expect(assembleUs(now, s, { SP500: [], XYZ100: [] }, {})).toBeNull();
   });
+
+  it("정규장 마감 뒤에는 조회 시각 대신 마지막 봉/마감 시각을 updated로 쓴다", () => {
+    const closed = { ...s, live: false };
+    const later = s.close + 3600_000;
+    const d = assembleUs(later, closed, candles, {})!;
+    expect(d.updated).toBeLessThanOrEqual(s.close);
+    expect(d.updated).not.toBe(later);
+  });
 });
