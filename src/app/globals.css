@@ -5446,3 +5446,16 @@ body:has(.tabbar) .toast {
 .brief-day-links a {
   color: var(--ink-2);
 }
+
+.theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.theme-ranks dd {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
