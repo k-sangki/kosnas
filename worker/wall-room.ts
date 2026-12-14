@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import {
   WALL_HIDE_REPORTS,
   WALL_DEPTH,
+  WALL_ENABLED,
   WALL_SHOW,
   WALL_SHOW_FULL,
   checkWallText,
@@ -118,6 +119,10 @@ export class WallRoom extends DurableObject {
       a = await req.json();
     } catch {
       return json({ error: "잘못된 요청" }, 400);
+    }
+    // 꺼져 있으면(WALL_ENABLED) 운영자 키 없는 쓰기·좋아요·신고는 받지 않는다(2026-12-14 SK)
+    if (!WALL_ENABLED && a?.type !== "admin" && !(a?.type === "post" && (await isAdmin(a.key)))) {
+      return json({ error: "지금은 쓸 수 없습니다" }, 403);
     }
     const sql = this.ctx.storage.sql;
     const day = wallDay(now);

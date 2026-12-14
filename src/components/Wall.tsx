@@ -2,15 +2,13 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { WALL_MAX, type Thumb, type WallAction, type WallPost, type WallState } from "@/lib/wall";
+import { WALL_ENABLED, WALL_MAX, type Thumb, type WallAction, type WallPost, type WallState } from "@/lib/wall";
 
 /**
  * 첫 화면 '오늘의 한 줄' 담벼락. 가입 없이 60자 한 줄, 아침 8시에 비워지고 최근 30개만 보인다. 글마다 👍👎 숫자와 신고.
  * 글은 화면에서 따로 받아 오므로(서버 렌더 없음) 검색 로봇이 보는 페이지 내용에는 남이 쓴 글이 들어가지 않는다.
  * 캡처에는 들어가지 않는다.
  */
-/** 애드센스 승인 전까지 꺼 둔다(2026-11-17 SK). 꺼져 있어도 운영자 키가 있는 브라우저에는 보인다 */
-export const WALL_ENABLED = true;
 
 /** 투표함과 같은 브라우저 익명 번호를 쓴다 */
 const VOTER_KEY = "kosnas:poll:voter";
