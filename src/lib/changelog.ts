@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-14",
+    items: ["가이드 추가: 필라델피아 반도체 지수(SOX) 읽는 법 - 삼성전자·SK하이닉스와의 관계"],
+  },
+  {
     date: "2026-12-10",
     items: ["가이드 추가: 서킷브레이커와 사이드카 차이 - 발동 조건과 거래가 멈추는 시간"],
   },
