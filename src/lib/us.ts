@@ -73,5 +73,7 @@ export function assembleUs(
       ...("krw" in i && i.krw && price != null && krw ? { krw: Math.round(price * krw) } : {}),
     };
   }).filter((i) => Number.isFinite(i.price));
-  return { session, points, sp: lastOf(1), nd: lastOf(2), inputs, updated: now };
+  // 장 마감 뒤에는 조회 시각(now) 대신 마지막 봉 또는 정규장 마감 시각을 자료 기준 시각으로 쓴다(2026-12-14 진단)
+  const dataAt = session.live ? now : (points[points.length - 1]?.[0] ?? session.close);
+  return { session, points, sp: lastOf(1), nd: lastOf(2), inputs, updated: dataAt };
 }

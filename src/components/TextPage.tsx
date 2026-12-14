@@ -6,10 +6,12 @@ export function TextPage({ title, children }: { title: string; children: React.R
   return (
     <div className="shell">
       <SiteHeader />
-      <article className="card seo-text doc">
-        <h1>{title}</h1>
-        {children}
-      </article>
+      <main>
+        <article className="card seo-text doc">
+          <h1>{title}</h1>
+          {children}
+        </article>
+      </main>
       <SiteFooter />
     </div>
   );

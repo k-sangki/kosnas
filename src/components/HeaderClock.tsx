@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getStamp, subscribeStamp } from "@/lib/live-stamp";
+import { getStaleAfter, getStamp, subscribeStamp } from "@/lib/live-stamp";
 
 // 1초마다 바뀌는 지금 시각(서버에서는 그리지 않는다 — 0이면 빈 칸)
 let now = 0;
@@ -34,13 +34,14 @@ const hms = (t: number) => {
 
 /**
  * 로고 오른쪽 지금 시각(한국 시각)과 이 화면 자료의 최종 업데이트(2026-12-14 SK).
- * 실시간 자료가 1분 넘게 멈추면 점이 주황색이 된다.
+ * 실시간 자료가 그 화면의 갱신 간격보다 오래(최소 1분) 멈추면 점이 주황색이 된다.
  */
 export function HeaderClock() {
   const t = useSyncExternalStore(subscribeTick, () => now, () => 0);
   const at = useSyncExternalStore(subscribeStamp, getStamp, () => 0);
+  const limit = useSyncExternalStore(subscribeStamp, getStaleAfter, () => 60_000);
   if (!t) return <span className="hclock" aria-hidden />;
-  const stale = at > 0 && t - at > 60_000;
+  const stale = at > 0 && t - at > limit;
   return (
     <span className="hclock" suppressHydrationWarning>
       <b>{hms(t).slice(0, 5)}</b>

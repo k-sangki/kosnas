@@ -159,6 +159,7 @@ THEMES: dict[str, list[tuple[str, str]]] = {
 }
 
 KEEP = ["code", "name", "market", "rs", "close", "chg", "fromHigh", "above50", "capEok", "base", "industry"]
+OPT_KEEP = ["medValEok", "minValEok", "volRatio", "earnP", "opEok", "netEok", "revYoY"]
 PERIODS = [5, 10, 20, 30, 60]
 
 
@@ -169,6 +170,12 @@ def avg(xs: list[float]) -> float | None:
 def build(stocks: dict) -> dict:
     i = {c: k for k, c in enumerate(stocks["cols"])}
     rows = {r[i["code"]]: r for r in stocks["rows"]}
+    # 국내 전체 비교 기준: 기본 필터(시총·유동성) 통과 종목의 기간별 단순 평균 등락률(테마 단순 평균과 동일 기준)
+    base_rows = [r for r in stocks["rows"] if r[i["base"]]] or stocks["rows"]
+    market_ret = {
+        str(p): avg([r[i[f"r{p}"]] for r in base_rows if r[i[f"r{p}"]] is not None])
+        for p in PERIODS
+    }
     out = {}
     for tid, members in THEMES.items():
         items = []
@@ -177,6 +184,9 @@ def build(stocks: dict) -> dict:
             if r is None:  # 상장폐지·거래정지 등으로 자료가 없으면 뺀다
                 continue
             s = {k: r[i[k]] for k in KEEP}
+            for k in OPT_KEEP:
+                if k in i:
+                    s[k] = r[i[k]]
             s["r"] = {str(p): r[i[f"r{p}"]] for p in PERIODS}
             s["note"] = note
             items.append(s)
@@ -184,7 +194,7 @@ def build(stocks: dict) -> dict:
         # 테마 등락률은 종목 단순 평균(시총이 큰 한 종목이 테마 전체를 대신하지 않게)
         ret = {str(p): avg([s["r"][str(p)] for s in items if s["r"][str(p)] is not None]) for p in PERIODS}
         out[tid] = {"stocks": items, "ret": ret}
-    return {"asof": stocks["asof"], "sparkFrom": stocks.get("sparkFrom"), "themes": out}
+    return {"asof": stocks["asof"], "sparkFrom": stocks.get("sparkFrom"), "marketRet": market_ret, "themes": out}
 
 
 def main():

@@ -1,5 +1,6 @@
 "use client";
 
+import { announce, clearStamp } from "@/lib/live-stamp";
 import { useEffect, useId, useRef, useState } from "react";
 import { hhmm, type NightData } from "@/lib/night";
 import { StockRecordLine } from "./NightRecordLine";
@@ -28,6 +29,7 @@ export function StockNight({ coin, name }: { coin: string; name: string }) {
           live.current = j.window?.live !== false;
           if (!stop) {
             setD(j);
+            announce(j.updated, live.current ? 15_000 : 300_000);
             setErr(null);
           }
         } catch (e) {
@@ -43,6 +45,7 @@ export function StockNight({ coin, name }: { coin: string; name: string }) {
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", vis);
+      clearStamp();
     };
   }, []);
 
@@ -61,7 +64,9 @@ export function StockNight({ coin, name }: { coin: string; name: string }) {
         <>
           <div className="night-head">
             <div>
-              <p className="muted">{d.window.live ? "실시간 · 15초마다 갱신" : `지난밤 · ${hhmm(d.window.end)} 국내 개장 전까지`}</p>
+              <p className="muted">
+                {d.window.live ? "실시간 · 15초마다 갱신" : `지난밤 · ${hhmm(d.window.end)} 국내 개장 전까지`} · Hyperliquid(trade.xyz) 무기한선물 원화 환산 추정(KRX 공식 시세 아님)
+              </p>
               <p className="night-price">
                 <b className={tone(i.chg ?? 0)}>{i.krw.toLocaleString()}원</b>
                 {i.chg != null && (

@@ -1,5 +1,5 @@
 "use client";
-import { announce } from "@/lib/live-stamp";
+import { announce, clearStamp } from "@/lib/live-stamp";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
@@ -24,6 +24,7 @@ import { BriefCards } from "./BriefCards";
 import { Dashboard, QuoteStrip } from "./Dashboard";
 import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
+import { NightRecordLine } from "./NightRecordLine";
 import { FearGreed } from "./FearGreed";
 import { FEAR_GREED_VISIBLE } from "@/lib/fear-greed";
 import { EconBand } from "./EconBand";
@@ -295,7 +296,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
           live.current = true;
           if (!stop) {
             setD(j);
-            announce(j.updated);
+            announce(j.updated, 5_000);
             setErr(null);
           }
         } catch (e) {
@@ -312,6 +313,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
       stop = true;
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", vis);
+      clearStamp();
     };
   }, []);
 
@@ -337,6 +339,14 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         {FEAR_GREED_VISIBLE && <FearGreed />}
         {/* 공탐 자리에 원/달러·유가 한 줄(2026-12-07 SK) — 첫 화면만 */}
         {!fixed && <QuoteStrip d={d} />}
+        {/* 첫 화면도 실패를 알린다(2026-12-14 진단: 실패해도 '…'나 지난 값만 남고 안내가 없었다) */}
+        {!fixed && err && (
+          <p className="muted small-note no-capture" role="status">
+            {d
+              ? `실시간 자료를 받지 못해 ${hhmm(d.updated)} 기준 값을 보여 주고 있습니다. 잠시 뒤 다시 시도합니다.`
+              : "실시간 자료를 불러오지 못했습니다. 잠시 뒤 다시 시도합니다."}
+          </p>
+        )}
         {/* 첫 화면은 큰 추정 카드 대신 시세 카드 하나(2026-12-07 SK) — 큰 카드는 /night(검색 주인 페이지)에만 */}
         {fixed && (
           <section
@@ -375,15 +385,25 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
               </p>
             )}
             {d && state !== "day" && <NightContext pct={d.chgPct} at={d.updated} />}
+            <NightRecordLine refresh={d?.open != null ? 1 : 0} />
           </section>
         )}
         {/* 2026-12-07 SK: '오를까 내릴까' 한 표는 시세 카드 아래로 */}
-        <Dashboard d={d} />
-        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다 */}
-        {!fixed && <BriefCards />}
-        <Poll weekend={weekend} />
-        <Wall />
-        <Chat />
+        <Dashboard
+          d={d}
+          excludeCoins={fixed ? ["NIGHT"] : undefined}
+          title={fixed ? "야간선물과 함께 보는 핵심 시세" : undefined}
+          showGuide={!fixed}
+        />
+        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다. 커뮤니티(투표·한 줄·채팅)와 함께 첫 화면 전용 */}
+        {!fixed && (
+          <>
+            <BriefCards />
+            <Poll weekend={weekend} />
+            <Wall />
+            <Chat />
+          </>
+        )}
         <div className="cap-only cap-foot">
           <span>해외 무기한선물로 계산한 참고용 추정치입니다</span>
           <b>kosnas.com</b>
@@ -405,10 +425,14 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
       {capturing && (
         <CaptureSheet
           target={target}
-          fileName={`kosnas-dashboard-${stamp.toISOString().slice(0, 16).replace(/[-:T]/g, "")}.png`}
-          shareTitle={`코스피 야간선물 실시간 추정 ${day} ${d ? hhmm(d.updated) : ""}`}
+          fileName={`kosnas-${fixed ? "night" : "dashboard"}-${stamp.toISOString().slice(0, 16).replace(/[-:T]/g, "")}.png`}
+          shareTitle={
+            fixed
+              ? `코스피200 야간선물 실시간 추정 ${day} ${d ? hhmm(d.updated) : ""}`
+              : `코스나스 실시간 금융 대시보드 ${day} ${d ? hhmm(d.updated) : ""}`
+          }
           // t: 카톡이 같은 주소의 미리보기(그 순간 추정값 그림)를 오래 기억하지 않게 자료 시각의 5분 단위로 바꾼다
-          shareUrl={`https://kosnas.com/night?t=${Math.floor((d?.updated ?? 0) / 300_000).toString(36)}`}
+          shareUrl={`https://kosnas.com${fixed ? "/night" : "/"}?t=${Math.floor((d?.updated ?? 0) / 300_000).toString(36)}`}
           onClose={() => setCapturing(false)}
           pick={CAP_PICK}
         />
@@ -446,7 +470,8 @@ function Main({ d }: { d: NightData }) {
         <div>
           <p className="muted">
             {basis} ·{" "}
-            {day ? `오늘 밤 야간 추정은 ${hhmm(nextNightStart(d.updated))} 시작` : `개장까지 ${untilText(d.window.end, d.updated)}`}
+            {day ? `오늘 밤 야간 추정은 ${hhmm(nextNightStart(d.updated))} 시작` : `개장까지 ${untilText(d.window.end, d.updated)}`} ·
+            Hyperliquid(KR200·EWY) 기반 추정(KRX 공식 시세 아님)
           </p>
           <p className="night-price">
             {/* 순서: 포인트 · 등락값 · 등락률. 사람들이 말하고 공유하는 건 등락률이라 가장 크게(2026-11-11 SK) */}

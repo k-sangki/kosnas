@@ -244,6 +244,11 @@ export default async function SectorPage({
           </table>
           <p className="muted small-note">
             50일선 위 종목 {sector.above50}% · 52주 신고가 {sector.newHighs}종목
+            {sector.capShare != null
+              ? ` · 시총 비중 ${sector.capShare.toFixed(1)}%${sector.capShareChg?.[20] != null ? ` (20일 ${signed(sector.capShareChg[20])}%p)` : ""}`
+              : ""}
+            {sector.dShare?.[20] != null ? ` · 거래대금 비중 변화 ${signed(sector.dShare[20])}%p` : ""}
+            {sector.hold?.[20] != null ? ` · 하락일 버팀 ${signed(sector.hold[20])}%p` : ""}
           </p>
         </section>
         {industryPages(hit.market).some((i) => i.sector === sector.id) && (

@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import names from "@/data/econ-names.json";
 import { VERDICT, dayLabel, kstDate, kstHm, type Release } from "@/lib/econ";
-import { econIndexable, findEcon, indicatorReleases, openEcon } from "@/lib/econ-pages";
+import { ECON_SOURCES, econIndexable, econUpdated, findEcon, indicatorReleases, openEcon } from "@/lib/econ-pages";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 /**
@@ -38,6 +38,7 @@ export default async function EconItemPage({ params }: PageProps<"/econ/[id]">) 
   const p = findEcon(id);
   if (!p) notFound();
   const g = GROUPS[id];
+  const src = ECON_SOURCES[id];
   const { last, next } = indicatorReleases(id);
   const nm = next?.metrics[0];
   const lm = last?.metrics[0];
@@ -57,7 +58,7 @@ export default async function EconItemPage({ params }: PageProps<"/econ/[id]">) 
           {g?.emoji} {p.short} 예상치와 발표 결과
         </h1>
         <p className="lead">
-          {g?.name}의 다음 발표 예상치와 가장 최근 결과입니다. 시각은 모두 한국 시각입니다.
+          {g?.name}의 다음 발표 예상치와 가장 최근 결과입니다. 시각은 모두 한국 시각(KST) 기준입니다.
         </p>
         <section className="card econ-sum">
           {next && nm ? (
@@ -77,6 +78,18 @@ export default async function EconItemPage({ params }: PageProps<"/econ/[id]">) 
               {lm.verdict && <> → {VERDICT[lm.verdict]}</>}
             </p>
           )}
+          <p className="muted small-note">
+            {src && (
+              <>
+                공식 발표기관:{" "}
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-link">
+                  {src.agency}
+                </a>{" "}
+                · 단위·기준: {src.unit} ·{" "}
+              </>
+            )}
+            시장 예상치 출처: Nasdaq 경제달력 · 자료 갱신: {econUpdated.replace("T", " ").slice(0, 16)} KST
+          </p>
         </section>
 
         <EconItem group={id} />
@@ -94,7 +107,7 @@ export default async function EconItemPage({ params }: PageProps<"/econ/[id]">) 
               <p key={t}>{t}</p>
             ))}
             <p className="muted">
-              결과 옆 호재·악재 표시는 미국 증시 쪽에서 흔히 하는 해석을 차이 크기로 나눈 추정일 뿐이며 실제 시장 반응은 다를 수 있습니다. 특정 종목의 매수·매도를 권하지 않습니다.
+              결과 옆 호재·악재 표시는 미국 증시 쪽에서 흔히 하는 해석(물가 하회=우호적, 경기·고용 급랭=부담 등)을 예상치 대비 차이 크기로 나눈 참고 구분이며, 실제 금리·환율·주가 반응은 연준 발언이나 세부 항목에 따라 반대로 움직일 수 있습니다. 특정 종목의 매수·매도를 권하지 않습니다.
             </p>
           </Fold>
         </section>

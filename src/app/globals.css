@@ -1345,6 +1345,15 @@ body:has(.fab-bar) .foot {
   color: var(--ink-2);
   margin: 0 0 4px;
 }
+.tile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tile-link:hover {
+  color: var(--ink);
+}
 .tile-icon {
   flex: none;
   width: 18px;
@@ -5436,4 +5445,17 @@ body:has(.tabbar) .toast {
 }
 .brief-day-links a {
   color: var(--ink-2);
+}
+
+.theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.theme-ranks dd {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }

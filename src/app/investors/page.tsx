@@ -6,6 +6,7 @@ import { Fold } from "@/components/Fold";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { DATA } from "@/lib/investors";
 import { InvestorList } from "@/components/Investors13F";
+import { TestBand } from "@/components/TestBand";
 import { INVESTORS } from "@/lib/investors13f";
 
 export const metadata: Metadata = pageMeta({
@@ -41,6 +42,7 @@ export default function InvestorsPage() {
           보유 내역에서 찾은 매매입니다. 맨 위 포트폴리오는 투자자를 누르면 비중 파이차트가 펼쳐지고, 매매 줄을 누르면 SEC 원문이 열립니다.
         </p>
         <InvestorList />
+        <TestBand />
         <RecentMoves />
         <div id="ark">
           <ArkTrades />

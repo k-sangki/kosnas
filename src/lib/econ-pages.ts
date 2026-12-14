@@ -401,6 +401,30 @@ export const EARN_INDEXABLE = false;
 export const THIN_ECON = new Set(["bok", "jolts"]);
 export const econIndexable = (id: string) => !THIN_ECON.has(id);
 
+/** 경제지표 공식 발표기관·원문 링크·단위/계절조정/수정치 구분 안내(2026-12-14 신뢰성 보강) */
+export const ECON_SOURCES: Record<string, { agency: string; url: string; unit: string }> = {
+  cpi: { agency: "미국 노동통계국(BLS)", url: "https://www.bls.gov/cpi/", unit: "전월비·전년비(%), 계절조정 기준(근원 포함)" },
+  pce: { agency: "미국 경제분석국(BEA)", url: "https://www.bea.gov/data/personal-consumption-expenditures-price-index", unit: "전월비·전년비(%), 계절조정 · 추후 수정치 반영 가능" },
+  jobs: { agency: "미국 노동통계국(BLS)", url: "https://www.bls.gov/bls/newsrels.htm#OEUS", unit: "비농업 고용(천 명)·실업률(%), 계절조정 · 직전 2개월 수정치 동시 발표" },
+  fomc: { agency: "미국 연방준비제도(Fed)", url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", unit: "연방기금금리 목표 범위(%), 연 8회 결정 · 3·6·9·12월 SEP 점도표" },
+  gdp: { agency: "미국 경제분석국(BEA)", url: "https://www.bea.gov/data/gdp/gross-domestic-product", unit: "전기비 연율(%), 계절조정 · 속보치(Advance)→잠정치(Second)→확정치(Third) 순 발표" },
+  ppi: { agency: "미국 노동통계국(BLS)", url: "https://www.bls.gov/ppi/", unit: "전월비·전년비(%), 계절조정 기준" },
+  retail: { agency: "미국 인구조사국(Census Bureau)", url: "https://www.census.gov/retail/index.html", unit: "전월비(%), 계절조정 · 속보치 발표 후 익월 수정치 반영" },
+  ismm: { agency: "미국 공급관리협회(ISM)", url: "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/", unit: "확산지수(50 기준 확장·위축), 계절조정" },
+  isms: { agency: "미국 공급관리협회(ISM)", url: "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/", unit: "확산지수(50 기준 확장·위축), 계절조정" },
+  adp: { agency: "ADP 리서치", url: "https://adpemploymentreport.com/", unit: "민간 고용 증감(천 명), 계절조정" },
+  claims: { agency: "미국 노동부(DOL)", url: "https://www.dol.gov/ui/data.pdf", unit: "신규 실업수당 청구건수(천 건), 계절조정 · 매주 발표" },
+  cb: { agency: "컨퍼런스보드(Conference Board)", url: "https://www.conference-board.org/topics/consumer-confidence", unit: "지수(1985=100), 계절조정" },
+  michigan: { agency: "미시간대학교 소비자조사", url: "http://www.sca.isr.umich.edu/", unit: "소비자심리지수·기대인플레이션(%), 예비치(월 중순)→확정치(월말)" },
+  inflexp: { agency: "미시간대학교 소비자조사", url: "http://www.sca.isr.umich.edu/", unit: "1년·5년 기대인플레이션(%), 예비치→확정치 순 발표" },
+  jolts: { agency: "미국 노동통계국(BLS)", url: "https://www.bls.gov/jlt/", unit: "구인 건수(백만 건), 계절조정 · 1개월 시차 발표" },
+  ecb: { agency: "유럽중앙은행(ECB)", url: "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html", unit: "정책금리(%), 유로존 통화정책회의 결정" },
+  boj: { agency: "일본은행(BOJ)", url: "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm", unit: "단기 정책금리(%), 금융정책결정회의 발표" },
+  boe: { agency: "영란은행(BOE)", url: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/monetary-policy-summary-and-minutes", unit: "기준금리(Bank Rate, %), 통화정책위원회(MPC) 결정" },
+  pboc: { agency: "중국인민은행(PBOC)", url: "http://www.pbc.gov.cn/en/", unit: "대출우대금리(LPR 1년·5년, %)" },
+  bok: { agency: "한국은행(BOK)", url: "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643", unit: "한국은행 기준금리(%), 금융통화위원회 결정" },
+};
+
 /** 한 지표의 가장 최근 결과와 다음 발표 */
 export function indicatorReleases(id: string, now = Date.now()) {
   const list = releases(BASE.rows ?? []).filter((r) => r.group === id);

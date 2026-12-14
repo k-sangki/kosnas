@@ -4,7 +4,7 @@ import { SITE_URL } from "@/app/layout";
 import { EconBoard } from "@/components/EconBoard";
 import { Fold } from "@/components/Fold";
 import { JsonLd } from "@/components/JsonLd";
-import { openEarn, openEcon } from "@/lib/econ-pages";
+import { econUpdated, openEarn, openEcon } from "@/lib/econ-pages";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -36,7 +36,8 @@ export default function EconPage() {
         <JsonLd data={breadcrumbLd(SITE_URL, [["경제지표 예상과 결과", "/econ"]])} />
         <h1 className="page-title">📊 경제지표 예상과 결과</h1>
         <p className="lead">
-          발표 전에는 시장 예상치를, 발표 뒤에는 실제 값이 예상에 부합했는지 보여 줍니다. 시각은 모두 한국 시각입니다.
+          발표 전에는 시장 예상치(Nasdaq 경제달력 기준)를, 발표 뒤에는 실제 값이 예상에 부합했는지 보여 줍니다. 시각은 모두 한국 시각(KST)이며 기본 자료는{" "}
+          {econUpdated.replace("T", " ").slice(0, 16)} 기준입니다.
         </p>
         <EconBoard />
         <section className="card seo-text">

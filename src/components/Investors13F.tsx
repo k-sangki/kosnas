@@ -222,8 +222,10 @@ export function Holdings({ inv }: { inv: Investor }) {
               </b>
               <small className="muted">
                 {h.ticker && koName(h.ticker, h.name) !== h.ticker ? `${h.ticker} · ` : ""}
-                {h.ticker ? `${h.name} · ` : ""}
+                {h.cls ? `${h.cls} · ` : ""}
+                {h.shares > 0 && !h.prn ? `${h.shares.toLocaleString()}주 · ` : ""}
                 {usd(h.value)}
+                {h.prev_weight != null ? ` · 전분기 ${h.prev_weight.toFixed(1)}%` : ""}
               </small>
             </span>
             <span className="inv-chg">
@@ -249,10 +251,13 @@ export function Sold({ inv }: { inv: Investor }) {
           <li key={h.cusip + (h.put_call ?? "")}>
             <span className="inv-h-name">
               <b>
-                {label(h)}
+                {koName(h.ticker, h.name)}
                 {optionTag(h) && <span className="qtag t-weaken">{optionTag(h)}</span>}
               </b>
-              <small className="muted">{h.ticker ? h.name : ""}</small>
+              <small className="muted">
+                {h.ticker && koName(h.ticker, h.name) !== h.ticker ? `${h.ticker} · ` : ""}
+                {h.name}
+              </small>
             </span>
             <span className="num down">{usd(h.value)}</span>
           </li>

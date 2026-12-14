@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Fold } from "./Fold";
 import { useRouter } from "next/navigation";
 import { REF_RULES, boardState, sparkEnd, type NightData } from "@/lib/night";
@@ -338,7 +339,14 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
   // 원화 환산 종목은 등락률이 KRX 종가 대비라, 선 차트 점선도 그 종가를 달러 가격으로 되돌린 값에 둔다
   const krxBase = !x && i && "krxClose" in i && i.krxClose && i.krw ? (i.price * i.krxClose) / i.krw : undefined;
   const basis = wk ? "주말 거래 · 금요일 마감 대비 · 추정치" : fri ? "금요일 미국 마감 · 전 거래일 대비" : x?.prev && REF_RULES[t.coin] && x.prevAt ? REF_RULES[t.coin].label : x ? "24시간 전 대비" : i && "krxClose" in i && i.krxClose ? "KRX 정규장 종가 대비" : "15:45 대비";
-  if (!i) return <p className="tile-price muted">{d ? "자료 없음" : "…"}</p>;
+  // 자료를 받기 전: 서버(Worker)가 최근 값·기준·시각을 미리 넣는 자리(lib/snapshot.ts tileSnap). 받아 오면 덮어쓴다
+  if (!i && !d)
+    return (
+      <p className="tile-sub" data-snap="tile" data-coin={t.coin} data-name={t.label} data-unit={t.unit ?? ""} suppressHydrationWarning>
+        불러오는 중…
+      </p>
+    );
+  if (!i) return <p className="tile-price muted">자료 없음</p>;
   return (
     <>
       {/* 가격·등락 오른쪽 남는 자리를 선 차트가 채운다(좁은 카드에서는 아래로) */}
@@ -391,9 +399,13 @@ export function QuoteStrip({ d }: { d: NightData | null }) {
         const body = (
           <>
             <span className="qs-name">{s.label}</span>
-            <b className="qs-price">
-              {q ? `${s.pre}${fmt(q.price, s.digits)}${s.post ?? ""}` : "…"}
-            </b>
+            {q ? (
+              <b className="qs-price">{`${s.pre}${fmt(q.price, s.digits)}${s.post ?? ""}`}</b>
+            ) : (
+              <b className="qs-price" data-snap="quote" data-coin={s.coin} data-pre={s.pre} data-post={s.post ?? ""} data-digits={s.digits ?? 2} suppressHydrationWarning>
+                …
+              </b>
+            )}
             {q?.chg != null && <span className={`qs-chg ${tone(q.chg)}`}>{`${q.chg > 0 ? "+" : ""}${fmt(q.chg)}%`}</span>}
           </>
         );
@@ -536,7 +548,7 @@ const PAGE: Record<string, string> = {
  * 카드 끌어 옮기기. 마우스는 누른 채 조금 움직이면, 손가락은 길게 누르면(아이폰 홈 화면처럼) 집어 든다.
  * 끄는 동안 순서를 바로 바꿔 보여 주고, 놓으면 저장한다.
  */
-function useDrag(ids: string[], grid: React.RefObject<HTMLDivElement | null>) {
+function useDrag(ids: string[], grid: React.RefObject<HTMLDivElement | null>, onSave: (next: string[]) => void = save) {
   const [order, setOrder] = useState<string[] | null>(null);
   const [held, setHeld] = useState<string | null>(null);
   const st = useRef<{
@@ -598,7 +610,7 @@ function useDrag(ids: string[], grid: React.RefObject<HTMLDivElement | null>) {
     clearTimeout(s.timer);
     s.off?.();
     s.el.style.transform = "";
-    if (s.on && keep) save(listRef.current);
+    if (s.on && keep) onSave(listRef.current);
     st.current = null;
     setHeld(null);
     setOrder(null);
@@ -606,7 +618,7 @@ function useDrag(ids: string[], grid: React.RefObject<HTMLDivElement | null>) {
 
   const props = (id: string) => ({
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
-      if (e.button !== 0 || (e.target as HTMLElement).closest("button, a")) return;
+      if (e.button !== 0 || (e.target as HTMLElement).closest("button, a:not(.tile-link)")) return;
       dragged.current = false;
       const el = e.currentTarget;
       const r = el.getBoundingClientRect();
@@ -723,20 +735,67 @@ function Picker({ rest, onPick }: { rest: Tile[]; onPick: (id: string) => void }
   );
 }
 
-export function Dashboard({ d }: { d: NightData | null }) {
+/** 카드 링크의 스크린 리더용 설명. 경로 종류별로 정확한 화면 이름을 붙인다 */
+export function tileLinkLabel(label: string, href: string) {
+  if (href === "/night") return "코스피200 야간선물 상세 보기";
+  if (href.startsWith("/night/")) return `${label} 밤사이 가격 보기`;
+  if (href === "/weekend-oil") return `${label} 주말 유가 보기`;
+  if (href.startsWith("/live/")) return `${label} 24시간 시세 보기`;
+  return `${label} 상세 보기`;
+}
+
+/** 화면에서 숨긴 카드(excludeCoins)는 사용자의 localStorage 배치에서 지우지 않고 원래 자리에 유지한다 */
+function mergeExcludedOrder(fullIds: string[], nextVisible: string[], isExcluded: (id: string) => boolean) {
+  const hidden = fullIds
+    .map((id, index) => ({ id, index }))
+    .filter(({ id }) => isExcluded(id));
+  if (!hidden.length) return nextVisible;
+  const merged = [...nextVisible];
+  for (const { id, index } of hidden) {
+    merged.splice(Math.min(index, merged.length), 0, id);
+  }
+  return merged;
+}
+
+export function Dashboard({
+  d,
+  excludeCoins,
+  title = "해외에서 거래 중인 시세",
+  showGuide = true,
+}: {
+  d: NightData | null;
+  excludeCoins?: string[];
+  title?: string;
+  showGuide?: boolean;
+}) {
   const ids = useIds();
   const [edit, setEdit] = useState(false);
   const [picking, setPicking] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
-  const { list, held, props, dragged } = useDrag(ids, grid);
+  const excludeKey = excludeCoins?.join(",") ?? "";
+  const isExcluded = useCallback(
+    (id: string) => {
+      if (!excludeKey) return false;
+      const set = new Set(excludeKey.split(","));
+      const t = BY_ID.get(id);
+      return !t || set.has(id) || (t.kind === "hl" && set.has(t.coin));
+    },
+    [excludeKey],
+  );
+  const visibleIds = useMemo(() => ids.filter((id) => !isExcluded(id)), [ids, isExcluded]);
+  const saveVisible = useCallback(
+    (nextVisible: string[]) => save(mergeExcludedOrder(ids, nextVisible, isExcluded)),
+    [ids, isExcluded],
+  );
+  const { list, held, props, dragged } = useDrag(visibleIds, grid, saveVisible);
   const router = useRouter();
-  const rest = TILES.filter((t) => !ids.includes(t.id));
+  const rest = TILES.filter((t) => !ids.includes(t.id) && !isExcluded(t.id));
   // 캡처 이미지에는 앞쪽 무기한선물 카드 6개만 넣는다
 
   return (
     <section className="dash" aria-label="시세 카드" data-cap-group>
       <div className="dash-head">
-        <h2>해외에서 거래 중인 시세</h2>
+        <h2>{title}</h2>
         <button type="button" className="dash-edit no-capture" aria-pressed={edit} onClick={() => setEdit(!edit)}>
           {edit ? "완료" : "카드 편집"}
         </button>
@@ -755,16 +814,30 @@ export function Dashboard({ d }: { d: NightData | null }) {
               className={`tile${held === id ? " held" : ""}${t.kind === "tv" ? " no-capture" : ""}${href ? " linked" : ""}`}
               {...props(id)}
               {...(go && {
-                role: "link",
-                tabIndex: 0,
-                "aria-label": `${t.label} ${href?.startsWith("/night") ? "밤사이 가격" : "주말 유가"} 보기`,
                 onClick: () => !dragged.current && go(),
-                onKeyDown: (e: React.KeyboardEvent) => e.key === "Enter" && go(),
               })}
             >
               <h3 className="tile-label">
-                <Icon id={id} />
-                {t.label}
+                {href ? (
+                  <Link
+                    href={href}
+                    className="tile-link"
+                    aria-label={tileLinkLabel(t.label, href)}
+                    draggable={false}
+                    onClick={(e) => {
+                      if (dragged.current) e.preventDefault();
+                      e.stopPropagation();
+                    }}
+                  >
+                    <Icon id={id} />
+                    <span>{t.label}</span>
+                  </Link>
+                ) : (
+                  <>
+                    <Icon id={id} />
+                    {t.label}
+                  </>
+                )}
               </h3>
               {t.kind === "hl" ? (
                 <HlBody t={t} d={d} />
@@ -816,14 +889,16 @@ export function Dashboard({ d }: { d: NightData | null }) {
           </button>
         </div>
       )}
-      <Fold small title="카드 안내" className="no-capture">
-        <p>
-          카드를 길게 누르거나(마우스는 끌어서) 원하는 자리로 옮길 수 있어요. 무기한선물 카드는 Hyperliquid(trade.xyz) 시세이고, 등락률은 카드 아래에 적힌
-          기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스·현대차는 그날 KRX 종가,
-          KR200은 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
-          카드 아래 &lsquo;주말 거래&rsquo;에 따로 적어요. 원/달러와 그 밖의 카드는 야후 파이낸스 시세(전일 종가 대비)이고, 받지 못하면 트레이딩뷰 위젯으로 보여 줍니다. 카드 배치는 이 브라우저에만 저장됩니다.
-        </p>
-      </Fold>
+      {showGuide && (
+        <Fold small title="카드 안내" className="no-capture">
+          <p>
+            카드를 길게 누르거나(마우스는 끌어서) 원하는 자리로 옮길 수 있어요. 무기한선물 카드는 Hyperliquid(trade.xyz·기본 거래소) 시세이고, 등락률은 카드 아래에 적힌
+            기준으로 셉니다. 미국 지수·종목은 전일 미국 마감(뉴욕 16:00), 원유·금·은은 전일 CME 정산, 비트코인은 오늘 09:00, 삼성전자·SK하이닉스·현대차는 그날 KRX 종가,
+            KR200과 원/달러는 오늘 15:45 대비예요. 나스닥 100·S&P 500 무기한선물은 지수를 따라가서, 이자 몫이 붙는 CME 선물(12월물 등)보다 0.3~0.5% 낮게 보일 수 있어요. 삼성전자·SK하이닉스·현대차는 1주 기준 달러 가격에 원/달러를 곱한 값을, 그날 KRX 종가가 있으면 15:30 무렵 대비 움직인 비율만큼 종가에서 옮긴 값이에요. 미국 주말(금요일 마감 뒤)에는 미국 지수·종목 카드가 국내 앱처럼 금요일 하루 등락을 보여 주고, 주말에 움직인 무기한선물 가격은
+            카드 아래 &lsquo;주말 거래&rsquo;에 따로 적어요. ETF·금리 등 그 밖의 카드는 트레이딩뷰 위젯으로 보여 줍니다. 카드 배치는 이 브라우저에만 저장됩니다.
+          </p>
+        </Fold>
+      )}
     </section>
   );
 }
