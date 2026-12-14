@@ -547,97 +547,106 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-11",
+  "asof": "2026-12-14",
   "trades": [
    {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 20500805,
-    "value": 20500806
+    "kind": "sell",
+    "shares": 10507981,
+    "value": 10507981
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
+    "fund": "ARKK",
+    "ticker": "SHOP",
+    "name": "SHOPIFY INC - CLASS A",
+    "kind": "sell",
+    "shares": 18096,
+    "value": 2918586
+   },
+   {
+    "date": "2026-12-14",
     "fund": "ARKK",
     "ticker": "XE",
     "name": "X-ENERGY INC",
     "kind": "buy",
-    "shares": 351689,
-    "value": 2655250
+    "shares": 280176,
+    "value": 2176966
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "fund": "ARKG",
-    "ticker": "ARCT",
-    "name": "ARCTURUS THERAPEUTICS HOLDIN",
-    "kind": "buy",
-    "shares": 228958,
-    "value": 2035433
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 1291750,
+    "value": 1291750
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
     "fund": "ARKG",
     "ticker": "SDGR",
     "name": "SCHRODINGER INC",
     "kind": "sell",
-    "shares": 75610,
-    "value": 1739038
+    "shares": 32516,
+    "value": 736484
    },
    {
-    "date": "2026-12-11",
+    "date": "2026-12-14",
+    "fund": "ARKQ",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 708829,
+    "value": 708829
+   },
+   {
+    "date": "2026-12-14",
+    "fund": "ARKX",
+    "ticker": "LHX",
+    "name": "L3HARRIS TECHNOLOGIES INC",
+    "kind": "sell",
+    "shares": 2535,
+    "value": 674031
+   },
+   {
+    "date": "2026-12-14",
+    "fund": "ARKG",
+    "ticker": "ARCT",
+    "name": "ARCTURUS THERAPEUTICS HOLDIN",
+    "kind": "buy",
+    "shares": 63321,
+    "value": 566089
+   },
+   {
+    "date": "2026-12-14",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "exit",
+    "shares": 520246,
+    "value": 520246
+   },
+   {
+    "date": "2026-12-14",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 470859,
+    "value": 470860
+   },
+   {
+    "date": "2026-12-14",
     "fund": "ARKX",
     "ticker": "KTOS",
     "name": "KRATOS DEFENSE & SECURITY",
     "kind": "buy",
-    "shares": 13805,
-    "value": 454599
-   },
-   {
-    "date": "2026-12-11",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 443701,
-    "value": 443701
-   },
-   {
-    "date": "2026-12-11",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 374017,
-    "value": 374017
-   },
-   {
-    "date": "2026-12-11",
-    "fund": "ARKX",
-    "ticker": "GRMN",
-    "name": "GARMIN LTD",
-    "kind": "sell",
-    "shares": 1087,
-    "value": 300958
-   },
-   {
-    "date": "2026-12-11",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 79306,
-    "value": 79306
-   },
-   {
-    "date": "2026-12-11",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 41666,
-    "value": 41666
+    "shares": 12984,
+    "value": 420811
    }
   ]
  }
