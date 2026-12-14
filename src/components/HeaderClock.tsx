@@ -47,7 +47,7 @@ export function HeaderClock() {
       {at > 0 && (
         <small className={stale ? "stale" : ""}>
           <i aria-hidden />
-          {hms(at).slice(0, 5)} 업데이트
+          {hms(at).slice(0, 5)} 갱신
         </small>
       )}
     </span>
