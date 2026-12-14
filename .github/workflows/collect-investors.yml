@@ -37,7 +37,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add src/data/investors.json src/data/ark-holdings.json src/data/investors-13f.json src/data/cusip-tickers.json src/data/sic-codes.json
-          git diff --cached --quiet && exit 0
+          # updated 시각 한 줄만 바뀐 경우에는 빈 커밋·거짓 lastmod 갱신을 만들지 않는다(2026-12-14 진단)
+          git diff --cached -I '"updated"' --quiet && exit 0
           git config user.name "kosnas-bot"
           git config user.email "actions@users.noreply.github.com"
           git commit -qm "유명 투자자 최근 매매 $(jq -r '.updated' src/data/investors.json)"

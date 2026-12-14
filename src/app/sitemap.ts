@@ -12,12 +12,11 @@ import {
 import { NIGHT_STOCKS } from "@/lib/night-stocks";
 import { GUIDES } from "@/lib/guides";
 import { DATA as RECENT } from "@/lib/investors";
-import F13 from "@/data/investors-13f.json";
 import { SITE_URL } from "./layout";
 import { SCREENS } from "@/lib/screens";
 import { THEMES } from "@/lib/themes";
 import { CHANGELOG } from "@/lib/changelog";
-import { EARN_INDEXABLE, econIndexable, econUpdated, openEarn, openEcon } from "@/lib/econ-pages";
+import { EARN_INDEXABLE, econIndexable, econUpdated, indicatorReleases, openEarn, openEcon } from "@/lib/econ-pages";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -27,13 +26,16 @@ type Entry = MetadataRoute.Sitemap[number];
  * 이 페이지들의 글을 고치면 여기 날짜도 함께 고친다.
  */
 const PAGE_DATES = {
-  home: "2026-11-25",
-  night: "2026-11-25",
-  nightStock: "2026-11-25",
-  live: "2026-11-25",
-  weekendOil: "2026-11-25",
-  us: "2026-11-25",
+  home: "2026-12-14",
+  night: "2026-12-14",
+  nightStock: "2026-12-14",
+  live: "2026-12-14",
+  weekendOil: "2026-12-14",
+  us: "2026-12-14",
 } as const;
+
+const KST = 9 * 3600_000;
+const kstDay = (ms: number) => new Date(ms + KST).toISOString().slice(0, 10);
 
 /**
  * 검색 로봇용 주소 목록. lastModified 는 실제로 바뀐 날만 적는다 —
@@ -48,13 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const page = (k: keyof typeof PAGE_DATES) => day(PAGE_DATES[k]);
   // 가이드 목록은 가장 최근에 고친 글의 날
   const guideDay = [...GUIDES.map((g) => g.updated).filter((d): d is string => !!d)].sort().at(-1);
-  const f13 = day(F13.updated);
+  // 개별 경제지표는 전체 econ.json 갱신일 대신 그 지표의 실제 최근 발표일이 있을 때만 적는다(2026-12-14 진단)
+  const econDay = (id: string) => {
+    const last = indicatorReleases(id).last;
+    return last ? day(kstDay(last.at)) : undefined;
+  };
   const at = (path: string, extra: Partial<Entry> = {}): Entry => ({
     url: `${SITE_URL}${path}`,
     ...extra,
   });
 
   return [
+    // Next.js canonical(https://kosnas.com)과 일치시킨다
     at("", { lastModified: page("home"), changeFrequency: "hourly", priority: 1 }),
     at("/night", { lastModified: page("night"), changeFrequency: "hourly", priority: 1 }),
     ...NIGHT_STOCKS.map((s) =>
@@ -109,7 +116,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 지표·기업별 페이지는 발표가 일주일 안으로 다가온 것부터 차례로(2026-11-11 SK)
     // 본문이 얇은 페이지(한국은행 금리·JOLTS, 실적 페이지 전부)는 보강 전까지 빼 둔다(noindex, 2026-11-25)
     ...openEcon.filter((p) => econIndexable(p.id)).map((p) =>
-      at(`/econ/${p.id}`, { lastModified: day(econUpdated.slice(0, 10)), changeFrequency: "daily", priority: 0.6 }),
+      at(`/econ/${p.id}`, { lastModified: econDay(p.id), changeFrequency: "daily", priority: 0.6 }),
     ),
     ...(EARN_INDEXABLE ? openEarn : []).map((p) =>
       at(`/econ/earnings/${p.slug}`, { lastModified: day(econUpdated.slice(0, 10)), changeFrequency: "daily", priority: 0.6 }),
@@ -143,9 +150,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.7,
     }),
+    // 개별 13F 페이지는 파일 공통 updated 대신 투자자별 실제 SEC 신고일(filed)을 적는다(2026-12-14 진단)
     ...INVESTORS.map((i) =>
       at(`/investors/${i.id}`, {
-        lastModified: f13,
+        lastModified: day(i.filed),
         changeFrequency: "weekly",
         priority: 0.5,
       }),

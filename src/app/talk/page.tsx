@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo";
 // 첫 화면 '오늘의 한마디'의 '더 보기' — 최근 100개. 검색에는 싣지 않는다(사이트맵 제외, noindex).
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "오늘의 한마디 | 코스나스",
+    title: "오늘의 한마디",
     description: "오늘 시장에 대한 투자자들의 짧은 한마디를 모아 봅니다.",
     path: "/talk",
   }),

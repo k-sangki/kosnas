@@ -58,7 +58,7 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[id
           ])}
         />
         <p className="muted">
-          <Link href="/us#investors">← 유명 투자자 포트폴리오</Link>
+          <Link href="/investors">← 유명 투자자 포트폴리오</Link>
         </p>
         <h1 className="page-title">{inv.person} 포트폴리오</h1>
         <p className="lead">
@@ -108,8 +108,10 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[id
         <Holdings inv={inv} />
         <Sold inv={inv} />
         <p className="small-note muted">
-          SEC 13F 보고서는 분기 말 기준 미국 상장 주식 보유만 담고, 분기가 끝나고 최대 45일 뒤에 공개됩니다. 읽는 법은{" "}
-          <Link href="/us#investors">미장 탭 유명 투자자 포트폴리오</Link>에 있습니다. 특정 종목의 매수·매도를 권하지 않습니다.
+          SEC 13F 보고서는 분기 말 기준 미국 상장 주식 보유만 담고, 분기가 끝나고 최대 45일 뒤에 공개됩니다. 공시 읽는 법은{" "}
+          <Link href="/guide/13f">13F 공시 해석 가이드</Link>, 전체 투자자 비교와 최근 매매는{" "}
+          <Link href="/investors">유명 투자자 포트폴리오</Link>, 나와 닮은 투자 대가 찾기는{" "}
+          <Link href="/test">투자 성향 테스트</Link>에서 볼 수 있습니다. 특정 종목의 매수·매도를 권하지 않습니다.
         </p>
       </main>
       <SiteFooter />

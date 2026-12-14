@@ -1,3 +1,7 @@
+import { metadata as briefMeta } from "@/app/brief/page";
+import { metadata as talkMeta } from "@/app/talk/page";
+import { archive } from "@/lib/brief-archive";
+import { INVESTORS } from "@/lib/investors13f";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { GET as getRobots } from "@/app/robots.txt/route";
@@ -15,6 +19,7 @@ describe("sitemap 정책 회귀 테스트", () => {
   it("URL 중복이 없고 모두 https://kosnas.com 절대 URL 형식이다", () => {
     expect(entries.length).toBeGreaterThan(0);
     expect(urlSet.size).toBe(urls.length);
+    expect(urlSet.has(ORIGIN)).toBe(true);
 
     for (const u of urls) {
       expect(u.startsWith(ORIGIN), u).toBe(true);
@@ -23,6 +28,19 @@ describe("sitemap 정책 회귀 테스트", () => {
       expect(parsed.search).toBe("");
       expect(parsed.hash).toBe("");
     }
+  });
+
+  it("개별 투자자 페이지는 공통 갱신일이 아닌 투자자별 SEC 신고일(filed)을 lastModified로 쓴다", () => {
+    const byUrl = new Map(entries.map((e) => [e.url, e.lastModified]));
+    const distinct = new Set<string>();
+    for (const inv of INVESTORS) {
+      const lm = byUrl.get(`${ORIGIN}/investors/${inv.id}`);
+      expect(lm).toBeInstanceOf(Date);
+      const iso = (lm as Date).toISOString();
+      expect(iso).toBe(new Date(`${inv.filed}T00:00:00+09:00`).toISOString());
+      distinct.add(iso);
+    }
+    expect(distinct.size).toBeGreaterThan(1);
   });
 
   it("noindex 대상(/talk, /test/[type])을 사이트맵에 넣지 않는다", () => {
@@ -56,6 +74,20 @@ describe("sitemap 정책 회귀 테스트", () => {
         expect(urlSet.has(`${ORIGIN}/${m}/industry/${ind.id}`), `/${m}/industry/${ind.id}`).toBe(false);
       }
     }
+  });
+});
+
+describe("메타데이터·색인 정합성 회귀 테스트", () => {
+  it("빈 /brief 페이지는 사이트맵 제외와 동일하게 noindex,follow를 적용한다", () => {
+    if (archive.length === 0) {
+      expect(briefMeta.robots).toEqual({ index: false, follow: true });
+    } else {
+      expect(briefMeta.robots).toBeUndefined();
+    }
+  });
+
+  it("/talk 제목에 브랜드 접미사가 중복되지 않는다", () => {
+    expect(typeof talkMeta.title === "string" ? talkMeta.title : "").not.toContain("코스나스");
   });
 });
 
