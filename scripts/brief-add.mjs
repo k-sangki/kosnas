@@ -14,7 +14,7 @@ const bad = (m) => {
 if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date ?? "")) bad("date 형식");
 if (!SLOTS.includes(b.slot)) bad("slot 값");
 if (Number.isNaN(Date.parse(b.at))) bad("at 형식");
-if (!Array.isArray(b.cards) || b.cards.length < 2 || b.cards.length > 4) bad("카드는 2~4장");
+if (!Array.isArray(b.cards) || b.cards.length < 1) bad("카드는 1장 이상");
 for (const c of b.cards) {
   if (!c.head || !c.body) bad("카드 head·body 필요");
   if (c.head.length > 28) bad(`제목이 김(28자): ${c.head}`);
