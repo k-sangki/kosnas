@@ -338,6 +338,8 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         {/* 국장·미장 공포·탐욕 추정 계기판(2026-11-24 SK: 추정 카드 바로 위) */}
         {FEAR_GREED_VISIBLE && <FearGreed />}
         {/* 공탐 자리에 원/달러·유가 한 줄(2026-12-07 SK) — 첫 화면만 */}
+        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 2026-12-14 SK: 원/달러 줄 위로 */}
+        {!fixed && <BriefCards />}
         {!fixed && <QuoteStrip d={d} />}
         {/* 첫 화면도 실패를 알린다(2026-12-14 진단: 실패해도 '…'나 지난 값만 남고 안내가 없었다) */}
         {!fixed && err && (
@@ -395,10 +397,9 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
           title={fixed ? "야간선물과 함께 보는 핵심 시세" : undefined}
           showGuide={!fixed}
         />
-        {/* 시장 요약 카드 뉴스(2026-12-09 SK) — 하루 네 번 바뀐다. 커뮤니티(투표·한 줄·채팅)와 함께 첫 화면 전용 */}
+        {/* 커뮤니티(투표·한 줄·채팅)는 첫 화면 전용 */}
         {!fixed && (
           <>
-            <BriefCards />
             <Poll weekend={weekend} />
             <Wall />
             <Chat />

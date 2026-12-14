@@ -5225,42 +5225,54 @@ body:has(.tabbar) .toast {
   margin: 6px 0 0;
 }
 
-/* ---------- 시장 요약 카드 뉴스(2026-12-14 SK 확정 시안) ---------- */
+/* ---------- 시장 요약 카드 뉴스(2026-12-14 SK 확정 시안 → 같은 날 더 낮게) ---------- */
 .brief {
-  padding: 12px 0 14px;
+  padding: 10px 0 12px;
   overflow: hidden;
 }
 .brief-top {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 16px 9px;
-}
-.brief-pill {
-  flex: none;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--down-soft);
-  color: var(--down);
-  font-size: 12px;
-  font-weight: 700;
-}
-.brief-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 0 16px 8px;
 }
 .brief-at {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
+}
+.brief-nav {
+  display: none;
+  margin-left: auto;
+  gap: 4px;
+}
+.brief-nav button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.brief-nav button:hover {
+  background: var(--down-soft);
+}
+/* 마우스로 보는 화면(PC)만 넘김 단추 */
+@media (hover: hover) and (pointer: fine) {
+  .brief-nav {
+    display: inline-flex;
+  }
+  .brief-nav + .brief-more {
+    margin-left: 4px;
+  }
 }
 .brief-more {
   flex: none;
+  margin-left: auto;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-2);
@@ -5278,11 +5290,12 @@ body:has(.tabbar) .toast {
   display: none;
 }
 .brief-card {
-  flex: 0 0 74%;
-  max-width: 320px;
+  flex: 0 0 86%;
+  min-width: 0;
+  max-width: 340px;
   scroll-snap-align: start;
-  padding: 12px 14px 13px;
-  border-radius: 16px;
+  padding: 10px 13px 11px;
+  border-radius: 14px;
   color: #fff;
   cursor: pointer;
 }
@@ -5290,36 +5303,46 @@ body:has(.tabbar) .toast {
 .brief-card.g1 { background: linear-gradient(155deg, #0f8b6c, #0a5d7a); }
 .brief-card.g2 { background: linear-gradient(155deg, #ff5a3c, #c2246b); }
 .brief-card.g3 { background: linear-gradient(155deg, #3a3f52, #1f2330); }
-.brief-no {
-  display: inline-block;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.brief-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 .brief-card h3 {
-  margin: 7px 0 6px;
-  font-size: 20px;
-  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  line-height: 1.3;
   font-weight: 800;
   letter-spacing: -0.02em;
   word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brief-no {
+  flex: none;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .brief-card p {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.45;
   opacity: 0.9;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
+.brief-card.open h3,
 .brief-card.open p {
-  -webkit-line-clamp: unset;
-  display: block;
+  white-space: normal;
 }
 
 /* ---------- 머리줄 시계·최종 업데이트, 시장 탭 안 국장·미장(2026-12-14 SK) ---------- */

@@ -48,6 +48,13 @@ export const kstHm = (iso: string) => {
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 };
 
+/** 카드 머리줄 시각: 12/14(월) 16:30 (2026-12-14 SK: 시각 앞에 날짜) */
+export const kstStamp = (iso: string) => {
+  const d = new Date(new Date(iso).getTime() + 9 * 3600_000);
+  const w = "일월화수목금토"[d.getUTCDay()];
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${w}) ${kstHm(iso)}`;
+};
+
 export const dayName = (date: string) => {
   const [y, m, d] = date.split("-").map(Number);
   const w = "일월화수목금토"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
