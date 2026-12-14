@@ -1,40 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { SLOTS, kstHm, latestBrief, type Brief } from "@/lib/brief";
+import { useRef, useState } from "react";
+import { SLOTS, kstStamp, latestBrief, type Brief } from "@/lib/brief";
 
 /**
- * 시장 요약 카드 뉴스(2026-12-09·14 SK): 어두운 판 안에 색 카드 3~4장을 옆으로 넘긴다.
- * 판 높이 약 210px(휴대폰 화면 30% 안쪽) — 설명은 두 줄까지, 카드를 누르면 펼친다.
+ * 시장 요약 카드 뉴스(2026-12-09·14 SK): 색 카드 3~4장을 옆으로 넘긴다.
+ * 2026-12-14 SK 수정: 머리줄은 날짜·시각과 '모음'만(아침/저녁 이름 없음), 카드는 제목 옆에 1/3,
+ * 설명은 한 줄 + …(누르면 펼침). PC는 손가락으로 밀 수 없어 ‹ › 단추로 넘긴다.
  * 내용은 지수 기록이 아니라 지난밤·주말에 있었던 일 중 앞으로 볼 것(SK 기준).
  */
 export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
   const [open, setOpen] = useState<number | null>(null);
+  const row = useRef<HTMLDivElement>(null);
   if (!brief || !brief.cards.length) return null;
-  const slot = SLOTS[brief.slot];
   const n = brief.cards.length;
+  const step = (dir: number) => {
+    const el = row.current;
+    const card = el?.querySelector<HTMLElement>(".brief-card");
+    if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 10), behavior: "smooth" });
+  };
   return (
-    <section className="card brief" aria-label={slot.name}>
+    <section className="card brief" aria-label={SLOTS[brief.slot].name}>
       <div className="brief-top">
-        <span className="brief-pill">{slot.short}</span>
-        <h2 className="brief-title">{slot.title}</h2>
-        <span className="brief-at">{kstHm(brief.at)}</span>
+        <h2 className="sr-only">시장 요약</h2>
+        <span className="brief-at">{kstStamp(brief.at)}</span>
+        <span className="brief-nav" aria-hidden="false">
+          <button type="button" aria-label="이전 카드" onClick={() => step(-1)}>
+            ‹
+          </button>
+          <button type="button" aria-label="다음 카드" onClick={() => step(1)}>
+            ›
+          </button>
+        </span>
         <Link href="/brief" className="brief-more">
           모음 ›
         </Link>
       </div>
-      <div className="brief-row">
+      <div className="brief-row" ref={row}>
         {brief.cards.map((c, i) => (
           <article
             className={`brief-card g${i % 4}${open === i ? " open" : ""}`}
             key={i}
             onClick={() => setOpen(open === i ? null : i)}
           >
-            <span className="brief-no">
-              {i + 1}/{n}
-            </span>
-            <h3>{c.head}</h3>
+            <div className="brief-head">
+              <h3>{c.head}</h3>
+              <span className="brief-no">
+                {i + 1}/{n}
+              </span>
+            </div>
             <p>{c.body}</p>
           </article>
         ))}
