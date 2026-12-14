@@ -1,0 +1,16 @@
+name: probe-fx
+on:
+  push:
+    branches: [claude/project-thread-u2mnn1]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0'
+          echo "== naver marketindex"; curl -s -A "$UA" "https://api.stock.naver.com/marketindex/exchange/FX_USDKRW" | head -c 1500; echo
+          echo "== naver polling"; curl -s -A "$UA" "https://polling.finance.naver.com/api/realtime/worldstock/marketindex/FX_USDKRW" | head -c 1500; echo
+          echo "== naver m"; curl -s -A "$UA" "https://m.stock.naver.com/front-api/marketIndex/productDetail?category=exchange&reutersCode=FX_USDKRW" | head -c 1500; echo
+          echo "== yahoo"; curl -s -A "$UA" "https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?interval=1d&range=5d" | head -c 2000; echo
+          echo "== hl krw"; curl -s -X POST https://api.hyperliquid.xyz/info -H 'content-type: application/json' -d '{"type":"metaAndAssetCtxs","dex":"xyz"}' | python3 -c 'import json,sys;m,c=json.load(sys.stdin);[print(u["name"],c[i]) for i,u in enumerate(m["universe"]) if u["name"].endswith("KRW")]'
+          date -u
