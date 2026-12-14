@@ -24,6 +24,7 @@ import { BriefCards } from "./BriefCards";
 import { Dashboard, QuoteStrip } from "./Dashboard";
 import { Poll } from "./Poll";
 import { NightContext } from "./NightContext";
+import { NightRecordLine } from "./NightRecordLine";
 import { FearGreed } from "./FearGreed";
 import { FEAR_GREED_VISIBLE } from "@/lib/fear-greed";
 import { EconBand } from "./EconBand";
@@ -384,6 +385,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
               </p>
             )}
             {d && state !== "day" && <NightContext pct={d.chgPct} at={d.updated} />}
+            <NightRecordLine refresh={d?.open != null ? 1 : 0} />
           </section>
         )}
         {/* 2026-12-07 SK: '오를까 내릴까' 한 표는 시세 카드 아래로 */}
