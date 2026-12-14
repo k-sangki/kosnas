@@ -57,6 +57,13 @@ export type WallState = {
 };
 
 /** 화면 → 서버(POST /api/wall) */
+/**
+ * 담벼락 켜기/끄기. 화면(Wall.tsx)과 서버(worker/wall-room.ts)가 함께 본다.
+ * 2026-12-14 SK "아무도 안 쓰네" → 다시 끔: 화면에서 감추고 쓰기·좋아요·신고도 막는다(운영자 키가 있으면 보이고 쓸 수 있다).
+ * 다시 켜려면 true.
+ */
+export const WALL_ENABLED = false;
+
 export type WallAction =
   | { type: "post"; text: string; voter: string; key?: string; parent?: number }
   | { type: "thumb"; id: number; voter: string; v: Thumb }
