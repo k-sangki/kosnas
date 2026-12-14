@@ -30,7 +30,9 @@ export type Investor = {
   sec_name: string;
   period: string;
   filed: string;
+  accession?: string | null;
   prev_period: string | null;
+  prev_accession?: string | null;
   total: number;
   /** 전 분기 신고 총액(달러) */
   prev_total?: number | null;
@@ -70,6 +72,42 @@ const DATA = raw as unknown as Data;
 export const INVESTORS: Investor[] = DATA.investors;
 export const SECTOR_FLOWS = DATA.sectors ?? null;
 export const findInvestor = (id: string) => INVESTORS.find((i) => i.id === id);
+
+/** SEC EDGAR 원본 13F 공시 폴더 주소(accession이 없으면 투자자 CIK 목록으로) */
+export function secFilingUrl(cik: number, accession?: string | null) {
+  if (accession) return `https://www.sec.gov/Archives/edgar/data/${cik}/${accession.replace(/-/g, "")}/`;
+  return `https://www.sec.gov/edgar/browse/?CIK=${String(cik).padStart(10, "0")}`;
+}
+
+/** 상위 n개 보유 종목의 비중 합계(%) */
+export function topConcentration(inv: Investor, n = 5) {
+  const sum = inv.holdings
+    .filter((h) => !h.put_call && !h.prn)
+    .slice(0, n)
+    .reduce((a, h) => a + (h.weight ?? 0), 0);
+  return Math.round(sum * 10) / 10;
+}
+
+/** 동일 기업(보통주)의 복수 주식 클래스를 함께 보유한 경우 합산 비중을 요약한다(예: 알파벳 A+C) */
+export function multiClassSummary(inv: Investor) {
+  const byName = new Map<string, Holding[]>();
+  for (const h of inv.holdings) {
+    if (h.put_call || h.prn) continue;
+    const key = h.name.trim().toUpperCase();
+    const list = byName.get(key) ?? [];
+    list.push(h);
+    byName.set(key, list);
+  }
+  const out: { company: string; totalWeight: number; items: Holding[] }[] = [];
+  for (const [company, items] of byName.entries()) {
+    const distinctCusips = new Set(items.map((x) => x.cusip));
+    if (distinctCusips.size >= 2) {
+      const totalWeight = Math.round(items.reduce((a, x) => a + (x.weight ?? 0), 0) * 10) / 10;
+      out.push({ company, totalWeight, items });
+    }
+  }
+  return out.sort((a, b) => b.totalWeight - a.totalWeight);
+}
 
 /** 2026-06-30 → 2026년 2분기 */
 export function quarter(period: string | null) {

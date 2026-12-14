@@ -172,7 +172,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     }),
     at("/about", {
-      lastModified: day("2026-11-09"),
+      lastModified: day("2026-12-14"),
       changeFrequency: "yearly",
       priority: 0.3,
     }),

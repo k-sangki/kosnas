@@ -458,6 +458,14 @@ function DotPlot({ d, now }: { d: Dots; now: number | null }) {
       <p className="muted dp-note">
         점 하나가 위원 한 명입니다. 빨간 선은 중간값
         {med[0] != null && ` (올해 말 ${med[0]!.toFixed(2)}%)`}. 점도표는 3·6·9·12월 회의 때만 새로 나옵니다.
+        {d.url && (
+          <>
+            {" "}
+            <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-link">
+              연준 SEP 원문 보기
+            </a>
+          </>
+        )}
       </p>
     </figure>
   );
