@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T11:19+09:00",
+ "updated": "2026-12-14T19:17+09:00",
  "events": [
   {
    "type": "ipo",
@@ -150,12 +150,42 @@
   },
   {
    "type": "dividend",
+   "code": "032850",
+   "name": "비트컴퓨터",
+   "rcept": "20261214900412",
+   "record": "2026-12-31",
+   "perShare": 73.0,
+   "yield": 1.8,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "072950",
+   "name": "빛샘전자",
+   "rcept": "20261214900415",
+   "record": "2026-12-31",
+   "perShare": 100.0,
+   "yield": 0.8,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "006730",
    "name": "서부T&D",
    "rcept": "20261203900522",
    "record": "2026-12-31",
    "perShare": 100.0,
    "yield": null,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "129890",
+   "name": "앱코",
+   "rcept": "20261214900401",
+   "record": "2026-12-31",
+   "perShare": 71.0,
+   "yield": 7.31,
    "kind": "결산배당"
   },
   {
@@ -216,6 +246,15 @@
    "record": "2027-01-01",
    "ratio": 0.1111774,
    "listing": "2027-01-20"
+  },
+  {
+   "type": "bonus",
+   "code": "348210",
+   "name": "넥스틴",
+   "rcept": "20261214000468",
+   "record": "2027-01-04",
+   "ratio": 0.1,
+   "listing": "2027-01-27"
   },
   {
    "type": "bonus",
