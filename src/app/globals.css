@@ -5765,3 +5765,31 @@ body:has(.tabbar) .toast {
   white-space: nowrap;
   font-size: 12px;
 }
+/* 목록: 금액 대신 몇 명 · 지분 몇 %를 크게(2026-12-15 SK) */
+.us-s-inst .fam-n {
+  color: var(--rain);
+  font-size: 15px;
+  font-weight: 800;
+}
+.us-s-inst .fam-pct {
+  color: var(--mint-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.fam-chips span:nth-child(1) b {
+  color: var(--rain);
+  font-size: 20px;
+}
+.fam-chips span:nth-child(2) b {
+  color: var(--mint-ink);
+  font-size: 20px;
+}
+.fam-chips span:nth-child(3) b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.fam-meta .fam-own {
+  flex-basis: 100%;
+  color: var(--mint-ink);
+  font-size: 14px;
+}
