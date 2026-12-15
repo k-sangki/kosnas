@@ -8,7 +8,7 @@ import { UsStockQuote } from "@/components/UsStocks";
 import { StockLogo } from "@/components/StockLogo";
 import { AD_SLOTS } from "@/lib/ad-slots";
 import { PELOSI_COLOR, PELOSI_NAME, TRADE_KO, asOfText, pelosiFor, rangeText } from "@/lib/pelosi";
-import { INVESTORS, personColor, personName, quarter } from "@/lib/investors13f";
+import { INVESTORS, personColor, personName, pillStyle, quarter } from "@/lib/investors13f";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { breadcrumbLd } from "@/lib/seo";
 import {
@@ -125,7 +125,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                   <li key={f.inv.id}>
                     <div className="fam-top">
                       <span className="fam-who">
-                        <Link href={`/investors/${f.inv.id}`} className="fam-pill" style={{ background: personColor(f.inv.id) }}>
+                        <Link href={`/investors/${f.inv.id}`} className="fam-pill" style={pillStyle(personColor(f.inv.id))}>
                           {personName(f.inv)}
                         </Link>
                         <small className="muted">{f.inv.firm}</small>
@@ -153,7 +153,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             <div className="pel-stock">
               <div className="fam-top">
                 <span className="fam-who">
-                  <Link href="/investors/pelosi" className="fam-pill" style={{ background: PELOSI_COLOR }}>
+                  <Link href="/investors/pelosi" className="fam-pill" style={pillStyle(PELOSI_COLOR)}>
                     {PELOSI_NAME}
                   </Link>
                   <small className="muted">민주당 하원의원</small>
