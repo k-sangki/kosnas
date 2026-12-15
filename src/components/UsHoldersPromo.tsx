@@ -49,7 +49,9 @@ export function UsHoldersPromo({ items }: { items: PromoItem[] }) {
               보유 중인 투자자 <b className="us-promo-n">{it.n}명</b> 확인
             </>
           ) : (
-            "보유 기관 비중 순위 확인"
+            <>
+              보유 <b className="us-promo-n">기관 비중 순위</b> 확인
+            </>
           )}
         </span>
         <i className="tri tri-right" aria-hidden />
