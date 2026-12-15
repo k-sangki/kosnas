@@ -21,7 +21,8 @@ export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
     if (el && card) el.scrollBy({ left: dir * (card.offsetWidth + 10), behavior: "smooth" });
   };
   return (
-    <section className="card brief" aria-label={SLOTS[brief.slot].name}>
+    // 캡처 공유(2026-12-15 SK): 카드 고르기의 '요약 카드' — 처음엔 빠져 있고, 고르면 색 카드에 제목만 세로로 쌓는다
+    <section className="card brief" aria-label={SLOTS[brief.slot].name} data-cap="brief" data-cap-label="카드뉴스">
       <div className="brief-top">
         <h2 className="sr-only">시장 요약</h2>
         <span className="brief-at">{kstStamp(brief.at)}</span>
