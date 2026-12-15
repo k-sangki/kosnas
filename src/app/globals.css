@@ -5793,3 +5793,16 @@ body:has(.tabbar) .toast {
 .inst-legend {
   margin: -4px 0 6px;
 }
+/* 유명 투자자 이름 앞 고유 색 점(동그라미 아바타 대신, 2026-12-15 SK) */
+.fam-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.fam-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}

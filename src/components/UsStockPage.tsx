@@ -7,7 +7,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { UsStockQuote } from "@/components/UsStocks";
 import { StockLogo } from "@/components/StockLogo";
 import { AD_SLOTS } from "@/lib/ad-slots";
-import { quarter } from "@/lib/investors13f";
+import { personColor, personName, quarter } from "@/lib/investors13f";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { breadcrumbLd } from "@/lib/seo";
 import {
@@ -39,7 +39,6 @@ function ChangePill({ change, delta }: { change: string | null; delta: number | 
   return null;
 }
 
-const AVATAR = ["#3b7bff", "#ff6b4a", "#13a37a", "#f5a524", "#8b5cf6", "#ec4899", "#0ea5e9", "#64748b"];
 
 /** 미국 개별 종목 페이지(/live/{slug}): 지금 가격·등락 + 13F로 본 보유 기관(2026-12-15 SK) */
 export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
@@ -118,14 +117,14 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                 </span>
               </div>
               <ul className="fam-list">
-                {famous.map((f, k) => (
+                {famous.map((f) => (
                   <li key={f.inv.id}>
                     <div className="fam-top">
-                      <span className="fam-avatar" style={{ background: AVATAR[k % AVATAR.length] }} aria-hidden>
-                        {f.inv.person.slice(0, 1)}
-                      </span>
                       <span className="fam-who">
-                        <Link href={`/investors/${f.inv.id}`}>{f.inv.person}</Link>
+                        <span className="fam-name">
+                          <i className="fam-dot" style={{ background: personColor(f.inv.id) }} aria-hidden />
+                          <Link href={`/investors/${f.inv.id}`}>{personName(f.inv)}</Link>
+                        </span>
                         <small className="muted">{f.inv.firm}</small>
                       </span>
                       <ChangePill change={f.change} delta={f.delta} />
@@ -170,7 +169,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                     <span className="rank-no">{k + 1}</span>
                     <div className="inst-body">
                       <p className="inst-line">
-                        <b>{fam ? <Link href={`/investors/${fam.id}`}>{fam.person}</Link> : (n.ko ?? n.en)}</b>
+                        <b>{fam ? <Link href={`/investors/${fam.id}`}>{personName(fam)}</Link> : (n.ko ?? n.en)}</b>
                         <span className="inst-pct">{t.pct != null ? `지분 ${pctText(t.pct)}` : usdBig(t.value)}</span>
                       </p>
                       <div className="inst-bar">

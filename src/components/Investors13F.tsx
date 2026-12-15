@@ -15,6 +15,7 @@ import {
   type Change,
   type Holding,
   type Investor,
+  personName,
 } from "@/lib/investors13f";
 import { koName } from "@/lib/ko-names";
 import { OneOpen } from "./OneOpen";
@@ -37,7 +38,7 @@ export function InvestorList({ title = "유명 투자자 포트폴리오", limit
             <details className="inv-item" name="inv-pie">
               <summary className="inv-row">
                 <span className="inv-who">
-                  <b>{inv.person}</b>
+                  <b>{personName(inv)}</b>
                   <small className="muted">
                     {inv.firm}
                     {inv.period !== p && ` · ${quarter(inv.period)}`}
