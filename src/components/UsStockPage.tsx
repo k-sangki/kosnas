@@ -17,7 +17,10 @@ import {
   famousByCik,
   famousHolders,
   firmName,
+  firstFiling,
+  topic,
   holdersOf,
+  ymdKo,
   famousTotal,
   logoOf,
   pctText,
@@ -26,10 +29,7 @@ import {
   type UsStock,
 } from "@/lib/us-stocks";
 
-const ymdKo = (s: string) => {
-  const [y, m, d] = s.split("-").map(Number);
-  return `${y}년 ${m}월 ${d}일`;
-};
+
 
 function ChangePill({ change, delta }: { change: string | null; delta: number | null }) {
   if (change === "new") return <span className="chg-pill up">새로 삼</span>;
@@ -43,12 +43,14 @@ function ChangePill({ change, delta }: { change: string | null; delta: number | 
 /** 미국 개별 종목 페이지(/live/{slug}): 지금 가격·등락 + 13F로 본 보유 기관(2026-12-15 SK) */
 export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
   const h = holdersOf(s.ticker);
+  const q = quarter(HOLDERS_PERIOD);
+  const ff = firstFiling(s);
+  const ffNote = ff ? `${topic(s.ko)} ${ymdKo(s.listed!)}에 상장해 ${q} 말 13F에는 아직 없습니다. 첫 보유 신고(${ff.quarter} 말 기준)는 ${ff.open}에 공개되면 이 페이지에 바로 반영됩니다.` : null;
   // 기관 막대 눈금: 지분을 아는 종목은 10%(넘으면 그 위 5% 단위)를 끝으로(2026-12-15 SK — 1위 대비라 8%가 꽉 차 보였다)
   const maxPct = h && h.pct != null ? Math.max(...h.top.map((t) => t.pct ?? 0)) : 0;
   const pctScale = maxPct > 0 ? Math.max(10, Math.ceil(maxPct / 5) * 5) : 0;
   const famous = famousHolders(s.ticker);
   const ft = famousTotal(s.ticker);
-  const q = quarter(HOLDERS_PERIOD);
   const others = US_STOCKS.filter((o) => o.slug !== s.slug);
   const faq: [string, string][] = [
     [
@@ -58,7 +60,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             .slice(0, 5)
             .map((t) => `${firmName(t.name).ko ?? firmName(t.name).en}(${usdBig(t.value)})`)
             .join(", ")} 순입니다. 13F를 낸 기관은 모두 ${h.holders.toLocaleString()}곳입니다.`
-        : "아직 자료를 받지 못했습니다.",
+        : (ffNote ?? "아직 자료를 받지 못했습니다."),
     ],
     [
       "13F는 무엇이고 언제 나오나요?",
@@ -147,7 +149,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
               </p>
             </>
           ) : (
-            <p className="muted">유명 투자자 15명 가운데 {q} 말에 {s.ko}를 가진 사람은 없습니다.</p>
+            <p className="muted">{ffNote ?? `유명 투자자 15명 가운데 ${q} 말에 ${s.ko}를 가진 사람은 없습니다.`}</p>
           )}
         </section>
 
@@ -197,7 +199,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
               </p>
             </Fold>
           </section>
-        ) : (
+        ) : ffNote ? null : (
           <section className="card">
             <p className="muted">13F 보유 기관 자료를 아직 받지 못했습니다.</p>
           </section>

@@ -13,6 +13,9 @@ import { UsStockList, type UsStockRow } from "./UsStocks";
 import {
   US_STOCKS,
   famousTotal,
+  capShares,
+  firstFiling,
+  holdersOf,
   logoOf,
   pctText,
   periodLabel,
@@ -29,17 +32,16 @@ export function UsContent() {
       logo: logoOf(s),
       famous: f.count,
       famousPct: f.pct != null ? pctText(f.pct) : null,
+      pending: firstFiling(s)?.open ?? null,
+      capShares: capShares(s),
+      refPrice: holdersOf(s.ticker)?.price ?? null,
+      famousPctNum: f.pct,
     };
   });
   const stocks = (
     <>
       <h2 className="page-title">미국 종목 · 어떤 기관이 가지고 있을까</h2>
       <section className="card">
-        <p className="us-h-head us-h-list muted small-note">
-          <span>종목</span>
-          <span>가격 · 등락</span>
-          <span>유명 투자자 · 지분</span>
-        </p>
         <UsStockList rows={rows} />
       </section>
       <p className="muted small-note us-list-note">

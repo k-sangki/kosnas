@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { LIVE_QUOTES } from "./live-quotes";
 import { shownQuote } from "./us-stocks-api";
-import { US_STOCKS, famousHolders, firmName, holdersOf, holdersSummary, usdBig } from "./us-stocks";
+import { US_STOCKS, famousHolders, firmName, firstFiling, holdersOf, holdersSummary, topic, usdBig } from "./us-stocks";
 
 describe("미국 종목 13F 기관 보유", () => {
-  it("종목 주소가 겹치지 않고 모두 보유 자료가 있다", () => {
+  it("종목 주소가 겹치지 않고 모두 보유 자료가 있다(13F 기준일 뒤 상장 종목은 빼고)", () => {
     expect(new Set(US_STOCKS.map((s) => s.slug)).size).toBe(US_STOCKS.length);
     for (const s of US_STOCKS) {
+      if (firstFiling(s)) continue;
       const h = holdersOf(s.ticker);
       expect(h, s.ticker).not.toBeNull();
       expect(h!.top.length).toBeGreaterThan(5);
@@ -21,6 +22,14 @@ describe("미국 종목 13F 기관 보유", () => {
   });
   it("예탁증서는 회사 지분율을 내지 않는다", () => {
     for (const s of US_STOCKS.filter((x) => x.adr)) expect(holdersOf(s.ticker)!.pct).toBeNull();
+  });
+  it("13F 기준일 뒤 상장 종목은 첫 신고 시기를 알려 준다", () => {
+    expect(firstFiling({ listed: "2026-11-19" })).toEqual({ quarter: "2026년 4분기", open: "2027년 2월 중순" });
+    expect(firstFiling({ listed: "2026-06-12" })).toBeNull();
+    expect(firstFiling({})).toBeNull();
+    expect(topic("앤트로픽")).toBe("앤트로픽은");
+    expect(topic("스페이스X")).toBe("스페이스X는");
+    expect(holdersSummary(US_STOCKS.find((s) => s.ticker === "ANT")!)).toMatch(/2027년 2월 중순에 공개/);
   });
   it("기관 이름·금액 표시", () => {
     expect(firmName("VANGUARD CAPITAL MANAGEMENT LLC").ko).toBe("뱅가드");
