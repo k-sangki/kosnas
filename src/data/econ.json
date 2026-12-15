@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:56+09:00",
+ "updated": "2026-12-15T19:58+09:00",
  "rows": [
   {
    "d": "2026-12-02",
@@ -45,42 +45,6 @@
    "a": "76K",
    "f": "80K",
    "p": "67K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Continuing Jobless Claims",
-   "a": "1,730K",
-   "f": "1,720K",
-   "p": "1,686K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "08:30",
-   "c": "United States",
-   "n": "Initial Jobless Claims",
-   "a": "181K",
-   "f": "192K",
-   "p": "191K"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "10:00",
-   "c": "United States",
-   "n": "ISM Non-Manufacturing PMI",
-   "a": "55.8",
-   "f": "54.6",
-   "p": "54.5"
-  },
-  {
-   "d": "2026-12-04",
-   "t": "10:00",
-   "c": "United States",
-   "n": "ISM Non-Manufacturing Prices",
-   "a": "68.5",
-   "f": "70.8",
-   "p": "73.0"
   },
   {
    "d": "2026-12-05",
@@ -155,40 +119,67 @@
    "p": "51.5"
   },
   {
-   "d": "2026-12-12",
-   "t": "09:40",
-   "c": "United States",
-   "n": "Fed Goolsbee Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-12-12",
-   "t": "09:40",
-   "c": "United States",
-   "n": "FOMC Member Barkin Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
-  },
-  {
-   "d": "2026-12-12",
+   "d": "2026-12-10",
    "t": "14:00",
    "c": "United States",
-   "n": "Fed Governor Cook Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
+   "n": "Fed Interest Rate Decision",
+   "a": "4.25%",
+   "f": "4.25%",
+   "p": "4.00%"
   },
   {
-   "d": "2026-12-12",
-   "t": "14:00",
+   "d": "2026-12-11",
+   "t": "08:30",
    "c": "United States",
-   "n": "Fed Waller Speaks",
-   "a": "",
-   "f": "",
-   "p": ""
+   "n": "Continuing Jobless Claims",
+   "a": "1,661K",
+   "f": "1,720K",
+   "p": "1,712K"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Core CPI",
+   "a": "0.2%",
+   "f": "0.2%",
+   "p": "0.3%"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Core CPI",
+   "a": "2.9%",
+   "f": "2.9%",
+   "p": "2.6%"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "CPI",
+   "a": "-0.1%",
+   "f": "-0.1%",
+   "p": "0.4%"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "CPI",
+   "a": "3.7%",
+   "f": "3.7%",
+   "p": "3.7%"
+  },
+  {
+   "d": "2026-12-11",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Initial Jobless Claims",
+   "a": "193K",
+   "f": "192K",
+   "p": "181K"
   },
   {
    "d": "2026-12-16",
@@ -223,8 +214,8 @@
    "c": "United States",
    "n": "PPI",
    "a": "",
-   "f": "-0.1%",
-   "p": "0.3%"
+   "f": "5.9%",
+   "p": "6.5%"
   },
   {
    "d": "2026-12-16",
@@ -232,8 +223,8 @@
    "c": "United States",
    "n": "PPI",
    "a": "",
-   "f": "5.9%",
-   "p": "6.5%"
+   "f": "-0.1%",
+   "p": "0.3%"
   },
   {
    "d": "2026-12-16",
@@ -344,22 +335,49 @@
    "p": "1.25%"
   },
   {
-   "d": "2026-12-21",
-   "t": "20:00",
-   "c": "China",
-   "n": "China Loan Prime Rate 5Y",
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 1-Year Inflation Expectations",
    "a": "",
-   "f": "",
-   "p": "3.50%"
+   "f": "3.5%",
+   "p": "3.5%"
   },
   {
-   "d": "2026-12-21",
-   "t": "20:15",
-   "c": "China",
-   "n": "PBoC Loan Prime Rate",
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan 5-Year Inflation Expectations",
+   "a": "",
+   "f": "3.2%",
+   "p": "3.2%"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Expectations",
+   "a": "",
+   "f": "58.8",
+   "p": "58.8"
+  },
+  {
+   "d": "2026-12-19",
+   "t": "10:00",
+   "c": "United States",
+   "n": "Michigan Consumer Sentiment",
+   "a": "",
+   "f": "55.7",
+   "p": "55.7"
+  },
+  {
+   "d": "2026-12-23",
+   "t": "10:00",
+   "c": "United States",
+   "n": "CB Consumer Confidence",
    "a": "",
    "f": "",
-   "p": "3.00%"
+   "p": "103.3"
   },
   {
    "d": "2026-12-24",
@@ -405,6 +423,24 @@
    "a": "",
    "f": "",
    "p": "0.3%"
+  },
+  {
+   "d": "2026-12-25",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Continuing Jobless Claims",
+   "a": "",
+   "f": "",
+   "p": ""
+  },
+  {
+   "d": "2026-12-25",
+   "t": "08:30",
+   "c": "United States",
+   "n": "Initial Jobless Claims",
+   "a": "",
+   "f": "",
+   "p": ""
   },
   {
    "d": "2027-01-28",
