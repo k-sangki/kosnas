@@ -4021,7 +4021,7 @@ button.ft-row {
   padding: 6px 0 2px;
   border: 0;
   background: none;
-  color: var(--line-2);
+  color: var(--ink);
   font: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -4032,8 +4032,10 @@ button.ft-row {
   width: 24px;
   height: 24px;
 }
+/* 고르지 않은 탭은 글자색(어두운 화면에서 흰색), 고른 탭은 머리줄 '시장'과 같은 초록(2026-12-15 SK) */
 .tabbar button[aria-selected="true"] {
-  color: var(--ink);
+  color: var(--mint-ink);
+  font-weight: 800;
 }
 .tabbar button:active {
   transform: scale(0.94);
