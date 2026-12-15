@@ -259,7 +259,10 @@ const LOGOS: Record<string, string> = {
   "P-MU": "micron-technology",
   "P-TSM": "taiwan-semiconductor",
   "P-DXY": "indices/u-s-dollar-index",
-  HYUNDAI: "hyundai",
+  // 한국 종목은 공식 로고(위키미디어 벡터)로 만든 원형 아이콘 파일(2026-12-15 SK: 미국 종목 로고와 같은 모양으로)
+  SMSN: "/logos/kr/SMSN.png",
+  SKHX: "/logos/kr/SKHX.png",
+  HYUNDAI: "/logos/kr/HYUNDAI.png",
   "P-AAPL": "apple",
   "P-MSFT": "microsoft",
   "P-GOOGL": "alphabet",
@@ -272,37 +275,8 @@ const LOGOS: Record<string, string> = {
   US10Y: "country/US",
 };
 
-/**
- * 원에 그대로 넣으면 맞지 않는 공식 로고(가로로 긴 그림)는 원 안의 자리·크기를 정해 넣는다(2026-12-08 SK: "공식 로고를 그대로").
- * 위키미디어 공용 파일. x·y·w는 20×20 원 안 좌표, ratio = 그림 세로 ÷ 가로
- */
-const FITTED: Record<string, { src: string; bg: string; x: number; y: number; w: number; ratio: number }> = {
-  SMSN: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg?width=200", bg: "#1428a0", x: -1, y: 6.3, w: 22, ratio: 84 / 250 },
-  SKHX: { src: "https://commons.wikimedia.org/wiki/Special:FilePath/SK_logo.svg?width=200", bg: "#fff", x: 3, y: 4.5, w: 14, ratio: 196 / 250 },
-};
-function Fitted({ id, onBad }: { id: string; onBad: () => void }) {
-  const f = FITTED[id];
-  return (
-    <svg className="tile-icon tile-logo" viewBox="0 0 20 20" aria-hidden>
-      <clipPath id={`fit-${id}`}>
-        <circle cx="10" cy="10" r="10" />
-      </clipPath>
-      <circle cx="10" cy="10" r="10" fill={f.bg} />
-      <g clipPath={`url(#fit-${id})`}>
-        <image href={f.src} x={f.x} y={f.y} width={f.w} height={f.w * f.ratio} onError={onBad} />
-      </g>
-    </svg>
-  );
-}
 function Icon({ id }: { id: string }) {
   const [bad, setBad] = useState(false);
-  if (FITTED[id] && !bad)
-    return (
-      <>
-        <Fitted id={id} onBad={() => setBad(true)} />
-        <span className="cap-icon">{ICONS[id]?.()}</span>
-      </>
-    );
   const slug = LOGOS[id];
   if (!slug || bad) return ICONS[id]?.() ?? null;
   // 서버에서 그린 이미지는 화면이 살아나기 전에 실패할 수 있어, 붙을 때 한 번 더 본다
@@ -313,7 +287,7 @@ function Icon({ id }: { id: string }) {
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={check} className="tile-icon tile-logo" src={slug.startsWith("https://") ? slug : `${LOGO}${slug}.svg`} alt="" onError={() => setBad(true)} />
+      <img ref={check} className="tile-icon tile-logo" src={/^(https:\/\/|\/)/.test(slug) ? slug : `${LOGO}${slug}.svg`} alt="" onError={() => setBad(true)} />
       <span className="cap-icon">{ICONS[id]?.()}</span>
     </>
   );
