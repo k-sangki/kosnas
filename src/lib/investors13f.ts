@@ -260,29 +260,32 @@ function hexRgb(hex: string): [number, number, number] {
   const n = parseInt(hex.replace("#", ""), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
-function luminance([r, g, b]: [number, number, number]): number {
-  const f = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+function rgbHsl([r, g, b]: [number, number, number]): [number, number, number] {
+  const R = r / 255, G = g / 255, B = b / 255;
+  const M = Math.max(R, G, B), m = Math.min(R, G, B), l = (M + m) / 2;
+  if (M === m) return [0, 0, l];
+  const d = M - m;
+  const s = l > 0.5 ? d / (2 - M - m) : d / (M + m);
+  const h = M === R ? (G - B) / d + (G < B ? 6 : 0) : M === G ? (B - R) / d + 2 : (R - G) / d + 4;
+  return [h * 60, s, l];
 }
-function mix(a: [number, number, number], b: [number, number, number], t: number): string {
-  const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+function hslRgb(h: number, s: number, l: number): [number, number, number] {
+  const k = (n: number) => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+  return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
 }
 
 /**
- * 이름 타원 색: 바탕색과 대비가 큰 쪽으로 글자색(흰/검정)을 고르고, 타원 가운데를
- * 글자 반대쪽으로 물들여(흰 글씨면 어둡게, 검정 글씨면 밝게) 어떤 색이든 읽히게 한다(2026-12-16 SK).
+ * 이름 타원 색: 그 사람 색을 옅게 깐 배경 + 같은 색 글씨(토스 꼬리표처럼, 2026-12-16 SK 시안 B).
+ * 글씨는 밝은 화면에서 진하게(36%), 어두운 화면에서 밝게(72%) — CSS .fam-pill이 테마에 맞춰 고른다.
  */
-export function pillStyle(color: string): { background: string; color: string } {
-  const rgb = hexRgb(color);
-  const L = luminance(rgb);
-  const dark = (L + 0.05) / 0.05 > 1.05 / (L + 0.05); // 검정 글씨가 더 잘 보임
-  const center = dark ? mix(rgb, [255, 255, 255], 0.55) : mix(rgb, [0, 0, 0], 0.45);
-  return {
-    background: `radial-gradient(ellipse at center, ${center} 0%, ${center} 35%, ${color} 100%)`,
-    color: dark ? "#111" : "#fff",
+export function pillStyle(color: string): Record<string, string> {
+  const [h, s0] = rgbHsl(hexRgb(color));
+  const s = Math.min(s0, 0.85);
+  const css = (l: number) => {
+    const [r, g, b] = hslRgb(h, s, l);
+    return `rgb(${r}, ${g}, ${b})`;
   };
+  return { "--pc": color, "--pc-ink": css(0.36), "--pc-ink-d": css(0.72) };
 }

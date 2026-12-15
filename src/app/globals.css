@@ -6075,7 +6075,7 @@ body:has(.tabbar) .toast {
   gap: 8px;
 }
 
-/* 유명 투자자 이름 = 고유 색 타원 + 흰 글자(색 점 대신, 2026-12-16 SK) */
+/* 유명 투자자 이름 = 고유 색을 옅게 깐 타원 + 같은 색 글자(색 점 대신, 2026-12-16 SK 시안 B) */
 .fam-pill {
   display: inline-block;
   align-self: flex-start;
@@ -6087,6 +6087,14 @@ body:has(.tabbar) .toast {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.fam-pill.fam-pill {
+  background: color-mix(in srgb, var(--pc) 14%, transparent);
+  color: var(--pc-ink);
+}
+:root[data-theme="dark"] .fam-pill.fam-pill {
+  background: color-mix(in srgb, var(--pc) 20%, transparent);
+  color: var(--pc-ink-d);
 }
 a.fam-pill:hover {
   filter: brightness(1.1);
