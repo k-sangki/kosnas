@@ -33,7 +33,8 @@ export function UsHoldersPromo({ items }: { items: PromoItem[] }) {
   if (!items.length) return null;
   const it = items[k % items.length];
   return (
-    <section className="card us-promo">
+    // 캡처 공유에는 넣지 않는다(2026-12-16 SK)
+    <section className="card us-promo no-capture">
       <p className="us-promo-head muted">
         미국 종목, 유명 투자자 누가 가지고 있을까
       </p>
