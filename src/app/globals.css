@@ -5932,3 +5932,66 @@ body:has(.tabbar) .toast {
   padding: 2px 7px;
   font-size: 12px;
 }
+/* 첫 화면: 미장 종목 기관 보유로 이끄는 카드(2026-12-15 SK) */
+.us-promo {
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+.us-promo-head {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.us-promo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--rain-soft);
+  color: var(--ink);
+  text-decoration: none;
+  animation: us-promo-in 0.35s ease;
+}
+.us-promo-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.us-promo-name b {
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.us-promo-name small {
+  font-size: 12px;
+}
+.us-promo-text {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.us-promo-n {
+  color: var(--rain);
+}
+.us-promo-all {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+}
+@keyframes us-promo-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .us-promo-row {
+    animation: none;
+  }
+}
