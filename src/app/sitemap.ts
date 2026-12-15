@@ -1,6 +1,7 @@
 import { archive } from "@/lib/brief-archive";
 import { krUpdated } from "@/lib/schedule";
 import { LIVE_QUOTES } from "@/lib/live-quotes";
+import { HOLDERS_UPDATED, US_STOCKS, findUsStock } from "@/lib/us-stocks";
 import { INVESTORS } from "@/lib/investors13f";
 import type { MetadataRoute } from "next";
 import {
@@ -31,7 +32,7 @@ const PAGE_DATES = {
   nightStock: "2026-12-14",
   live: "2026-12-14",
   weekendOil: "2026-12-14",
-  us: "2026-12-14",
+  us: "2026-12-15",
 } as const;
 
 const KST = 9 * 3600_000;
@@ -71,10 +72,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       }),
     ),
-    ...LIVE_QUOTES.map((q) =>
+    ...LIVE_QUOTES.filter((q) => !findUsStock(q.slug)).map((q) =>
       at(`/live/${q.slug}`, {
         lastModified: page("live"),
         changeFrequency: "hourly",
+        priority: 0.8,
+      }),
+    ),
+    // 미국 개별 종목: 13F 보유 기관 자료를 새로 만든 날
+    ...US_STOCKS.map((s) =>
+      at(`/live/${s.slug}`, {
+        lastModified: day(HOLDERS_UPDATED.slice(0, 10)),
+        changeFrequency: "daily",
         priority: 0.8,
       }),
     ),

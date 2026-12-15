@@ -9,8 +9,10 @@ import { UsBoard } from "./UsBoard";
 import { UsSectors } from "./UsSectors";
 import { US_ENABLED } from "@/lib/sectors";
 import { BottomTabs } from "./BottomTabs";
+import { UsStockList, type UsStockRow } from "./UsStocks";
+import { US_STOCKS, famousHolders, holdersOf, periodLabel } from "@/lib/us-stocks";
 
-/** 미장 본문(/us). 하단탭으로 실시간·섹터·유명 투자자를 나눈다 */
+/** 미장 본문(/us). 하단탭으로 실시간·종목(13F 기관 보유)·섹터·유명 투자자를 나눈다 */
 export function UsContent() {
   const live = (
     <>
@@ -65,6 +67,27 @@ export function UsContent() {
       </section>
     </>
   );
+  const rows: UsStockRow[] = US_STOCKS.map((s) => {
+    const h = holdersOf(s.ticker);
+    return { ticker: s.ticker, slug: s.slug, ko: s.ko, holders: h?.holders ?? null, pct: h?.pct ?? null, famous: famousHolders(s.ticker).length };
+  });
+  const stocks = (
+    <>
+      <h2 className="page-title">미국 종목 · 어떤 기관이 가지고 있을까</h2>
+      <p className="lead">
+        종목을 누르면 {periodLabel()} 말 13F 기준으로 그 주식을 가장 많이 가진 기관 20곳과 유명 투자자의 보유 금액·회사 지분·비중을 보여 줍니다. 가격은 30초마다
+        갱신되는 실시간 참고 시세이고 등락은 전일 미국 마감 대비입니다.
+      </p>
+      <section className="card">
+        <p className="us-h-head us-h-list muted small-note">
+          <span>종목</span>
+          <span>가격 · 등락</span>
+          <span>기관 보유</span>
+        </p>
+        <UsStockList rows={rows} />
+      </section>
+    </>
+  );
   const sector = US_ENABLED ? <MarketContent market="us" /> : <UsSectors />;
   const investors = (
     <>
@@ -88,6 +111,7 @@ export function UsContent() {
       label="미장 화면"
       tabs={[
         { id: "live", name: "실시간", icon: "live", panel: live },
+        { id: "stocks", name: "종목", icon: "list", panel: stocks },
         { id: "sector", name: "섹터", icon: "grid", panel: sector },
         { id: "investors", name: "유명 투자자", icon: "pie", panel: investors },
       ]}

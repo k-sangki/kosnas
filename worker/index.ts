@@ -16,6 +16,7 @@ import type { NightData } from "../src/lib/night";
 import { nightImage, pollImage } from "../src/lib/og-image";
 import type { PollState } from "../src/lib/poll";
 import { usGET } from "../src/lib/us-api";
+import { usStocksGET } from "../src/lib/us-stocks-api";
 import { econGET } from "../src/lib/econ-api";
 import { snapFor, snapNeeds } from "../src/lib/snapshot";
 import type { UsData } from "../src/lib/us";
@@ -263,6 +264,7 @@ const worker = {
     if (url.pathname === "/og/night.png") return ogImage(req, env, "night");
     if (url.pathname === "/og/poll.png") return ogImage(req, env, "poll");
     if (url.pathname === "/api/us") return usGET(req);
+    if (url.pathname === "/api/us-stocks") return usStocksGET(req);
     if (url.pathname === "/api/econ") return econGET(req);
     if (url.pathname === "/api/night-record") return recordGET(req, env);
     if (url.pathname === "/api/chat") {
