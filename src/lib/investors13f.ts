@@ -255,3 +255,34 @@ export function personColor(id: string): string {
   const k = INVESTORS.findIndex((v) => v.id === id);
   return PERSON_COLORS[(k < 0 ? 0 : k) % PERSON_COLORS.length];
 }
+
+function hexRgb(hex: string): [number, number, number] {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function luminance([r, g, b]: [number, number, number]): number {
+  const f = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function mix(a: [number, number, number], b: [number, number, number], t: number): string {
+  const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
+/**
+ * 이름 타원 색: 바탕색과 대비가 큰 쪽으로 글자색(흰/검정)을 고르고, 타원 가운데를
+ * 글자 반대쪽으로 물들여(흰 글씨면 어둡게, 검정 글씨면 밝게) 어떤 색이든 읽히게 한다(2026-12-16 SK).
+ */
+export function pillStyle(color: string): { background: string; color: string } {
+  const rgb = hexRgb(color);
+  const L = luminance(rgb);
+  const dark = (L + 0.05) / 0.05 > 1.05 / (L + 0.05); // 검정 글씨가 더 잘 보임
+  const center = dark ? mix(rgb, [255, 255, 255], 0.55) : mix(rgb, [0, 0, 0], 0.45);
+  return {
+    background: `radial-gradient(ellipse at center, ${center} 0%, ${center} 35%, ${color} 100%)`,
+    color: dark ? "#111" : "#fff",
+  };
+}

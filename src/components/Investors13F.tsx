@@ -17,6 +17,7 @@ import {
   type Holding,
   type Investor,
   personColor,
+  pillStyle,
   personName,
 } from "@/lib/investors13f";
 import { koName } from "@/lib/ko-names";
@@ -47,7 +48,7 @@ export function InvestorList({
               <summary className="inv-row">
                 {/* 이름 아래 상위 종목·비중은 뺐고, 이름을 고유 색 타원(흰 글자)으로(2026-12-16 SK) */}
                 <span className="inv-who">
-                  <b className="fam-pill" style={{ background: personColor(inv.id) }}>
+                  <b className="fam-pill" style={pillStyle(personColor(inv.id))}>
                     {personName(inv)}
                   </b>
                   <small className="muted">
@@ -100,7 +101,7 @@ function PelosiRow() {
     <li>
       <Link href="/investors/pelosi" className="inv-row inv-row-link">
         <span className="inv-who">
-          <b className="fam-pill" style={{ background: PELOSI_COLOR }}>
+          <b className="fam-pill" style={pillStyle(PELOSI_COLOR)}>
             {PELOSI_NAME}
           </b>
           <small className="muted">민주당 하원의원</small>
