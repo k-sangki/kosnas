@@ -7,7 +7,10 @@ import { INVESTORS, quarter, sharePct, type Investor } from "./investors13f";
  * 13F를 거꾸로 찾아 종목마다 어떤 기관이 얼마나 가졌는지 보여 준다(collector/us_holders.py, 2026-12-15 SK).
  * 시세는 차트 없이 지금 가격·등락률만(/api/us-stocks).
  */
-export type UsStock = { ticker: string; slug: string; ko: string; full: string; adr?: boolean };
+export type UsStock = { ticker: string; slug: string; ko: string; full: string; adr?: boolean; logo?: boolean };
+
+/** 회사 로고(public/logos, nvstly/icons에서 받아 배경을 입힘). 없으면 null — 첫 글자 동그라미로 */
+export const logoOf = (s: Pick<UsStock, "ticker" | "logo">) => (s.logo === false ? null : `/logos/${s.ticker}.png`);
 
 export type Holder = {
   cik: number;
@@ -53,9 +56,12 @@ export type FamousHolder = {
   change: "new" | "add" | "reduce" | "same" | null;
   /** 전 분기 대비 주식 수 변화(%) */
   delta: number | null;
+  /** 회사 상장주식수 대비(%) — 예탁증서·여러 클래스 회사는 null */
+  pct: number | null;
 };
 export function famousHolders(ticker: string): FamousHolder[] {
   const out: FamousHolder[] = [];
+  const so = holdersOf(ticker)?.shares_out ?? null;
   for (const inv of INVESTORS) {
     const hs = inv.holdings.filter((h) => h.ticker === ticker && !h.put_call && !h.prn);
     if (!hs.length) continue;
@@ -67,9 +73,28 @@ export function famousHolders(ticker: string): FamousHolder[] {
       weight: hs.reduce((s, x) => s + (x.weight ?? 0), 0),
       change: h.change ?? null,
       delta: sharePct(h),
+      pct: null,
     });
+    const f = out[out.length - 1];
+    f.pct = so ? (f.shares / so) * 100 : null;
   }
   return out.sort((a, b) => b.weight - a.weight);
+}
+
+/** 유명 투자자 합계: 몇 명이 얼마어치, 회사 지분 몇 % */
+export function famousTotal(ticker: string) {
+  const f = famousHolders(ticker);
+  const so = holdersOf(ticker)?.shares_out ?? null;
+  const shares = f.reduce((s, x) => s + x.shares, 0);
+  return { count: f.length, value: f.reduce((s, x) => s + x.value, 0), pct: so && f.length ? (shares / so) * 100 : null };
+}
+
+/** 지분율 표시: 작은 값도 0으로 보이지 않게 */
+export function pctText(v: number): string {
+  if (v >= 10) return `${v.toFixed(1)}%`;
+  if (v >= 0.01) return `${v.toFixed(2)}%`;
+  if (v >= 0.001) return `${v.toFixed(3)}%`;
+  return "0.001% 미만";
 }
 
 /** CIK → 유명 투자자(기관 목록에서 표시) */
@@ -115,6 +140,8 @@ const KO_FIRMS: [RegExp, string][] = [
   [/^baillie gifford/i, "베일리 기퍼드"],
   [/^berkshire hathaway/i, "버크셔 해서웨이"],
   [/^ark investment/i, "ARK 인베스트"],
+  [/^pnc financial/i, "PNC 파이낸셜"],
+  [/^lilly endowment/i, "릴리 재단"],
 ];
 export function firmName(name: string): { ko: string | null; en: string } {
   const en = name.replace(/\s*\/[A-Z]{2}\/?\s*$/, "").trim();

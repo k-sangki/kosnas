@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { announce, clearStamp } from "@/lib/live-stamp";
 import { hhmm } from "@/lib/night";
 import { shownQuote, type UsStocksData } from "@/lib/us-stocks-api";
+import { StockLogo } from "./StockLogo";
 
 const tone = (v: number) => (v > 0 ? "up" : v < 0 ? "down" : "");
 const sign = (v: number) => (v > 0 ? "+" : "");
@@ -87,9 +88,19 @@ export function UsStockQuote({ ticker }: { ticker: string }) {
   );
 }
 
-export type UsStockRow = { ticker: string; slug: string; ko: string; holders: number | null; pct: number | null; famous: number };
+export type UsStockRow = {
+  ticker: string;
+  slug: string;
+  ko: string;
+  logo: string | null;
+  /** 유명 투자자 몇 명이 가졌나 */
+  famous: number;
+  /** 그들의 합계 평가액 표시('15.7억 달러')와 회사 지분 표시 */
+  famousValue: string | null;
+  famousPct: string | null;
+};
 
-/** 미장 '종목' 탭: 종목 · 가격(등락) · 기관 보유 현황을 한 줄씩. 누르면 종목 페이지 */
+/** 미장 '종목' 탭: 로고·종목 · 가격(등락) · 유명 투자자 보유를 한 줄씩. 누르면 종목 페이지 */
 export function UsStockList({ rows }: { rows: UsStockRow[] }) {
   const { d, err } = useUsStocks();
   return (
@@ -100,6 +111,7 @@ export function UsStockList({ rows }: { rows: UsStockRow[] }) {
           return (
             <li key={r.ticker}>
               <Link href={`/live/${r.slug}`}>
+                <StockLogo src={r.logo} name={r.ko} size={32} />
                 <span className="us-s-name">
                   <b>{r.ko}</b>
                   <small className="muted">{r.ticker}</small>
@@ -120,12 +132,17 @@ export function UsStockList({ rows }: { rows: UsStockRow[] }) {
                   )}
                 </span>
                 <span className="us-s-inst">
-                  <b>{r.holders != null ? `기관 ${r.holders.toLocaleString()}곳` : "-"}</b>
-                  <small className="muted">
-                    {r.pct != null ? `지분 ${r.pct.toFixed(0)}%` : ""}
-                    {r.pct != null && r.famous ? " · " : ""}
-                    {r.famous ? `유명 ${r.famous}명` : ""}
-                  </small>
+                  {r.famous ? (
+                    <>
+                      <b>{r.famousValue}</b>
+                      <small className="muted">
+                        <span className="fam-count">{r.famous}명</span>
+                        {r.famousPct ? ` 지분 ${r.famousPct}` : ""}
+                      </small>
+                    </>
+                  ) : (
+                    <small className="muted">유명 투자자 없음</small>
+                  )}
                 </span>
               </Link>
             </li>
