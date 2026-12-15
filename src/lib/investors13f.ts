@@ -237,3 +237,21 @@ export function quarterChanges(inv: Investor) {
     .sort((a, b) => a.amount - b.amount);
   return { added: rows("new"), up: rows("add"), down: rows("reduce"), sold };
 }
+
+/** 세상을 떠난 투자자(화면 이름 앞에 '故'). 검색 제목·설명은 사람들이 찾는 이름 그대로 둔다(2026-12-15 SK) */
+export const DECEASED: Record<string, string> = {
+  buffett: "워런 버핏은 2026년 12월 96세로 별세했습니다. 13F는 버크셔 해서웨이 이름으로 계속 신고됩니다.",
+};
+export function personName(inv: { id: string; person: string }): string {
+  return DECEASED[inv.id] ? `故 ${inv.person}` : inv.person;
+}
+
+/** 투자자마다 고정 색(종목 페이지 이름 앞 점, 2026-12-15 SK) */
+const PERSON_COLORS = [
+  "#3b7bff", "#ff6b4a", "#13a37a", "#f5a524", "#8b5cf6", "#ec4899", "#0ea5e9", "#84cc16",
+  "#f97316", "#14b8a6", "#a855f7", "#ef4444", "#eab308", "#22c55e", "#6366f1", "#06b6d4",
+];
+export function personColor(id: string): string {
+  const k = INVESTORS.findIndex((v) => v.id === id);
+  return PERSON_COLORS[(k < 0 ? 0 : k) % PERSON_COLORS.length];
+}

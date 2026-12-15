@@ -18,6 +18,8 @@ import {
   topConcentration,
   topText,
   usd,
+  DECEASED,
+  personName,
 } from "@/lib/investors13f";
 import { koName } from "@/lib/ko-names";
 import { PieChart } from "@/components/PieChart";
@@ -78,7 +80,8 @@ export default async function InvestorPage({ params }: PageProps<"/investors/[id
         <p className="muted">
           <Link href="/investors">← 유명 투자자 포트폴리오</Link>
         </p>
-        <h1 className="page-title">{inv.person} 포트폴리오</h1>
+        <h1 className="page-title">{personName(inv)} 포트폴리오</h1>
+        {DECEASED[inv.id] && <p className="muted small-note">{DECEASED[inv.id]}</p>}
         <p className="lead">
           {inv.person}({inv.firm})의 {quarter(inv.period)} 말 미국 주식 포트폴리오입니다. 보유 종목은 {inv.count}개이고, 비중 상위는{" "}
           {`${topText(inv, 5)}입니다.`}
