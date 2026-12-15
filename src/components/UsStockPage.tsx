@@ -7,7 +7,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { UsStockQuote } from "@/components/UsStocks";
 import { StockLogo } from "@/components/StockLogo";
 import { AD_SLOTS } from "@/lib/ad-slots";
-import { personColor, personName, quarter } from "@/lib/investors13f";
+import { INVESTORS, personColor, personName, quarter } from "@/lib/investors13f";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { breadcrumbLd } from "@/lib/seo";
 import {
@@ -107,7 +107,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
               <div className="fam-chips">
                 <span>
                   <b>{famous.length}명</b>
-                  <small>15명 중</small>
+                  <small>{INVESTORS.length}명 중</small>
                 </span>
                 <span>
                   <b>{ft.pct != null ? pctText(ft.pct) : "-"}</b>
@@ -149,7 +149,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
               </p>
             </>
           ) : (
-            <p className="muted">{ffNote ?? `유명 투자자 15명 가운데 ${q} 말에 ${s.ko}를 가진 사람은 없습니다.`}</p>
+            <p className="muted">{ffNote ?? `유명 투자자 ${INVESTORS.length}명 가운데 ${q} 말에 ${s.ko}를 가진 사람은 없습니다.`}</p>
           )}
         </section>
 
