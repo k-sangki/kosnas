@@ -7,6 +7,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { UsStockQuote } from "@/components/UsStocks";
 import { StockLogo } from "@/components/StockLogo";
 import { AD_SLOTS } from "@/lib/ad-slots";
+import { PELOSI_COLOR, PELOSI_NAME, TRADE_KO, asOfText, pelosiFor, rangeText } from "@/lib/pelosi";
 import { INVESTORS, personColor, personName, quarter } from "@/lib/investors13f";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { breadcrumbLd } from "@/lib/seo";
@@ -50,6 +51,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
   const maxPct = h && h.pct != null ? Math.max(...h.top.map((t) => t.pct ?? 0)) : 0;
   const pctScale = maxPct > 0 ? Math.max(10, Math.ceil(maxPct / 5) * 5) : 0;
   const famous = famousHolders(s.ticker);
+  const pel = pelosiFor(s.ticker);
   const ft = famousTotal(s.ticker);
   const others = US_STOCKS.filter((o) => o.slug !== s.slug);
   const faq: [string, string][] = [
@@ -150,6 +152,38 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             </>
           ) : (
             <p className="muted">{ffNote ?? `유명 투자자 ${INVESTORS.length}명 가운데 ${q} 말에 ${s.ko}를 가진 사람은 없습니다.`}</p>
+          )}
+          {pel && (
+            <div className="pel-stock">
+              <div className="fam-top">
+                <span className="fam-who">
+                  <span className="fam-name">
+                    <i className="fam-dot" style={{ background: PELOSI_COLOR }} aria-hidden />
+                    <Link href="/investors/pelosi">{PELOSI_NAME}</Link>
+                  </span>
+                  <small className="muted">의원 재산·거래 신고(13F 아님)</small>
+                </span>
+              </div>
+              <p className="fam-meta">
+                {pel.holding ? (
+                  <b>
+                    {asOfText()} 보유 {rangeText(pel.holding.low, pel.holding.high)}
+                    {pel.holding.hasOption ? (pel.holding.hasStock ? " (콜옵션 포함)" : " (콜옵션)") : ""}
+                  </b>
+                ) : (
+                  <span className="muted">{asOfText()} 보유 신고 없음</span>
+                )}
+              </p>
+              {pel.trades.slice(0, 3).map((t, k) => (
+                <p key={k} className="fam-meta">
+                  <span className={`inv-pill ${t.type === "buy" ? "up" : t.type === "exchange" ? "" : "down"}`}>{TRADE_KO[t.type]}</span>
+                  <span className="muted">
+                    {t.date.replaceAll("-", ".")} · {t.kind === "option" ? "콜옵션 · " : ""}
+                    {rangeText(t.low, t.high)}
+                  </span>
+                </p>
+              ))}
+            </div>
           )}
         </section>
 

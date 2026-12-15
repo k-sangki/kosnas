@@ -3,6 +3,7 @@ import { krUpdated } from "@/lib/schedule";
 import { LIVE_QUOTES } from "@/lib/live-quotes";
 import { HOLDERS_UPDATED, US_STOCKS, findUsStock } from "@/lib/us-stocks";
 import { INVESTORS } from "@/lib/investors13f";
+import { PELOSI } from "@/lib/pelosi";
 import type { MetadataRoute } from "next";
 import {
   MARKETS,
@@ -167,6 +168,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.5,
       }),
     ),
+    // 펠로시: 가장 최근 거래 신고일(없으면 연간 신고일)
+    at("/investors/pelosi", {
+      lastModified: day([PELOSI.annual.filed, ...PELOSI.trades.map((t) => t.filed)].sort().pop()!),
+      changeFrequency: "weekly",
+      priority: 0.5,
+    }),
     at("/guide", { lastModified: day(guideDay), changeFrequency: "monthly", priority: 0.6 }),
     ...GUIDES.map((g) =>
       at(`/guide/${g.slug}`, {
