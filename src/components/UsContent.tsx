@@ -34,12 +34,6 @@ export function UsContent() {
   const stocks = (
     <>
       <h2 className="page-title">미국 종목 · 어떤 기관이 가지고 있을까</h2>
-      <p className="lead">
-        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한
-        보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 가졌고, 합치면
-        회사 지분의 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진
-        기관 20곳이 나옵니다.
-      </p>
       <section className="card">
         <p className="us-h-head us-h-list muted small-note">
           <span>종목</span>
@@ -48,6 +42,12 @@ export function UsContent() {
         </p>
         <UsStockList rows={rows} />
       </section>
+      <p className="muted small-note us-list-note">
+        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한
+        보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 가졌고, 합치면
+        회사 지분의 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진
+        기관 20곳이 나옵니다.
+      </p>
       <section className="card seo-text">
         <Fold title="위 실시간 차트는 어떻게 보나요">
           <p>
