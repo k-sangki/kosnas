@@ -5,6 +5,7 @@ import { Fold } from "@/components/Fold";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { UsStockQuote } from "@/components/UsStocks";
+import { StockLogo } from "@/components/StockLogo";
 import { AD_SLOTS } from "@/lib/ad-slots";
 import { quarter } from "@/lib/investors13f";
 import type { LiveQuote } from "@/lib/live-quotes";
@@ -17,7 +18,9 @@ import {
   famousHolders,
   firmName,
   holdersOf,
-  holdersSummary,
+  famousTotal,
+  logoOf,
+  pctText,
   sharesText,
   usdBig,
   type UsStock,
@@ -28,18 +31,21 @@ const ymdKo = (s: string) => {
   return `${y}년 ${m}월 ${d}일`;
 };
 
-function Delta({ change, delta }: { change: string | null; delta: number | null }) {
-  if (change === "new") return <span className="qtag t-lead">신규</span>;
-  if (change === "add" && delta != null) return <span className="qtag t-lead">+{delta >= 100 ? Math.round(delta) : delta.toFixed(1)}%</span>;
-  if (change === "reduce" && delta != null) return <span className="qtag t-lag">{delta.toFixed(1)}%</span>;
-  if (change === "same") return <span className="qtag muted">유지</span>;
+function ChangePill({ change, delta }: { change: string | null; delta: number | null }) {
+  if (change === "new") return <span className="chg-pill up">새로 삼</span>;
+  if (change === "add" && delta != null) return <span className="chg-pill up">지난 분기보다 {delta >= 100 ? Math.round(delta) : delta.toFixed(0)}% 늘림</span>;
+  if (change === "reduce" && delta != null) return <span className="chg-pill down">지난 분기보다 {Math.abs(delta).toFixed(0)}% 줄임</span>;
+  if (change === "same") return <span className="chg-pill">지난 분기와 같음</span>;
   return null;
 }
+
+const AVATAR = ["#3b7bff", "#ff6b4a", "#13a37a", "#f5a524", "#8b5cf6", "#ec4899", "#0ea5e9", "#64748b"];
 
 /** 미국 개별 종목 페이지(/live/{slug}): 지금 가격·등락 + 13F로 본 보유 기관(2026-12-15 SK) */
 export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
   const h = holdersOf(s.ticker);
   const famous = famousHolders(s.ticker);
+  const ft = famousTotal(s.ticker);
   const q = quarter(HOLDERS_PERIOD);
   const others = US_STOCKS.filter((o) => o.slug !== s.slug);
   const faq: [string, string][] = [
@@ -78,94 +84,106 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
           ← 미장 종목
         </Link>
         <section className="card night">
-          <h1 className="night-title">
-            {s.full}({s.ticker}) 주가 · 기관 보유
-          </h1>
+          <div className="us-hero">
+            <StockLogo src={logoOf(s)} name={s.ko} size={44} />
+            <h1 className="night-title">
+              {s.full} <span className="muted">{s.ticker}</span>
+              <small>주가 · 기관 보유</small>
+            </h1>
+          </div>
           <UsStockQuote ticker={s.ticker} />
         </section>
-        <p className="lead">{holdersSummary(s)}</p>
 
-        {famous.length > 0 && (
-          <section className="card">
-            <h2 className="card-title">
-              유명 투자자 중 보유 <span className="muted">{q} 말 · 포트폴리오 안 비중</span>
-            </h2>
-            <ul className="inv-holdings">
-              {famous.map((f) => (
-                <li key={f.inv.id}>
-                  <span className="rank-no">·</span>
-                  <span className="inv-h-name">
-                    <b>
-                      <Link href={`/investors/${f.inv.id}`}>{f.inv.person}</Link>
-                    </b>
-                    <small className="muted">
-                      {f.inv.firm} · {sharesText(f.shares)} · {usdBig(f.value)}
-                    </small>
-                  </span>
-                  <span className="inv-chg">
-                    <Delta change={f.change} delta={f.delta} />
-                  </span>
-                  <span className="num">{f.weight.toFixed(1)}%</span>
-                </li>
-              ))}
-            </ul>
-            <p className="muted small-note">오른쪽 %는 그 투자자의 13F 신고 총액 가운데 {s.ko}가 차지하는 비중이고, 꼬리표는 전 분기 대비 주식 수 변화입니다.</p>
-          </section>
-        )}
+        <section className="card">
+          <h2 className="card-title">
+            유명 투자자 중 {s.ko}를 가진 사람 <span className="muted">{q} 말 13F</span>
+          </h2>
+          {famous.length ? (
+            <>
+              <div className="fam-chips">
+                <span>
+                  <b>{famous.length}명</b>
+                  <small>15명 중</small>
+                </span>
+                <span>
+                  <b>{usdBig(ft.value)}</b>
+                  <small>합계 평가액</small>
+                </span>
+                <span>
+                  <b>{ft.pct != null ? pctText(ft.pct) : "-"}</b>
+                  <small>회사 지분 합계</small>
+                </span>
+              </div>
+              <ul className="fam-list">
+                {famous.map((f, k) => (
+                  <li key={f.inv.id}>
+                    <div className="fam-top">
+                      <span className="fam-avatar" style={{ background: AVATAR[k % AVATAR.length] }} aria-hidden>
+                        {f.inv.person.slice(0, 1)}
+                      </span>
+                      <span className="fam-who">
+                        <Link href={`/investors/${f.inv.id}`}>{f.inv.person}</Link>
+                        <small className="muted">{f.inv.firm}</small>
+                      </span>
+                      <ChangePill change={f.change} delta={f.delta} />
+                    </div>
+                    <div className="fam-bar" title={`포트폴리오의 ${f.weight.toFixed(1)}%`}>
+                      <i style={{ width: `${Math.max(1, Math.min(100, f.weight))}%` }} />
+                    </div>
+                    <p className="fam-meta">
+                      <b>포트폴리오의 {f.weight.toFixed(1)}%</b>
+                      <span className="muted">
+                        {sharesText(f.shares)} · {usdBig(f.value)}
+                        {f.pct != null ? ` · 회사 지분 ${pctText(f.pct)}` : ""}
+                      </span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              <p className="muted small-note">
+                막대는 그 투자자가 13F로 신고한 미국 주식 전체를 100으로 볼 때 {s.ko}가 차지하는 몫입니다. 꼬리표는 직전 분기 말보다 주식 수가 얼마나 늘었는지·줄었는지입니다.
+              </p>
+            </>
+          ) : (
+            <p className="muted">유명 투자자 15명 가운데 {q} 말에 {s.ko}를 가진 사람은 없습니다.</p>
+          )}
+        </section>
 
         {h ? (
           <section className="card">
             <h2 className="card-title">
-              보유 금액 상위 기관 <span className="muted">{q} 말 13F · 상위 {h.top.length}곳</span>
+              가장 많이 가진 기관 {h.top.length}곳 <span className="muted">{q} 말 13F · 평가액 순</span>
             </h2>
-            <dl className="night-stats us-h-stats">
-              <div>
-                <dt>13F 신고 기관</dt>
-                <dd>{h.holders.toLocaleString()}곳</dd>
-              </div>
-              <div>
-                <dt>보유 합계</dt>
-                <dd>{usdBig(h.value)}</dd>
-              </div>
-              <div>
-                <dt>상장주식 대비</dt>
-                <dd>{h.pct != null ? `${h.pct.toFixed(1)}%` : "-"}</dd>
-              </div>
-            </dl>
-            <p className="us-h-head muted small-note">
-              <span>기관 · 주식 수 · 평가액</span>
-              <span>회사 지분</span>
-              <span>기관 내 비중</span>
-            </p>
-            <ul className="inv-holdings us-holders">
+            <ol className="inst-bars">
               {h.top.map((t, k) => {
                 const n = firmName(t.name);
                 const fam = famousByCik.get(t.cik);
                 return (
-                  <li key={t.cik}>
+                  <li key={t.cik} className={fam ? "fam" : k < 3 ? "top3" : ""}>
                     <span className="rank-no">{k + 1}</span>
-                    <span className="inv-h-name">
-                      <b>
-                        {fam ? <Link href={`/investors/${fam.id}`}>{fam.person}</Link> : (n.ko ?? n.en)}
-                        {fam && <span className="qtag t-lead">유명 투자자</span>}
-                      </b>
+                    <div className="inst-body">
+                      <p className="inst-line">
+                        <b>{fam ? <Link href={`/investors/${fam.id}`}>{fam.person}</Link> : (n.ko ?? n.en)}</b>
+                        <span className="inst-pct">{t.pct != null ? `지분 ${pctText(t.pct)}` : usdBig(t.value)}</span>
+                      </p>
+                      <div className="inst-bar">
+                        <i style={{ width: `${(t.value / h.top[0].value) * 100}%` }} />
+                      </div>
                       <small className="muted">
                         {n.ko || fam ? `${n.en} · ` : ""}
-                        {sharesText(t.shares)} · {usdBig(t.value)}
+                        {usdBig(t.value)} · {sharesText(t.shares)}
                       </small>
-                    </span>
-                    <span className="num muted">{t.pct != null ? `${t.pct.toFixed(2)}%` : "-"}</span>
-                    <span className="num">{t.weight != null ? `${t.weight.toFixed(1)}%` : "-"}</span>
+                    </div>
                   </li>
                 );
               })}
-            </ul>
+            </ol>
             <Fold small title="어떻게 계산했나요">
               <p>
                 SEC가 공개한 13F 자료 묶음({HOLDERS_FILED_TO ? `${ymdKo(HOLDERS_FILED_TO)}까지 접수분` : "최근 묶음"})에서 {q} 말({ymdKo(HOLDERS_PERIOD)}) 보유를 신고한 기관의
-                {` ${s.ticker} `}보유를 모았습니다. 평가액은 분기 말 주가 기준이라 지금 가격과 다릅니다. 회사 지분은 보유 주식 수 ÷ 회사가 SEC에 공시한 상장주식수이고
-                {s.adr ? "(미국 예탁증서라 원주와 단위가 달라 비워 뒀습니다)" : h.shares_out == null ? "(주식 클래스가 여럿이라 비워 뒀습니다)" : ""}, 기관 내 비중은 그 기관이 신고한 주식
-                평가액 합계 가운데 이 종목이 차지하는 몫입니다. 같은 금융그룹이라도 계열사마다 따로 신고하면 따로 셉니다. 옵션(풋·콜)은 뺐고, 마감일 뒤에 낸 보고서는 다음 묶음에 들어갑니다.
+                {` ${s.ticker} `}보유를 모았습니다. 막대 길이는 1위 기관 평가액 대비입니다. 평가액은 분기 말 주가 기준이라 지금 가격과 다릅니다. 지분은 보유 주식 수 ÷ 회사가 SEC에 공시한
+                상장주식수이고{s.adr ? "(미국 예탁증서라 원주와 단위가 달라 평가액만 적었습니다)" : h.shares_out == null ? "(주식 클래스가 여럿이라 평가액만 적었습니다)" : ""}, 같은 금융그룹이라도
+                계열사마다 따로 신고하면 따로 셉니다. 옵션(풋·콜)은 뺐고, 마감일 뒤에 낸 보고서는 다음 묶음에 들어갑니다.
               </p>
             </Fold>
           </section>

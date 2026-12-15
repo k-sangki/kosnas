@@ -10,7 +10,7 @@ import { UsSectors } from "./UsSectors";
 import { US_ENABLED } from "@/lib/sectors";
 import { BottomTabs } from "./BottomTabs";
 import { UsStockList, type UsStockRow } from "./UsStocks";
-import { US_STOCKS, famousHolders, holdersOf, periodLabel } from "@/lib/us-stocks";
+import { US_STOCKS, famousTotal, logoOf, pctText, periodLabel, usdBig } from "@/lib/us-stocks";
 
 /** 미장 본문(/us). 하단탭으로 실시간·종목(13F 기관 보유)·섹터·유명 투자자를 나눈다 */
 export function UsContent() {
@@ -68,21 +68,29 @@ export function UsContent() {
     </>
   );
   const rows: UsStockRow[] = US_STOCKS.map((s) => {
-    const h = holdersOf(s.ticker);
-    return { ticker: s.ticker, slug: s.slug, ko: s.ko, holders: h?.holders ?? null, pct: h?.pct ?? null, famous: famousHolders(s.ticker).length };
+    const f = famousTotal(s.ticker);
+    return {
+      ticker: s.ticker,
+      slug: s.slug,
+      ko: s.ko,
+      logo: logoOf(s),
+      famous: f.count,
+      famousValue: f.count ? usdBig(f.value) : null,
+      famousPct: f.pct != null ? pctText(f.pct) : null,
+    };
   });
   const stocks = (
     <>
       <h2 className="page-title">미국 종목 · 어떤 기관이 가지고 있을까</h2>
       <p className="lead">
-        종목을 누르면 {periodLabel()} 말 13F 기준으로 그 주식을 가장 많이 가진 기관 20곳과 유명 투자자의 보유 금액·회사 지분·비중을 보여 줍니다. 가격은 30초마다
-        갱신되는 실시간 참고 시세이고 등락은 전일 미국 마감 대비입니다.
+        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한 보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 얼마어치를 가졌고 회사
+        지분으로 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진 기관 20곳이 나옵니다.
       </p>
       <section className="card">
         <p className="us-h-head us-h-list muted small-note">
           <span>종목</span>
           <span>가격 · 등락</span>
-          <span>기관 보유</span>
+          <span>유명 투자자 보유</span>
         </p>
         <UsStockList rows={rows} />
       </section>
