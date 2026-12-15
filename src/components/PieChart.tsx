@@ -21,7 +21,10 @@ const COLORS = [
 ];
 const ETC = "#b0b8c1";
 
-const pt = (a: number, r: number) => [100 + r * Math.sin(a), 100 - r * Math.cos(a)].map((v) => v.toFixed(2)).join(" ");
+const pt = (a: number, r: number) =>
+  [100 + r * Math.sin(a), 100 - r * Math.cos(a)]
+    .map((v) => v.toFixed(2))
+    .join(" ");
 
 function arcs(slices: Slice[]) {
   const total = slices.reduce((s, x) => s + x.weight, 0) || 1;
@@ -39,14 +42,38 @@ function arcs(slices: Slice[]) {
   });
 }
 
-/** 포트폴리오 파이차트(12시 방향부터 시계 방향, 비중 큰 순) + 오른쪽 범례 '이름: n%' */
-export function PieChart({ slices, label }: { slices: Slice[]; label: string }) {
-  const parts = arcs(slices);
+/**
+ * 포트폴리오 파이차트(12시 방향부터 시계 방향, 비중 큰 순) + 아래 범례.
+ * 범례는 한 줄에 한 종목(세로 한 열), 비중 순위 · '티커 이름' · 비중, 이름은 줄바꿈 없이 한 줄(2026-12-15 SK)
+ */
+export function PieChart({
+  slices,
+  label,
+}: {
+  slices: Slice[];
+  label: string;
+}) {
+  const sorted = [...slices].sort((a, b) =>
+    a.key === "etc" ? 1 : b.key === "etc" ? -1 : b.weight - a.weight,
+  );
+  const parts = arcs(sorted);
+  let rank = 0;
   return (
     <figure className="pie">
-      <svg viewBox="0 0 200 200" className="pie-svg" role="img" aria-label={label}>
+      <svg
+        viewBox="0 0 200 200"
+        className="pie-svg"
+        role="img"
+        aria-label={label}
+      >
         {parts.map((p) => (
-          <path key={p.key} d={p.d} fill={p.color} stroke="var(--card)" strokeWidth={parts.length > 1 ? 0.8 : 0}>
+          <path
+            key={p.key}
+            d={p.d}
+            fill={p.color}
+            stroke="var(--card)"
+            strokeWidth={parts.length > 1 ? 0.8 : 0}
+          >
             <title>{`${p.name}${p.tag ? ` ${p.tag}` : ""}: ${p.weight.toFixed(1)}%`}</title>
           </path>
         ))}
@@ -54,8 +81,12 @@ export function PieChart({ slices, label }: { slices: Slice[]; label: string }) 
       <ul className="pie-legend">
         {parts.map((p) => (
           <li key={p.key}>
+            <span className="pie-rank">{p.key === "etc" ? "" : ++rank}</span>
             <i style={{ background: p.color }} aria-hidden />
             <span className="pie-name">
+              {p.ticker && p.ticker !== p.name && (
+                <b className="pie-tk">{p.ticker}</b>
+              )}
               {p.name}
               {p.tag && <small className="muted"> {p.tag}</small>}
             </span>
