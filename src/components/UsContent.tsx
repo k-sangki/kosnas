@@ -8,6 +8,7 @@ import { MarketContent } from "./MarketPage";
 import { UsBoard } from "./UsBoard";
 import { UsSectors } from "./UsSectors";
 import { US_ENABLED } from "@/lib/sectors";
+import { INVESTORS } from "@/lib/investors13f";
 import { BottomTabs } from "./BottomTabs";
 import { UsStockList, type UsStockRow } from "./UsStocks";
 import {
@@ -45,7 +46,7 @@ export function UsContent() {
         <UsStockList rows={rows} />
       </section>
       <p className="muted small-note us-list-note">
-        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한
+        버핏·캐시 우드 같은 유명 투자자 {INVESTORS.length}명이 {periodLabel()} 말 13F로 신고한
         보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 가졌고, 합치면
         회사 지분의 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진
         기관 20곳이 나옵니다.

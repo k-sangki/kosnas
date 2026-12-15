@@ -85,7 +85,7 @@ export function firstFiling(s: Pick<UsStock, "listed">): { quarter: string; open
   return { quarter: quarter(end), open: `${oy}년 ${om}월 중순` };
 }
 
-/** 유명 투자자 15명 가운데 이 종목을 가진 사람(비중 큰 순). 같은 사람이 여러 줄(클래스)이면 합친다 */
+/** 유명 투자자 가운데 이 종목을 가진 사람(비중 큰 순). 같은 사람이 여러 줄(클래스)이면 합친다 */
 export type FamousHolder = {
   inv: Investor;
   value: number;
