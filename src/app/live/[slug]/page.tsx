@@ -11,15 +11,39 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { LIVE_QUOTES, findLiveQuote } from "@/lib/live-quotes";
 import { MAIN_COINS } from "@/lib/night";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { UsStockPage } from "@/components/UsStockPage";
+import { US_STOCKS, findUsStock, holdersSummary } from "@/lib/us-stocks";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LIVE_QUOTES.map((q) => ({ slug: q.slug }));
+  const stocks = new Set(US_STOCKS.map((s) => s.slug));
+  return [...LIVE_QUOTES.filter((q) => !stocks.has(q.slug)).map((q) => ({ slug: q.slug })), ...US_STOCKS.map((s) => ({ slug: s.slug }))];
 }
 
 export async function generateMetadata({ params }: PageProps<"/live/[slug]">): Promise<Metadata> {
-  const q = findLiveQuote((await params).slug);
+  const slug = (await params).slug;
+  const s = findUsStock(slug);
+  if (s) {
+    // 미국 개별 종목은 시세보다 13F 보유 기관이 중심(2026-12-15 SK: 시세·등락만 보여 주는 곳은 많다)
+    const extra = findLiveQuote(slug);
+    return pageMeta({
+      title: `${s.full} 주가 - 지금 어떤 기관이 얼마나 가지고 있을까?`,
+      description: `${holdersSummary(s)} ${s.ko} 실시간 주가·등락률과 기관별 보유 금액·지분율·비중을 함께 봅니다.`,
+      keywords: [
+        `${s.ko} 주가`,
+        `${s.ko} 주식`,
+        `${s.ticker} 주가`,
+        `${s.ko} 기관 보유`,
+        `${s.ko} 13F`,
+        `${s.ko} 지분`,
+        `${s.ko} 대주주`,
+        ...(extra?.keywords ?? []),
+      ],
+      path: `/live/${slug}`,
+    });
+  }
+  const q = findLiveQuote(slug);
   if (!q) return {};
   return pageMeta({
     title: q.title ?? `${q.name} 실시간 - ${q.short} 24시간 시세와 등락률`,
@@ -30,7 +54,10 @@ export async function generateMetadata({ params }: PageProps<"/live/[slug]">): P
 }
 
 export default async function LiveQuotePage({ params }: PageProps<"/live/[slug]">) {
-  const q = findLiveQuote((await params).slug);
+  const slug = (await params).slug;
+  const s = findUsStock(slug);
+  if (s) return <UsStockPage s={s} extra={findLiveQuote(slug)} />;
+  const q = findLiveQuote(slug);
   if (!q) notFound();
   const others = LIVE_QUOTES.filter((o) => o.slug !== q.slug);
   return (

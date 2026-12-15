@@ -6,7 +6,7 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
  * 토스식 하단탭(미장·국장). 주소는 그대로 두고 첫 탭 밖은 #id로 고른다(기존 색인 주소 유지).
  * 모든 탭 내용은 HTML에 그대로 있고 보이는 것만 바뀐다.
  */
-export type IconName = "live" | "grid" | "pie" | "rank" | "map" | "tag";
+export type IconName = "live" | "grid" | "pie" | "rank" | "map" | "tag" | "list";
 export type Tab = { id: string; name: string; icon: IconName; panel: ReactNode };
 
 const subscribe = (cb: () => void) => {
@@ -46,6 +46,14 @@ const ICONS: Record<IconName, ReactNode> = {
       <path d="M12 3v18M3 12h18" {...P} />
       <circle cx="16.5" cy="7.5" r="1.8" fill="currentColor" />
       <circle cx="7.5" cy="16.5" r="1.8" fill="currentColor" />
+    </>
+  ),
+  list: (
+    <>
+      <path d="M9 6h12M9 12h12M9 18h12" {...P} />
+      <circle cx="4.5" cy="6" r="1.4" fill="currentColor" />
+      <circle cx="4.5" cy="12" r="1.4" fill="currentColor" />
+      <circle cx="4.5" cy="18" r="1.4" fill="currentColor" />
     </>
   ),
   tag: (

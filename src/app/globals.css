@@ -5495,3 +5495,71 @@ body:has(.tabbar) .toast {
   font-weight: 500;
   line-height: 1.5;
 }
+
+/* ---------- 미국 종목 · 13F 기관 보유(2026-12-15) ---------- */
+.us-quote .night-price {
+  margin-top: 6px;
+}
+.us-h-stats {
+  margin: 4px 0 10px;
+}
+.us-h-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px 76px;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.us-h-head span + span {
+  text-align: right;
+}
+.us-holders li {
+  grid-template-columns: auto minmax(0, 1fr) 60px 76px;
+}
+.us-holders .num {
+  text-align: right;
+}
+.us-stock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.us-stock-list li + li {
+  border-top: 1px solid var(--line);
+}
+.us-stock-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 144px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.us-stock-list a > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.us-s-price,
+.us-s-inst {
+  align-items: flex-end;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.us-s-name b,
+.us-s-inst small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.us-other {
+  line-height: 1.9;
+  font-size: 14px;
+}
+.us-h-head.us-h-list {
+  grid-template-columns: minmax(0, 1fr) 88px 144px;
+}
