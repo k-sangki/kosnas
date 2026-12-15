@@ -5806,3 +5806,129 @@ body:has(.tabbar) .toast {
   height: 10px;
   border-radius: 50%;
 }
+/* 미장: 실시간 차트를 위에 고정(2026-12-15 SK) */
+.us-pin {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -2px;
+  padding-top: 4px;
+  background: var(--bg);
+}
+.us-pin .card {
+  padding-top: 10px;
+  padding-bottom: 8px;
+}
+.us-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.us-line b {
+  font-size: 17px;
+  font-weight: 800;
+  margin-left: 2px;
+}
+.us-line small {
+  margin-left: auto;
+}
+.us-pin .nchart-read {
+  margin-top: 0;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.us-line small {
+  font-size: 12px;
+}
+/* 파이 범례: 세로 한 열 · 순위 · 티커 이름 한 줄(2026-12-15 SK) */
+.pie {
+  flex-direction: column;
+  align-items: stretch;
+}
+.pie-legend {
+  flex: none;
+  grid-template-columns: 1fr;
+  gap: 0;
+  font-size: 14px;
+}
+.inv-list .pie-legend li,
+.pie-legend li {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.inv-list .pie-legend li:first-child,
+.pie-legend li:first-child {
+  border-top: 0;
+}
+.pie-rank {
+  flex: none;
+  width: 18px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pie-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pie-tk {
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 800;
+}
+/* 유명 투자자 목록 줄(2026-12-15 SK) */
+.inv-list .inv-row {
+  grid-template-columns: 10px minmax(0, 1fr) auto 10px;
+  grid-template-areas: "dot who moves tri";
+  padding: 12px 0;
+}
+.inv-list .inv-row > .fam-dot {
+  grid-area: dot;
+}
+.inv-list .inv-who {
+  flex-direction: column;
+  gap: 1px;
+}
+.inv-list .inv-who b {
+  font-size: 15px;
+}
+.inv-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.inv-pill.up {
+  background: color-mix(in srgb, var(--up) 16%, transparent);
+  color: var(--up);
+}
+.inv-pill.down {
+  background: color-mix(in srgb, var(--down) 16%, transparent);
+  color: var(--down);
+}
+.inv-list .inv-who {
+  overflow: hidden;
+}
+.inv-list .inv-who b,
+.inv-list .inv-who small {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.inv-list .inv-cnt {
+  gap: 4px;
+}
+.inv-list .inv-pill {
+  padding: 2px 7px;
+  font-size: 12px;
+}

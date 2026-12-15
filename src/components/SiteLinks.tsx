@@ -37,7 +37,7 @@ export function SiteLinks({ show = ["live", "econ", "sectors", "investors"] }: {
         head="미국 증시·경제지표"
         items={[
           ["미국 증시 실시간 현황", "/us"],
-          ["미국 종목 기관 보유(13F)", "/us#stocks"],
+          ["미국 종목 기관 보유(13F)", "/us"],
           ["경제지표 예상치와 결과", "/econ"],
           ["주요 일정", "/schedule"],
         ]}

@@ -82,7 +82,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             mainEntity: faq.map(([a, b]) => ({ "@type": "Question", name: a, acceptedAnswer: { "@type": "Answer", text: b } })),
           }}
         />
-        <Link href="/us#stocks" className="back">
+        <Link href="/us" className="back">
           ← 미장 종목
         </Link>
         <section className="card night">
