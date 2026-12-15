@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PELOSI, PELOSI_COLOR, PELOSI_NAME } from "@/lib/pelosi";
 import {
   INVESTORS,
   SECTOR_FLOWS,
@@ -88,8 +89,31 @@ export function InvestorList({
             </details>
           </li>
         ))}
+        {!limit && <PelosiRow />}
       </ul>
     </section>
+  );
+}
+
+/** 의원 재산·거래 신고로 보는 낸시 펠로시(13F가 아니라 펼치지 않고 바로 페이지로, 2026-12-16 SK) */
+function PelosiRow() {
+  const buys = PELOSI.trades.filter((t) => t.type === "buy").length;
+  const sells = PELOSI.trades.filter((t) => t.type === "sell" || t.type === "sell_partial").length;
+  return (
+    <li>
+      <Link href="/investors/pelosi" className="inv-row inv-row-link">
+        <i className="fam-dot" style={{ background: PELOSI_COLOR }} aria-hidden />
+        <span className="inv-who">
+          <b>{PELOSI_NAME}</b>
+          <small className="muted">미국 하원의원 · 의원 거래 신고</small>
+        </span>
+        <span className="inv-cnt">
+          {buys > 0 && <span className="inv-pill up">매수 {buys}</span>}
+          {sells > 0 && <span className="inv-pill down">매도 {sells}</span>}
+        </span>
+        <i className="tri tri-right" aria-hidden />
+      </Link>
+    </li>
   );
 }
 

@@ -4,6 +4,8 @@
  */
 export const KO_NAMES: Record<string, string> = {
   AAPL: "애플",
+  BE: "블룸 에너지",
+  VSNT: "버선트 미디어",
   MSFT: "마이크로소프트",
   NVDA: "엔비디아",
   AMZN: "아마존",

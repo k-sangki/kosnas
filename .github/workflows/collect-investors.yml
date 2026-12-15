@@ -32,11 +32,16 @@ jobs:
       - name: 13F 받기
         continue-on-error: true
         run: python collector/investors_13f.py --out src/data/investors-13f.json --tickers src/data/cusip-tickers.json --sic src/data/sic-codes.json
+      - name: 펠로시 재산·거래 신고 받기
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python collector/pelosi.py --out src/data/pelosi.json
       - name: main에 올리기
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add src/data/investors.json src/data/ark-holdings.json src/data/investors-13f.json src/data/cusip-tickers.json src/data/sic-codes.json
+          git add src/data/investors.json src/data/ark-holdings.json src/data/investors-13f.json src/data/cusip-tickers.json src/data/sic-codes.json src/data/pelosi.json
           # updated 시각 한 줄만 바뀐 경우에는 빈 커밋·거짓 lastmod 갱신을 만들지 않는다(2026-12-14 진단)
           git diff --cached -I '"updated"' --quiet && exit 0
           git config user.name "kosnas-bot"
