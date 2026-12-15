@@ -5947,7 +5947,8 @@ body:has(.tabbar) .toast {
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: var(--rain-soft);
+  /* 살짝 그라데이션(2026-12-15 SK) */
+  background: linear-gradient(110deg, var(--rain-soft), color-mix(in srgb, #8b5cf6 18%, transparent));
   color: var(--ink);
   text-decoration: none;
   animation: us-promo-in 0.35s ease;

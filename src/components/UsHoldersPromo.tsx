@@ -14,7 +14,7 @@ export type PromoItem = {
 
 /**
  * 첫 화면 투표 아래: 미장 종목 기관 보유 페이지로 이끄는 카드(2026-12-15 SK).
- * 45종목 중 하나를(유명 투자자가 없으면 '보유 중인 기관의 비중 순위') 3초마다 무작위로 바꿔 보여 준다. 처음 그림은 서버와 같게 첫 종목.
+ * 45종목 중 하나를(유명 투자자가 없으면 '보유 중인 기관의 비중 순위') 5초마다 무작위로 바꿔 보여 준다. 처음 그림은 서버와 같게 첫 종목.
  */
 export function UsHoldersPromo({ items }: { items: PromoItem[] }) {
   const [k, setK] = useState(0);
@@ -26,7 +26,7 @@ export function UsHoldersPromo({ items }: { items: PromoItem[] }) {
           const r = Math.floor(Math.random() * (items.length - 1));
           return r >= v ? r + 1 : r; // 같은 종목이 연달아 나오지 않게
         }),
-      3000,
+      5000,
     );
     return () => clearInterval(t);
   }, [items]);
