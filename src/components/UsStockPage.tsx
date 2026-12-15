@@ -125,10 +125,9 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                   <li key={f.inv.id}>
                     <div className="fam-top">
                       <span className="fam-who">
-                        <span className="fam-name">
-                          <i className="fam-dot" style={{ background: personColor(f.inv.id) }} aria-hidden />
-                          <Link href={`/investors/${f.inv.id}`}>{personName(f.inv)}</Link>
-                        </span>
+                        <Link href={`/investors/${f.inv.id}`} className="fam-pill" style={{ background: personColor(f.inv.id) }}>
+                          {personName(f.inv)}
+                        </Link>
                         <small className="muted">{f.inv.firm}</small>
                       </span>
                       <ChangePill change={f.change} delta={f.delta} />
@@ -146,9 +145,6 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                   </li>
                 ))}
               </ul>
-              <p className="muted small-note">
-                막대는 그 투자자가 13F로 신고한 미국 주식 전체를 100으로 볼 때 {s.ko}가 차지하는 몫입니다. 꼬리표는 직전 분기 말보다 주식 수가 얼마나 늘었는지·줄었는지입니다.
-              </p>
             </>
           ) : (
             <p className="muted">{ffNote ?? `유명 투자자 ${INVESTORS.length}명 가운데 ${q} 말에 ${s.ko}를 가진 사람은 없습니다.`}</p>
@@ -157,11 +153,10 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             <div className="pel-stock">
               <div className="fam-top">
                 <span className="fam-who">
-                  <span className="fam-name">
-                    <i className="fam-dot" style={{ background: PELOSI_COLOR }} aria-hidden />
-                    <Link href="/investors/pelosi">{PELOSI_NAME}</Link>
-                  </span>
-                  <small className="muted">의원 재산·거래 신고(13F 아님)</small>
+                  <Link href="/investors/pelosi" className="fam-pill" style={{ background: PELOSI_COLOR }}>
+                    {PELOSI_NAME}
+                  </Link>
+                  <small className="muted">민주당 하원의원</small>
                 </span>
               </div>
               <p className="fam-meta">
@@ -186,6 +181,11 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             </div>
           )}
         </section>
+        {famous.length > 0 && (
+          <p className="muted small-note fam-note">
+            막대는 그 투자자가 13F로 신고한 미국 주식 전체를 100으로 볼 때 {s.ko}가 차지하는 몫입니다. 꼬리표는 직전 분기 말보다 주식 수가 얼마나 늘었는지·줄었는지입니다.
+          </p>
+        )}
 
         {h ? (
           <section className="card">

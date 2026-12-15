@@ -45,14 +45,11 @@ export function InvestorList({
           <li key={inv.id}>
             <details className="inv-item" name="inv-pie">
               <summary className="inv-row">
-                {/* 이름 아래 상위 종목·비중은 뺐고, 색 점·꼬리표로 보이게(2026-12-15 SK) */}
-                <i
-                  className="fam-dot"
-                  style={{ background: personColor(inv.id) }}
-                  aria-hidden
-                />
+                {/* 이름 아래 상위 종목·비중은 뺐고, 이름을 고유 색 타원(흰 글자)으로(2026-12-16 SK) */}
                 <span className="inv-who">
-                  <b>{personName(inv)}</b>
+                  <b className="fam-pill" style={{ background: personColor(inv.id) }}>
+                    {personName(inv)}
+                  </b>
                   <small className="muted">
                     {inv.firm}
                     {inv.period !== p && ` · ${quarter(inv.period)}`}
@@ -102,10 +99,11 @@ function PelosiRow() {
   return (
     <li>
       <Link href="/investors/pelosi" className="inv-row inv-row-link">
-        <i className="fam-dot" style={{ background: PELOSI_COLOR }} aria-hidden />
         <span className="inv-who">
-          <b>{PELOSI_NAME}</b>
-          <small className="muted">미국 하원의원 · 의원 거래 신고</small>
+          <b className="fam-pill" style={{ background: PELOSI_COLOR }}>
+            {PELOSI_NAME}
+          </b>
+          <small className="muted">민주당 하원의원</small>
         </span>
         <span className="inv-cnt">
           {buys > 0 && <span className="inv-pill up">매수 {buys}</span>}
