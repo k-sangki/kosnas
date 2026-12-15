@@ -1,11 +1,11 @@
 name: Collect investors
 
-# 유명 투자자의 최근 30일 지분 공시·내부자 매매 공시와 ARK 매일 보유 내역을 하루 두 번(07:30·20:30 KST) 받는다.
-# 13F(분기 보유)는 새 보고서가 나왔을 때만 바뀐다. 바뀐 것이 있을 때만 main에 올려 배포한다.
+# 유명 투자자의 최근 30일 지분 공시·내부자 매매 공시와 ARK 매일 보유 내역을 하루 한 번(07:30 KST) 받는다.
+# 13F(분기 보유)와 펠로시 재산·거래 신고는 매주 월요일만, 13F가 몰리는 2·5·8·11월 1~20일에는 매일 받는다(2026-12-16 SK).
+# 수동 실행은 모두 받는다. 바뀐 것이 있을 때만 main에 올려 배포한다.
 on:
   schedule:
     - cron: "30 22 * * *"
-    - cron: "30 11 * * *"
   workflow_dispatch:
   push:
     branches: [collect-investors-first]
@@ -27,12 +27,23 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: 13F·펠로시 받는 날인지
+        id: when
+        run: |
+          read dow mon day <<< "$(TZ=Asia/Seoul date '+%u %-m %-d')"
+          heavy=false
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$dow" = 1 ]; then heavy=true; fi
+          case "$mon" in 2|5|8|11) [ "$day" -le 20 ] && heavy=true ;; esac
+          echo "heavy=$heavy" >> "$GITHUB_OUTPUT"
+          echo "13F·펠로시: $heavy"
       - name: 공시·ARK 받기
         run: python collector/investors_recent.py --out src/data/investors.json --ark src/data/ark-holdings.json
       - name: 13F 받기
+        if: steps.when.outputs.heavy == 'true'
         continue-on-error: true
         run: python collector/investors_13f.py --out src/data/investors-13f.json --tickers src/data/cusip-tickers.json --sic src/data/sic-codes.json
       - name: 펠로시 재산·거래 신고 받기
+        if: steps.when.outputs.heavy == 'true'
         continue-on-error: true
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null

@@ -145,7 +145,7 @@ export default function PelosiPage() {
         </section>
 
         <p className="small-note muted">
-          자료: 미국 하원 사무처(Clerk of the House) 재산·거래 신고 원문을 하루 두 번 확인합니다. 다른 투자자는{" "}
+          자료: 미국 하원 사무처(Clerk of the House) 재산·거래 신고 원문을 매주 확인합니다. 다른 투자자는{" "}
           <Link href="/investors">유명 투자자 포트폴리오</Link>에서 볼 수 있습니다. 특정 종목의 매수·매도를 권하지 않습니다.
         </p>
       </main>
