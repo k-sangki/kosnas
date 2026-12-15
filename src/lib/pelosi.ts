@@ -27,7 +27,7 @@ const DATA = raw as Data;
 export const PELOSI = DATA;
 export const PELOSI_ID = "pelosi";
 export const PELOSI_NAME = "낸시 펠로시";
-export const PELOSI_ROLE = "미국 하원의원(전 하원의장)";
+export const PELOSI_ROLE = "민주당 하원의원(전 하원의장)";
 /** 투자자 색 점(13F 투자자 팔레트와 겹치지 않는 색) */
 export const PELOSI_COLOR = "#d946ef";
 

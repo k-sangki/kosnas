@@ -6074,3 +6074,33 @@ body:has(.tabbar) .toast {
   align-items: center;
   gap: 8px;
 }
+
+/* 유명 투자자 이름 = 고유 색 타원 + 흰 글자(색 점 대신, 2026-12-16 SK) */
+.fam-pill {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.fam-pill:hover {
+  filter: brightness(1.1);
+}
+.inv-list .inv-row,
+.inv-list .inv-row-link {
+  grid-template-columns: minmax(0, 1fr) auto 10px;
+  grid-template-areas: "who moves tri";
+}
+.inv-list .inv-who {
+  gap: 3px;
+}
+.fam-note {
+  margin-top: -6px;
+  padding: 0 4px;
+}
