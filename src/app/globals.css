@@ -5750,9 +5750,6 @@ body:has(.tabbar) .toast {
   margin: 6px 0 4px;
 }
 .inst-bars .inst-bar i {
-  background: var(--line-2);
-}
-.inst-bars li.top3 .inst-bar i {
   background: var(--rain);
 }
 .inst-bars li.fam .inst-bar i {
@@ -5792,4 +5789,7 @@ body:has(.tabbar) .toast {
   flex-basis: 100%;
   color: var(--mint-ink);
   font-size: 14px;
+}
+.inst-legend {
+  margin: -4px 0 6px;
 }

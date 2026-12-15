@@ -44,6 +44,9 @@ const AVATAR = ["#3b7bff", "#ff6b4a", "#13a37a", "#f5a524", "#8b5cf6", "#ec4899"
 /** 미국 개별 종목 페이지(/live/{slug}): 지금 가격·등락 + 13F로 본 보유 기관(2026-12-15 SK) */
 export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
   const h = holdersOf(s.ticker);
+  // 기관 막대 눈금: 지분을 아는 종목은 10%(넘으면 그 위 5% 단위)를 끝으로(2026-12-15 SK — 1위 대비라 8%가 꽉 차 보였다)
+  const maxPct = h && h.pct != null ? Math.max(...h.top.map((t) => t.pct ?? 0)) : 0;
+  const pctScale = maxPct > 0 ? Math.max(10, Math.ceil(maxPct / 5) * 5) : 0;
   const famous = famousHolders(s.ticker);
   const ft = famousTotal(s.ticker);
   const q = quarter(HOLDERS_PERIOD);
@@ -154,12 +157,16 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             <h2 className="card-title">
               가장 많이 가진 기관 {h.top.length}곳 <span className="muted">{q} 말 13F · 평가액 순</span>
             </h2>
+            <p className="muted small-note inst-legend">
+              {pctScale ? `막대 길이 = 회사 지분(끝까지 = ${pctScale}%)` : "막대 길이 = 평가액(1위 대비)"}
+              {h.top.some((t) => famousByCik.has(t.cik)) ? " · 주황 막대는 유명 투자자" : ""}
+            </p>
             <ol className="inst-bars">
               {h.top.map((t, k) => {
                 const n = firmName(t.name);
                 const fam = famousByCik.get(t.cik);
                 return (
-                  <li key={t.cik} className={fam ? "fam" : k < 3 ? "top3" : ""}>
+                  <li key={t.cik} className={fam ? "fam" : ""}>
                     <span className="rank-no">{k + 1}</span>
                     <div className="inst-body">
                       <p className="inst-line">
@@ -167,7 +174,11 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                         <span className="inst-pct">{t.pct != null ? `지분 ${pctText(t.pct)}` : usdBig(t.value)}</span>
                       </p>
                       <div className="inst-bar">
-                        <i style={{ width: `${(t.value / h.top[0].value) * 100}%` }} />
+                        <i
+                          style={{
+                            width: `${Math.max(1, Math.min(100, pctScale && t.pct != null ? (t.pct / pctScale) * 100 : (t.value / h.top[0].value) * 100))}%`,
+                          }}
+                        />
                       </div>
                       <small className="muted">
                         {n.ko || fam ? `${n.en} · ` : ""}
@@ -181,7 +192,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             <Fold small title="어떻게 계산했나요">
               <p>
                 SEC가 공개한 13F 자료 묶음({HOLDERS_FILED_TO ? `${ymdKo(HOLDERS_FILED_TO)}까지 접수분` : "최근 묶음"})에서 {q} 말({ymdKo(HOLDERS_PERIOD)}) 보유를 신고한 기관의
-                {` ${s.ticker} `}보유를 모았습니다. 막대 길이는 1위 기관 평가액 대비입니다. 평가액은 분기 말 주가 기준이라 지금 가격과 다릅니다. 지분은 보유 주식 수 ÷ 회사가 SEC에 공시한
+                {` ${s.ticker} `}보유를 모았습니다. 막대 길이는 회사 지분(지분을 모르는 종목은 1위 기관 평가액 대비)입니다. 평가액은 분기 말 주가 기준이라 지금 가격과 다릅니다. 지분은 보유 주식 수 ÷ 회사가 SEC에 공시한
                 상장주식수이고{s.adr ? "(미국 예탁증서라 원주와 단위가 달라 평가액만 적었습니다)" : h.shares_out == null ? "(주식 클래스가 여럿이라 평가액만 적었습니다)" : ""}, 같은 금융그룹이라도
                 계열사마다 따로 신고하면 따로 셉니다. 옵션(풋·콜)은 뺐고, 마감일 뒤에 낸 보고서는 다음 묶음에 들어갑니다.
               </p>
