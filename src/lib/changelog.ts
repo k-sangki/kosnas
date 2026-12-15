@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-15",
+    items: ["'캡처해서 공유'에서 카드뉴스를 골라 넣을 수 있게(고르면 제목만 색 카드로 세로로)"],
+  },
+  {
     date: "2026-12-14",
     items: ["가이드 추가: 필라델피아 반도체 지수(SOX) 읽는 법 - 삼성전자·SK하이닉스와의 관계"],
   },

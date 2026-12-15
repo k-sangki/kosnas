@@ -5344,6 +5344,31 @@ body:has(.tabbar) .toast {
 .brief-card.open p {
   white-space: normal;
 }
+/* 캡처 이미지(2026-12-15 SK): 색 카드에 제목만, 세로로 쌓는다 */
+.capturing .brief {
+  padding: 12px 0 14px;
+}
+.capturing .brief-nav,
+.capturing .brief-more,
+.capturing .brief-no,
+.capturing .brief-card p {
+  display: none;
+}
+.capturing .brief-row {
+  flex-direction: column;
+  gap: 8px;
+  overflow: visible;
+}
+.capturing .brief-card {
+  flex: none;
+  max-width: none;
+  padding: 12px 14px;
+}
+.capturing .brief-card h3 {
+  margin: 0;
+  white-space: normal;
+  overflow: visible;
+}
 
 /* ---------- 머리줄 시계·최종 업데이트, 시장 탭 안 국장·미장(2026-12-14 SK) ---------- */
 .hclock {
