@@ -1,18 +1,6 @@
 {
- "updated": "2026-12-14T19:17+09:00",
+ "updated": "2026-12-15T17:06+09:00",
  "events": [
-  {
-   "type": "ipo",
-   "name": "데스틴파워",
-   "rcept": "20261201000242",
-   "start": "2026-12-11",
-   "end": "2026-12-14",
-   "price": 8000.0,
-   "brokers": [
-    "한국투자증권"
-   ],
-   "spac": false
-  },
   {
    "type": "ipo",
    "name": "KTE",
@@ -110,12 +98,32 @@
   },
   {
    "type": "dividend",
+   "code": "046440",
+   "name": "KG파이낸셜",
+   "rcept": "20261215901064",
+   "record": "2026-12-31",
+   "perShare": 360.0,
+   "yield": 8.9,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "036560",
    "name": "KZ정밀",
    "rcept": "20261202900073",
    "record": "2026-12-31",
    "perShare": 900.0,
    "yield": 8.77,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "214330",
+   "name": "금호에이치티",
+   "rcept": "20261215800913",
+   "record": "2026-12-31",
+   "perShare": 300.0,
+   "yield": 4.3,
    "kind": "결산배당"
   },
   {
@@ -136,6 +144,16 @@
    "record": "2026-12-31",
    "perShare": 100.0,
    "yield": 3.47,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "090460",
+   "name": "비에이치",
+   "rcept": "20261215800264",
+   "record": "2026-12-31",
+   "perShare": 250.0,
+   "yield": 1.5,
    "kind": "결산배당"
   },
   {
@@ -180,12 +198,32 @@
   },
   {
    "type": "dividend",
+   "code": "352700",
+   "name": "씨앤투스",
+   "rcept": "20261215900679",
+   "record": "2026-12-31",
+   "perShare": 50.0,
+   "yield": 3.8,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "129890",
    "name": "앱코",
    "rcept": "20261214900401",
    "record": "2026-12-31",
    "perShare": 71.0,
    "yield": 7.31,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "038680",
+   "name": "에스넷",
+   "rcept": "20261215900777",
+   "record": "2026-12-31",
+   "perShare": 200.0,
+   "yield": 4.38,
    "kind": "결산배당"
   },
   {
@@ -200,6 +238,16 @@
   },
   {
    "type": "dividend",
+   "code": "058610",
+   "name": "에스피지",
+   "rcept": "20261215900146",
+   "record": "2026-12-31",
+   "perShare": 150.0,
+   "yield": 0.1,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "097520",
    "name": "엠씨넥스",
    "rcept": "20261211800770",
@@ -210,12 +258,32 @@
   },
   {
    "type": "dividend",
+   "code": "307280",
+   "name": "원바이오젠",
+   "rcept": "20261215900582",
+   "record": "2026-12-31",
+   "perShare": 150.0,
+   "yield": 2.24,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "203450",
    "name": "유니온바이오메트릭스",
    "rcept": "20261210900205",
    "record": "2026-12-31",
    "perShare": 110.0,
    "yield": 4.3,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "192250",
+   "name": "케이사인",
+   "rcept": "20261215900503",
+   "record": "2026-12-31",
+   "perShare": 600.0,
+   "yield": 4.6,
    "kind": "결산배당"
   },
   {
@@ -280,7 +348,7 @@
   {
    "type": "ipo",
    "name": "태석광학",
-   "rcept": "20261202000378",
+   "rcept": "20261215000287",
    "start": "2027-01-18",
    "end": "2027-01-19",
    "price": 17500.0,
