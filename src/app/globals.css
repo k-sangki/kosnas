@@ -5978,7 +5978,9 @@ body:has(.tabbar) .toast {
   text-overflow: ellipsis;
 }
 .us-promo-n {
-  color: var(--rain);
+  /* 파랑 배경 위라 강조는 초록(2026-12-15 SK: 파랑 글씨가 안 보임) */
+  color: var(--mint-ink);
+  font-weight: 800;
 }
 .us-promo-all {
   display: inline-block;
