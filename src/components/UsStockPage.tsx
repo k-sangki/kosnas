@@ -106,12 +106,12 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                   <small>15명 중</small>
                 </span>
                 <span>
-                  <b>{usdBig(ft.value)}</b>
-                  <small>합계 평가액</small>
-                </span>
-                <span>
                   <b>{ft.pct != null ? pctText(ft.pct) : "-"}</b>
                   <small>회사 지분 합계</small>
+                </span>
+                <span>
+                  <b>{usdBig(ft.value)}</b>
+                  <small>합계 평가액</small>
                 </span>
               </div>
               <ul className="fam-list">
@@ -131,10 +131,10 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
                       <i style={{ width: `${Math.max(1, Math.min(100, f.weight))}%` }} />
                     </div>
                     <p className="fam-meta">
+                      {f.pct != null && <b className="fam-own">회사 지분 {pctText(f.pct)}</b>}
                       <b>포트폴리오의 {f.weight.toFixed(1)}%</b>
                       <span className="muted">
                         {sharesText(f.shares)} · {usdBig(f.value)}
-                        {f.pct != null ? ` · 회사 지분 ${pctText(f.pct)}` : ""}
                       </span>
                     </p>
                   </li>

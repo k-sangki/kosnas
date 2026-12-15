@@ -10,7 +10,7 @@ import { UsSectors } from "./UsSectors";
 import { US_ENABLED } from "@/lib/sectors";
 import { BottomTabs } from "./BottomTabs";
 import { UsStockList, type UsStockRow } from "./UsStocks";
-import { US_STOCKS, famousTotal, logoOf, pctText, periodLabel, usdBig } from "@/lib/us-stocks";
+import { US_STOCKS, famousTotal, logoOf, pctText, periodLabel } from "@/lib/us-stocks";
 
 /** 미장 본문(/us). 하단탭으로 실시간·종목(13F 기관 보유)·섹터·유명 투자자를 나눈다 */
 export function UsContent() {
@@ -75,7 +75,6 @@ export function UsContent() {
       ko: s.ko,
       logo: logoOf(s),
       famous: f.count,
-      famousValue: f.count ? usdBig(f.value) : null,
       famousPct: f.pct != null ? pctText(f.pct) : null,
     };
   });
@@ -83,14 +82,14 @@ export function UsContent() {
     <>
       <h2 className="page-title">미국 종목 · 어떤 기관이 가지고 있을까</h2>
       <p className="lead">
-        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한 보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 얼마어치를 가졌고 회사
-        지분으로 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진 기관 20곳이 나옵니다.
+        버핏·캐시 우드 같은 유명 투자자 15명이 {periodLabel()} 말 13F로 신고한 보유를 종목별로 모았습니다. 오른쪽은 유명 투자자 몇 명이 가졌고, 합치면 회사
+        지분의 몇 %인지입니다. 종목을 누르면 투자자별 보유와 가장 많이 가진 기관 20곳이 나옵니다.
       </p>
       <section className="card">
         <p className="us-h-head us-h-list muted small-note">
           <span>종목</span>
           <span>가격 · 등락</span>
-          <span>유명 투자자 보유</span>
+          <span>유명 투자자 · 지분</span>
         </p>
         <UsStockList rows={rows} />
       </section>

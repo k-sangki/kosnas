@@ -96,7 +96,6 @@ export type UsStockRow = {
   /** 유명 투자자 몇 명이 가졌나 */
   famous: number;
   /** 그들의 합계 평가액 표시('15.7억 달러')와 회사 지분 표시 */
-  famousValue: string | null;
   famousPct: string | null;
 };
 
@@ -134,11 +133,12 @@ export function UsStockList({ rows }: { rows: UsStockRow[] }) {
                 <span className="us-s-inst">
                   {r.famous ? (
                     <>
-                      <b>{r.famousValue}</b>
-                      <small className="muted">
-                        <span className="fam-count">{r.famous}명</span>
-                        {r.famousPct ? ` 지분 ${r.famousPct}` : ""}
-                      </small>
+                      <b className="fam-n">{r.famous}명</b>
+                      {r.famousPct ? (
+                        <b className="fam-pct">지분 {r.famousPct}</b>
+                      ) : (
+                        <small className="muted">지분 자료 없음</small>
+                      )}
                     </>
                   ) : (
                     <small className="muted">유명 투자자 없음</small>
