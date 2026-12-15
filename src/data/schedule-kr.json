@@ -1,51 +1,6 @@
 {
- "updated": "2026-12-15T17:06+09:00",
+ "updated": "2026-12-16T01:23+09:00",
  "events": [
-  {
-   "type": "ipo",
-   "name": "KTE",
-   "rcept": "20261112000690",
-   "start": "2026-12-14",
-   "end": "2026-12-15",
-   "price": 19000.0,
-   "brokers": [
-    "NH투자증권"
-   ],
-   "spac": false
-  },
-  {
-   "type": "ipo",
-   "name": "엠디에스코리아",
-   "rcept": "20261203000078",
-   "start": "2026-12-14",
-   "end": "2026-12-15",
-   "price": 9500.0,
-   "brokers": [
-    "미래에셋증권"
-   ],
-   "spac": false
-  },
-  {
-   "type": "ipo",
-   "name": "제논",
-   "rcept": "20261113001531",
-   "start": "2026-12-14",
-   "end": "2026-12-15",
-   "price": 9700.0,
-   "brokers": [
-    "삼성증권"
-   ],
-   "spac": false
-  },
-  {
-   "type": "bonus",
-   "code": "192440",
-   "name": "슈피겐코리아",
-   "rcept": "20261130000621",
-   "record": "2026-12-15",
-   "ratio": 2.0,
-   "listing": "2027-01-08"
-  },
   {
    "type": "ipo",
    "name": "피지티",
@@ -94,6 +49,56 @@
    "record": "2026-12-31",
    "perShare": 100.0,
    "yield": null,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "381970",
+   "name": "KG모빌리티플랫폼",
+   "rcept": "20261215801199",
+   "record": "2026-12-31",
+   "perShare": 70.0,
+   "yield": 1.4,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "016380",
+   "name": "KG스틸",
+   "rcept": "20261215801487",
+   "record": "2026-12-31",
+   "perShare": 200.0,
+   "yield": 4.5,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "151860",
+   "name": "KG에코솔루션",
+   "rcept": "20261215901361",
+   "record": "2026-12-31",
+   "perShare": 150.0,
+   "yield": 4.0,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "035600",
+   "name": "KG이니시스",
+   "rcept": "20261215901616",
+   "record": "2026-12-31",
+   "perShare": 770.0,
+   "yield": 8.2,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "001390",
+   "name": "KG케미칼",
+   "rcept": "20261215801547",
+   "record": "2026-12-31",
+   "perShare": 200.0,
+   "yield": 6.2,
    "kind": "결산배당"
   },
   {
@@ -198,6 +203,26 @@
   },
   {
    "type": "dividend",
+   "code": "045300",
+   "name": "성우테크론",
+   "rcept": "20261215901258",
+   "record": "2026-12-31",
+   "perShare": 50.0,
+   "yield": null,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "131090",
+   "name": "시큐브",
+   "rcept": "20261215901149",
+   "record": "2026-12-31",
+   "perShare": 180.0,
+   "yield": 3.6,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "352700",
    "name": "씨앤투스",
    "rcept": "20261215900679",
@@ -248,12 +273,42 @@
   },
   {
    "type": "dividend",
+   "code": "037950",
+   "name": "엘컴텍",
+   "rcept": "20261215901363",
+   "record": "2026-12-31",
+   "perShare": 170.0,
+   "yield": 5.55,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "097520",
    "name": "엠씨넥스",
    "rcept": "20261211800770",
    "record": "2026-12-31",
    "perShare": 500.0,
    "yield": 3.08,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "053980",
+   "name": "오상자이엘",
+   "rcept": "20261215901671",
+   "record": "2026-12-31",
+   "perShare": 100.0,
+   "yield": 4.47,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "052420",
+   "name": "오성첨단소재",
+   "rcept": "20261215901264",
+   "record": "2026-12-31",
+   "perShare": 340.0,
+   "yield": 4.2,
    "kind": "결산배당"
   },
   {
@@ -284,6 +339,16 @@
    "record": "2026-12-31",
    "perShare": 600.0,
    "yield": 4.6,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "091700",
+   "name": "파트론",
+   "rcept": "20261215901137",
+   "record": "2026-12-31",
+   "perShare": 310.0,
+   "yield": 8.22,
    "kind": "결산배당"
   },
   {
@@ -344,6 +409,18 @@
     "BNK투자증권"
    ],
    "spac": true
+  },
+  {
+   "type": "ipo",
+   "name": "제이앤티지",
+   "rcept": "20261215000498",
+   "start": "2027-01-13",
+   "end": "2027-01-14",
+   "price": 21000.0,
+   "brokers": [
+    "대신증권"
+   ],
+   "spac": false
   },
   {
    "type": "ipo",
