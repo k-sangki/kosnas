@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-16",
+    items: ["미국 종목에 스페이스X·앤트로픽 추가(앤트로픽은 11월 상장이라 13F 보유는 2027년 2월 공개 뒤 반영)"],
+  },
+  {
     date: "2026-12-15",
     items: [
       "'캡처해서 공유'에서 카드뉴스를 골라 넣을 수 있게(고르면 제목만 색 카드로 세로로)",

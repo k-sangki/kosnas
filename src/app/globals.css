@@ -5998,3 +5998,26 @@ body:has(.tabbar) .toast {
     animation: none;
   }
 }
+
+/* 미장 종목 정렬 버튼(2026-12-16 SK): 고른 것은 초록, 한 번 더 누르면 거꾸로(화살표) */
+.us-sort {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.us-sort button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.us-sort button.on {
+  border-color: var(--mint-ink);
+  color: var(--mint-ink);
+  background: color-mix(in srgb, var(--mint-ink) 12%, transparent);
+}

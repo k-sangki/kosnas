@@ -97,15 +97,65 @@ export type UsStockRow = {
   famous: number;
   /** 그들의 합계 평가액 표시('15.7억 달러')와 회사 지분 표시 */
   famousPct: string | null;
+  /** 13F 기준일 뒤 상장이라 아직 신고가 없을 때 첫 공개 시기('2027년 2월 중순') */
+  pending?: string | null;
+  /** 시총 계산용 주식 수(가격 단위 — 예탁증서는 예탁증서 수)와 지금 가격이 없을 때 쓰는 13F 분기 말 가격 */
+  capShares: number | null;
+  refPrice: number | null;
+  /** 유명 투자자 회사 지분 합계(%) — 보유자순 정렬의 두 번째 기준 */
+  famousPctNum: number | null;
 };
+
+type SortKey = "cap" | "holders" | "abc";
+const SORTS: [SortKey, string][] = [
+  ["cap", "시총순"],
+  ["holders", "보유자순"],
+  ["abc", "알파벳순"],
+];
 
 /** 미장 '종목' 탭: 로고·종목 · 가격(등락) · 유명 투자자 보유를 한 줄씩. 누르면 종목 페이지 */
 export function UsStockList({ rows }: { rows: UsStockRow[] }) {
   const { d, err } = useUsStocks();
+  // 정렬(2026-12-16 SK): 기본 시총 큰 순, 보유자순·알파벳순, 고른 버튼을 한 번 더 누르면 거꾸로
+  const [sort, setSort] = useState<{ key: SortKey; rev: boolean }>({ key: "cap", rev: false });
+  const cap = (r: UsStockRow) => {
+    const p = (d && shownQuote(d.items[r.ticker], d.weekend)?.price) ?? r.refPrice;
+    return p != null && r.capShares != null ? p * r.capShares : -1;
+  };
+  const cmp: Record<SortKey, (a: UsStockRow, b: UsStockRow) => number> = {
+    cap: (a, b) => cap(b) - cap(a),
+    holders: (a, b) => b.famous - a.famous || (b.famousPctNum ?? -1) - (a.famousPctNum ?? -1) || cap(b) - cap(a),
+    abc: (a, b) => a.ticker.localeCompare(b.ticker),
+  };
+  const sorted = [...rows].sort(cmp[sort.key]);
+  if (sort.rev) sorted.reverse();
   return (
     <>
+      <div className="us-sort" role="group" aria-label="종목 정렬">
+        {SORTS.map(([k, label]) => {
+          const on = sort.key === k;
+          return (
+            <button
+              key={k}
+              type="button"
+              className={on ? "on" : undefined}
+              aria-pressed={on}
+              onClick={() => setSort((o) => (o.key === k ? { key: k, rev: !o.rev } : { key: k, rev: false }))}
+            >
+              {label}
+              {on && <span aria-hidden> {sort.rev ? "↑" : "↓"}</span>}
+              {on && <span className="sr-only">{sort.rev ? " 거꾸로" : ""}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <p className="us-h-head us-h-list muted small-note">
+        <span>종목</span>
+        <span>가격 · 등락</span>
+        <span>유명 투자자 · 지분</span>
+      </p>
       <ul className="us-stock-list">
-        {rows.map((r) => {
+        {sorted.map((r) => {
           const s = d ? shownQuote(d.items[r.ticker], d.weekend) : null;
           return (
             <li key={r.ticker}>
@@ -131,7 +181,9 @@ export function UsStockList({ rows }: { rows: UsStockRow[] }) {
                   )}
                 </span>
                 <span className="us-s-inst">
-                  {r.famous ? (
+                  {r.pending ? (
+                    <small className="muted">13F {r.pending.replace(/^\d+년 /, "").replace(" 중순", "")} 공개</small>
+                  ) : r.famous ? (
                     <>
                       <b className="fam-n">{r.famous}명</b>
                       {r.famousPct ? (

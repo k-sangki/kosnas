@@ -7,7 +7,18 @@ import { INVESTORS, quarter, sharePct, type Investor } from "./investors13f";
  * 13F를 거꾸로 찾아 종목마다 어떤 기관이 얼마나 가졌는지 보여 준다(collector/us_holders.py, 2026-12-15 SK).
  * 시세는 차트 없이 지금 가격·등락률만(/api/us-stocks).
  */
-export type UsStock = { ticker: string; slug: string; ko: string; full: string; adr?: boolean; logo?: boolean };
+export type UsStock = {
+  ticker: string;
+  slug: string;
+  ko: string;
+  full: string;
+  adr?: boolean;
+  logo?: boolean;
+  /** 13F 기준일 뒤에 상장한 종목의 상장일(YYYY-MM-DD) — 첫 13F가 나오기 전까지 보유 자료가 없다 */
+  listed?: string;
+  /** 시총 정렬용 주식 수(클래스 합계·예탁증서 환산, 10-Q 표지 등에서). 없으면 13F 수집기의 상장주식수 */
+  shares?: number;
+};
 
 /** 회사 로고(public/logos, nvstly/icons에서 받아 배경을 입힘). 없으면 null — 첫 글자 동그라미로 */
 export const logoOf = (s: Pick<UsStock, "ticker" | "logo">) => (s.logo === false ? null : `/logos/${s.ticker}.png`);
@@ -44,8 +55,35 @@ export const HOLDERS_PERIOD = DATA.period;
 export const HOLDERS_FILED_TO = DATA.filed_to;
 export const HOLDERS_UPDATED = DATA.updated;
 
+/** 이름 + 은/는(마지막 글자 받침으로) */
+export function topic(name: string) {
+  const c = name.charCodeAt(name.length - 1);
+  const batchim = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 !== 0 : /[LMN]$/i.test(name);
+  return name + (batchim ? "은" : "는");
+}
+
+export const ymdKo = (s: string) => {
+  const [y, m, d] = s.split("-").map(Number);
+  return `${y}년 ${m}월 ${d}일`;
+};
+
+/** 시총 계산용 주식 수(가격과 같은 단위) */
+export const capShares = (s: UsStock) => s.shares ?? holdersOf(s.ticker)?.shares_out ?? null;
+
 export const findUsStock = (slug: string) => US_STOCKS.find((s) => s.slug === slug);
 export const holdersOf = (ticker: string): StockHolders | null => DATA.stocks[ticker] ?? null;
+
+/** 지금 13F 묶음(분기 말)보다 늦게 상장해 아직 보유 신고가 없는 종목이면, 첫 신고 기준 분기와 공개 시기 */
+export function firstFiling(s: Pick<UsStock, "listed">): { quarter: string; open: string } | null {
+  if (!s.listed || s.listed <= HOLDERS_PERIOD) return null;
+  const [y, m] = s.listed.split("-").map(Number);
+  const qm = Math.ceil(m / 3) * 3; // 상장한 분기의 마지막 달
+  const end = `${y}-${String(qm).padStart(2, "0")}-${qm === 6 || qm === 9 ? "30" : "31"}`;
+  // 분기 끝 뒤 45일 안에 신고 → 두 달 뒤 중순에 한꺼번에 공개
+  const om = qm + 2 > 12 ? qm + 2 - 12 : qm + 2;
+  const oy = qm + 2 > 12 ? y + 1 : y;
+  return { quarter: quarter(end), open: `${oy}년 ${om}월 중순` };
+}
 
 /** 유명 투자자 15명 가운데 이 종목을 가진 사람(비중 큰 순). 같은 사람이 여러 줄(클래스)이면 합친다 */
 export type FamousHolder = {
@@ -172,6 +210,8 @@ export const periodLabel = () => quarter(HOLDERS_PERIOD);
 /** 검색 결과 설명·첫 문단에 쓰는 한 줄 요약 */
 export function holdersSummary(s: UsStock): string {
   const h = holdersOf(s.ticker);
+  const ff = firstFiling(s);
+  if (ff) return `${s.full}(${s.ticker})${topic(s.ko).slice(s.ko.length)} ${ymdKo(s.listed!)}에 상장해 아직 13F 보유 신고가 없습니다. 첫 신고(${ff.quarter} 말 기준)는 ${ff.open}에 공개됩니다.`;
   if (!h) return `${s.full}(${s.ticker})를 13F로 신고한 기관 자료를 아직 받지 못했습니다.`;
   const top = h.top.slice(0, 3).map((t) => firmName(t.name).ko ?? firmName(t.name).en);
   const own = h.pct != null ? `(상장주식의 ${h.pct.toFixed(1)}%)` : "";

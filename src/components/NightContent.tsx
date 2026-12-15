@@ -5,11 +5,11 @@ import { Fold } from "./Fold";
 import { FOMO_VISIBLE } from "@/lib/fear-greed";
 import { NightBoard } from "./NightBoard";
 import { UsHoldersPromo, type PromoItem } from "./UsHoldersPromo";
-import { US_STOCKS, famousTotal, logoOf } from "@/lib/us-stocks";
+import { US_STOCKS, famousTotal, firstFiling, logoOf } from "@/lib/us-stocks";
 
 /** 첫 화면 미장 종목 카드에 넣을 종목 목록(서버에서 만들어 작은 목록만 넘긴다) */
 function promoItems(): PromoItem[] {
-  return US_STOCKS.map((s) => ({
+  return US_STOCKS.filter((s) => !firstFiling(s)).map((s) => ({
     slug: s.slug,
     ko: s.ko,
     ticker: s.ticker,
