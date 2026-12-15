@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import { announce, clearStamp } from "@/lib/live-stamp";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -65,7 +66,9 @@ function Chart({ d }: { d: NightData }) {
   const pts = d.points;
   const x0 = d.window.start;
   // 장중에는 09:00 뒤로 지금까지 이어 그린다
-  const x1 = d.window.live ? chartEnd(d.window, pts[pts.length - 1][0]) : sparkEnd(d.window, pts[pts.length - 1][0]);
+  const x1 = d.window.live
+    ? chartEnd(d.window, pts[pts.length - 1][0])
+    : sparkEnd(d.window, pts[pts.length - 1][0]);
   const ys = pts
     .flatMap((p) => (p[2] != null ? [p[1], p[2]] : [p[1]]))
     .concat(d.base);
@@ -111,7 +114,12 @@ function Chart({ d }: { d: NightData }) {
   // 주말을 낀 구간(하루보다 긴 축)은 개장 표시 대신 토·일·월 날짜 경계를 표시한다(2026-11-10 SK)
   const long = x1 - x0 > 86_400_000;
   for (const [at, name] of [
-    ...(long ? [] : [[night, "야간 개장"] as const, ...(us ? [[us, "미국 개장"] as const] : [])]),
+    ...(long
+      ? []
+      : [
+          [night, "야간 개장"] as const,
+          ...(us ? [[us, "미국 개장"] as const] : []),
+        ]),
     [nightEnd, "야간 마감"] as const,
     ...(d.window.live ? [] : [[d.window.end, "정규장"] as const]),
     ...(long ? dayBounds(x0, x1).map((b) => [b.at, b.label] as const) : []),
@@ -274,7 +282,11 @@ const CAP_PICK = ["night", "NIGHT", "SMSN", "SKHX"];
  * heading: 카드 제목 태그. fixed: 검색용 고정 제목(/night의 h1). 주면 카드 제목을 이것으로 고정하고
  * 시각별 상태(야간·장중·주말 추정)는 옆에 작은 글씨로 붙인다 — 페이지 제목과 카드 제목이 두 번 보이지 않게(2026-11-24 SK)
  */
-export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; fixed?: string } = {}) {
+export function NightBoard({
+  heading = "h1",
+  fixed,
+  promo,
+}: { heading?: "h1" | "h2"; fixed?: string; promo?: ReactNode } = {}) {
   const Title = heading;
   const [d, setD] = useState<NightData | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -368,7 +380,8 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
             </div>
             {weekend && (
               <p className="muted small-note night-wk">
-                주말은 거래가 얇아 월요일 시가와의 오차가 평일보다 커질 수 있어요.
+                주말은 거래가 얇아 월요일 시가와의 오차가 평일보다 커질 수
+                있어요.
               </p>
             )}
             {d ? (
@@ -386,7 +399,9 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
                 마지막 갱신 뒤 자료를 받지 못했습니다.
               </p>
             )}
-            {d && state !== "day" && <NightContext pct={d.chgPct} at={d.updated} />}
+            {d && state !== "day" && (
+              <NightContext pct={d.chgPct} at={d.updated} />
+            )}
             <NightRecordLine refresh={d?.open != null ? 1 : 0} />
           </section>
         )}
@@ -401,6 +416,7 @@ export function NightBoard({ heading = "h1", fixed }: { heading?: "h1" | "h2"; f
         {!fixed && (
           <>
             <Poll weekend={weekend} />
+            {promo}
             <Wall />
             <Chat />
           </>
@@ -457,13 +473,21 @@ function kindOf(state: BoardState) {
 }
 
 /** 금요일 15:45에 시작한(주말을 낀) 구간인가 */
-const fromFriday = (d: NightData) => new Date(d.window.start + 9 * 3600_000).getUTCDay() === 5;
+const fromFriday = (d: NightData) =>
+  new Date(d.window.start + 9 * 3600_000).getUTCDay() === 5;
 
 function Main({ d }: { d: NightData }) {
   const state = boardState(d.window, d.updated);
   const t = tone(d.chg);
   const day = state === "day";
-  const basis = d.baseKind === "close" ? (state === "weekend" ? "금요일 종가 대비" : day ? "전일 종가 대비" : "주간 종가 대비") : "15:45 추정 대비";
+  const basis =
+    d.baseKind === "close"
+      ? state === "weekend"
+        ? "금요일 종가 대비"
+        : day
+          ? "전일 종가 대비"
+          : "주간 종가 대비"
+      : "15:45 추정 대비";
   return (
     <>
       {day && <MorningCheck d={d} />}
@@ -471,8 +495,10 @@ function Main({ d }: { d: NightData }) {
         <div>
           <p className="muted">
             {basis} ·{" "}
-            {day ? `오늘 밤 야간 추정은 ${hhmm(nextNightStart(d.updated))} 시작` : `개장까지 ${untilText(d.window.end, d.updated)}`} ·
-            Hyperliquid(KR200·EWY) 기반 추정(KRX 공식 시세 아님)
+            {day
+              ? `오늘 밤 야간 추정은 ${hhmm(nextNightStart(d.updated))} 시작`
+              : `개장까지 ${untilText(d.window.end, d.updated)}`}{" "}
+            · Hyperliquid(KR200·EWY) 기반 추정(KRX 공식 시세 아님)
           </p>
           <p className="night-price">
             {/* 순서: 포인트 · 등락값 · 등락률. 사람들이 말하고 공유하는 건 등락률이라 가장 크게(2026-11-11 SK) */}
@@ -489,7 +515,17 @@ function Main({ d }: { d: NightData }) {
         </div>
         <dl className="night-stats">
           <div>
-            <dt>{d.baseKind === "close" ? (state === "weekend" ? "금요일 종가" : day ? (fromFriday(d) ? "금요일 종가" : "전일 종가") : baseName(d)) : baseName(d)}</dt>
+            <dt>
+              {d.baseKind === "close"
+                ? state === "weekend"
+                  ? "금요일 종가"
+                  : day
+                    ? fromFriday(d)
+                      ? "금요일 종가"
+                      : "전일 종가"
+                    : baseName(d)
+                : baseName(d)}
+            </dt>
             <dd>{fmt(d.base)}</dd>
           </div>
           {d.at0600 != null && (
@@ -532,15 +568,33 @@ function MorningCheck({ d }: { d: NightData }) {
   if (est == null) return null;
   const open = d.open ?? null;
   const night = fromFriday(d) ? "주말" : "어젯밤";
-  if (open == null) return <p className="night-check muted">{night} 09:00 추정 {fmt(est)} vs 오늘 시가 · 집계 중(09:20쯤)</p>;
+  if (open == null)
+    return (
+      <p className="night-check muted">
+        {night} 09:00 추정 {fmt(est)} vs 오늘 시가 · 집계 중(09:20쯤)
+      </p>
+    );
   const errPct = (est / open - 1) * 100;
   // 방향: 추정과 시가가 전일 종가 대비 같은 쪽이었나(전일 종가를 받았을 때만)
-  const hit = d.baseKind === "close" ? Math.sign(est - d.base) === Math.sign(open - d.base) : null;
+  const hit =
+    d.baseKind === "close"
+      ? Math.sign(est - d.base) === Math.sign(open - d.base)
+      : null;
   return (
     <p className="night-check">
-      {night} 09:00 추정 <b className={tone(est - d.base)}>{fmt(est)}</b> vs 오늘 시가 <b className={tone(open - d.base)}>{fmt(open)}</b> · 오차{" "}
+      {night} 09:00 추정 <b className={tone(est - d.base)}>{fmt(est)}</b> vs
+      오늘 시가 <b className={tone(open - d.base)}>{fmt(open)}</b> · 오차{" "}
       {sign(errPct)}
-      {fmt(errPct)}%{hit != null && <> · <b className={hit ? "up" : "down"}>{hit ? "방향 맞음" : "방향 틀림"}</b></>}
+      {fmt(errPct)}%
+      {hit != null && (
+        <>
+          {" "}
+          ·{" "}
+          <b className={hit ? "up" : "down"}>
+            {hit ? "방향 맞음" : "방향 틀림"}
+          </b>
+        </>
+      )}
     </p>
   );
 }
