@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14",
- "since": "2026-11-14",
+ "updated": "2026-12-15",
+ "since": "2026-11-15",
  "window": 30,
  "failed": [],
  "investors": [
@@ -547,106 +547,160 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-14",
+  "asof": "2026-12-15",
   "trades": [
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "fund": "ARKK",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 10507981,
-    "value": 10507981
+    "ticker": "CRSP",
+    "name": "CRISPR THERAPEUTICS AG",
+    "kind": "buy",
+    "shares": 333806,
+    "value": 13161987
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "fund": "ARKK",
     "ticker": "SHOP",
     "name": "SHOPIFY INC - CLASS A",
     "kind": "sell",
-    "shares": 18096,
-    "value": 2918586
+    "shares": 32187,
+    "value": 5286099
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "fund": "ARKK",
-    "ticker": "XE",
-    "name": "X-ENERGY INC",
-    "kind": "buy",
-    "shares": 280176,
-    "value": 2176966
-   },
-   {
-    "date": "2026-12-14",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "ticker": "NVDA",
+    "name": "NVIDIA CORP",
     "kind": "sell",
-    "shares": 1291750,
-    "value": 1291750
+    "shares": 42518,
+    "value": 5256027
    },
    {
-    "date": "2026-12-14",
-    "fund": "ARKG",
-    "ticker": "SDGR",
-    "name": "SCHRODINGER INC",
-    "kind": "sell",
-    "shares": 32516,
-    "value": 736484
-   },
-   {
-    "date": "2026-12-14",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 708829,
-    "value": 708829
-   },
-   {
-    "date": "2026-12-14",
-    "fund": "ARKX",
-    "ticker": "LHX",
-    "name": "L3HARRIS TECHNOLOGIES INC",
-    "kind": "sell",
-    "shares": 2535,
-    "value": 674031
-   },
-   {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "fund": "ARKG",
     "ticker": "ARCT",
     "name": "ARCTURUS THERAPEUTICS HOLDIN",
     "kind": "buy",
-    "shares": 63321,
-    "value": 566089
+    "shares": 142284,
+    "value": 1279131
    },
    {
-    "date": "2026-12-14",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "exit",
-    "shares": 520246,
-    "value": 520246
+    "date": "2026-12-15",
+    "fund": "ARKG",
+    "ticker": "SDGR",
+    "name": "SCHRODINGER INC",
+    "kind": "sell",
+    "shares": 41083,
+    "value": 930525
    },
    {
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "fund": "ARKF",
+    "ticker": "",
+    "name": "OPENAI GROUP PBC SERIES C",
+    "kind": "sell",
+    "shares": 819,
+    "value": 812831
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 470859,
-    "value": 470860
+    "shares": 738095,
+    "value": 738095
    },
    {
-    "date": "2026-12-14",
-    "fund": "ARKX",
-    "ticker": "KTOS",
-    "name": "KRATOS DEFENSE & SECURITY",
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "HOOD",
+    "name": "ROBINHOOD MARKETS INC - A",
+    "kind": "sell",
+    "shares": 10784,
+    "value": 721985
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "ARK BITCOIN ETF HOLDCO (ARKF)",
+    "kind": "sell",
+    "shares": 29153,
+    "value": 448957
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKG",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 12984,
-    "value": 420811
+    "shares": 437990,
+    "value": 437990
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "KALSHI INC.",
+    "kind": "sell",
+    "shares": 288,
+    "value": 307309
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "new",
+    "shares": 261971,
+    "value": 261971
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKQ",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 84005,
+    "value": 84005
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 34827,
+    "value": 34827
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "",
+    "name": "BRERA HOLDINGS PLC WTS",
+    "kind": "sell",
+    "shares": 2018,
+    "value": 1372
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "SOLQ/U",
+    "name": "3IQ SOLANA STAKING ETF",
+    "kind": "sell",
+    "shares": 115,
+    "value": 532
+   },
+   {
+    "date": "2026-12-15",
+    "fund": "ARKF",
+    "ticker": "ETHQ/U",
+    "name": "3IQ ETHER STAKING ETF",
+    "kind": "sell",
+    "shares": 19,
+    "value": 108
    }
   ]
  }
