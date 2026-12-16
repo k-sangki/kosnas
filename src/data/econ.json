@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:57+09:00",
+ "updated": "2026-12-17T05:01+09:00",
  "rows": [
   {
    "d": "2026-12-03",
@@ -294,7 +294,7 @@
    "t": "08:30",
    "c": "United States",
    "n": "Core Retail Sales",
-   "a": "",
+   "a": "0.0%",
    "f": "-0.1%",
    "p": "0.6%"
   },
@@ -303,18 +303,18 @@
    "t": "08:30",
    "c": "United States",
    "n": "Retail Sales",
-   "a": "",
-   "f": "",
-   "p": "6.82%"
+   "a": "0.0%",
+   "f": "0.0%",
+   "p": "0.3%"
   },
   {
    "d": "2026-12-17",
    "t": "08:30",
    "c": "United States",
    "n": "Retail Sales",
-   "a": "",
-   "f": "0.0%",
-   "p": "0.2%"
+   "a": "6.20%",
+   "f": "",
+   "p": "6.90%"
   },
   {
    "d": "2026-12-17",
@@ -404,7 +404,7 @@
    "n": "Michigan Consumer Expectations",
    "a": "",
    "f": "58.8",
-   "p": "52.9"
+   "p": "58.8"
   },
   {
    "d": "2026-12-19",
@@ -467,7 +467,7 @@
    "n": "GDP",
    "a": "",
    "f": "4.3%",
-   "p": "2.2%"
+   "p": "4.3%"
   },
   {
    "d": "2026-12-24",
@@ -509,10 +509,55 @@
    "d": "2027-01-06",
    "t": "10:00",
    "c": "United States",
+   "n": "ISM Manufacturing PMI",
+   "a": "",
+   "f": "",
+   "p": "55.4"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "10:00",
+   "c": "United States",
+   "n": "ISM Manufacturing Prices",
+   "a": "",
+   "f": "",
+   "p": "70.2"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "10:00",
+   "c": "United States",
    "n": "JOLTS Job Openings",
    "a": "",
    "f": "",
    "p": "7.739M"
+  },
+  {
+   "d": "2027-01-07",
+   "t": "08:15",
+   "c": "United States",
+   "n": "ADP Nonfarm Employment Change",
+   "a": "",
+   "f": "",
+   "p": "76K"
+  },
+  {
+   "d": "2027-01-07",
+   "t": "10:00",
+   "c": "United States",
+   "n": "ISM Non-Manufacturing PMI",
+   "a": "",
+   "f": "",
+   "p": "55.8"
+  },
+  {
+   "d": "2027-01-07",
+   "t": "10:00",
+   "c": "United States",
+   "n": "ISM Non-Manufacturing Prices",
+   "a": "",
+   "f": "",
+   "p": "68.5"
   },
   {
    "d": "2027-01-28",
@@ -530,7 +575,7 @@
    "name": "브로드컴",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 1662,
+   "capB": 1671,
    "quarter": "Oct/2026",
    "f": 3.83,
    "n": 11,
@@ -550,7 +595,7 @@
    "name": "어도비",
    "date": "2026-12-09",
    "when": "after",
-   "capB": 80,
+   "capB": 77,
    "quarter": "Nov/2026",
    "f": 5.11,
    "n": 12,
@@ -563,7 +608,7 @@
    "name": "코스트코",
    "date": "2026-12-10",
    "when": "after",
-   "capB": 460,
+   "capB": 449,
    "quarter": "Nov/2026",
    "f": 4.92,
    "n": 11,
@@ -589,7 +634,7 @@
    "name": "오라클",
    "date": "2026-12-14",
    "when": "after",
-   "capB": 298,
+   "capB": 328,
    "quarter": "Nov/2026",
    "f": 1.89,
    "n": 10,
@@ -605,24 +650,11 @@
    "secUrl": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
   },
   {
-   "symbol": "BHP",
-   "name": "BHP",
-   "date": "2026-12-15",
-   "when": "",
-   "capB": 181,
-   "quarter": "Sep/2026",
-   "f": null,
-   "n": 1,
-   "a": null,
-   "s": null,
-   "ly": null
-  },
-  {
    "symbol": "MU",
    "name": "마이크론",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 838,
+   "capB": 842,
    "quarter": "Nov/2026",
    "f": 38.22,
    "n": 8,
@@ -638,13 +670,26 @@
    "name": "나이키",
    "date": "2026-12-17",
    "when": "after",
-   "capB": 51,
+   "capB": 50,
    "quarter": "Nov/2026",
    "f": 0.36,
    "n": 11,
    "a": null,
    "s": null,
    "ly": 0.53
+  },
+  {
+   "symbol": "BHP",
+   "name": "BHP",
+   "date": "2026-12-22",
+   "when": "",
+   "capB": 181,
+   "quarter": "Sep/2026",
+   "f": null,
+   "n": 2,
+   "a": null,
+   "s": null,
+   "ly": null
   }
  ],
  "dots": {
