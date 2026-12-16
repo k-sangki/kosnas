@@ -10,6 +10,7 @@ import {
   chartEnd,
   timeTicks,
   carryFactor,
+  basisFactor,
   frontExpiry,
   isExpiryDay,
   nightClose,
@@ -109,6 +110,16 @@ describe("만기·베이시스", () => {
   it("2026-10-22 배율은 만기까지 49일 몫(1.0023)", () => {
     expect(carryFactor(kst("2026-10-22T15:45:00"))).toBeCloseTo(1 + (0.0171 * 49) / 365, 10);
   });
+  it("basisFactor: 선물·현물 종가가 있으면 실측 베이시스(연말 배당락 백워데이션 포함)를 쓰고, 없거나 3% 초과면 carryFactor로 폴백", () => {
+    const t = kst("2026-12-16T15:45:00");
+    // 2026-12-16 실제 3월물 종가 765.45 / 현물 종가 771.85 = 0.991708 (-0.83% 백워데이션)
+    expect(basisFactor(t, 765.45, 771.85)).toBeCloseTo(765.45 / 771.85, 10);
+    // 현물 종가가 없으면 기존 carryFactor 폴백
+    expect(basisFactor(t, 765.45, null)).toBe(carryFactor(t));
+    expect(basisFactor(t, null, 771.85)).toBe(carryFactor(t));
+    // 3% 넘게 벗어나는 이상치면 carryFactor 폴백
+    expect(basisFactor(t, 700, 771.85)).toBe(carryFactor(t));
+  });
   it("만기일 밤만 주간 종가를 쓰지 않는다", () => {
     expect(isExpiryDay(nightWindow(kst("2026-12-10T20:00:00")))).toBe(true);
     expect(isExpiryDay(nightWindow(kst("2026-12-11T20:00:00")))).toBe(false);
@@ -167,6 +178,19 @@ describe("기준가 방식(2026-10-22 밤)", () => {
     const e = assemble(t, { ...win, live: true }, candles, { EWY: 151.37, KR200: 855.98 }, 60_000, { ...fair, oracle: 855.13 })!;
     expect(e.est).toBeCloseTo(855.13 * f, 1);
     expect(e.chgPct).toBeCloseTo(((855.13 * f) / 857 - 1) * 100, 1);
+  });
+
+  it("현물 종가(spotClose)가 주어지면 실측 베이시스(선물 종가 ÷ 현물 종가)로 백워데이션을 정확히 반영한다", () => {
+    const t = kst("2026-10-22T23:29:30");
+    const spotClose = 864.2; // 선물 종가 857 < 현물 864.2 (-0.83% 백워데이션 상황)
+    const e = assemble(t, { ...win, live: true }, candles, { EWY: 151.37, KR200: 864.2 }, 60_000, {
+      ...fair,
+      oracle: 864.2,
+      spotClose,
+    })!;
+    expect(e.factor).toBeCloseTo(857 / 864.2, 5);
+    expect(e.est).toBeCloseTo(857, 1);
+    expect(e.chgPct).toBeCloseTo(0, 1);
   });
 
   it("주간 종가가 15:45 추정값과 3% 넘게 다르면 15:45 추정값을 기준으로", () => {

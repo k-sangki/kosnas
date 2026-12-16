@@ -144,6 +144,20 @@ export function carryFactor(at: number) {
   return 1 + (CARRY_RATE * (frontExpiry(at) - at)) / DAY / 365;
 }
 
+/**
+ * 현물(KR200 기준가)을 최근월 선물 수준으로 바꾸는 배율.
+ * 그날 KRX 선물 종가(futClose)와 코스피200 현물 종가(spotClose)가 모두 있고 차이가 3% 안쪽이면
+ * 실측 배율(선물 종가 ÷ 현물 종가)을 써서 연말 배당락(3월물 백워데이션)·금리·베이시스 변화를 자동 반영한다.
+ * 둘 중 하나가 없거나(만기일·장 마감 직후 등) 3%를 넘게 벗어나면 이자율 기반 carryFactor()로 폴백한다.
+ */
+export function basisFactor(at: number, futClose?: number | null, spotClose?: number | null) {
+  if (futClose != null && futClose > 0 && spotClose != null && spotClose > 0) {
+    const r = futClose / spotClose;
+    if (Math.abs(r - 1) < 0.03) return r;
+  }
+  return carryFactor(at);
+}
+
 /** 그날이 분기 선물 만기일인가(그날 주간 종가는 끝나는 월물이라 기준으로 쓰지 않는다) */
 export const isExpiryDay = (win: NightWindow) => frontExpiry(win.start - MIN) === win.start;
 
@@ -526,6 +540,8 @@ export type FairInput = {
   prem: Premium[];
   /** 그날 KRX 코스피200 선물 주간 종가(받았을 때) */
   close: number | null;
+  /** 그날 KRX 코스피200 현물 종가(받았을 때 — 선물 종가 ÷ 현물 종가로 실측 베이시스 계산) */
+  spotClose?: number | null;
 };
 
 /**
@@ -541,7 +557,7 @@ export function assemble(
   fair?: FairInput,
 ): NightData | null {
   const close = nightClose(win);
-  const factor = carryFactor(win.start);
+  const factor = basisFactor(win.start, fair?.close, fair?.spotClose);
   // 장중(구간이 끝난 뒤)에는 추정선을 지금까지 잇는다
   const until = win.live ? win.end : now;
   const f = fair ? buildFair(candles.EWY ?? [], candles.KR200 ?? [], win, premiumAt(fair.prem, fair.premium), factor, step, until) : null;
