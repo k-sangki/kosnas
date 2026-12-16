@@ -5434,6 +5434,10 @@ body:has(.tabbar) .toast {
 }
 .mkt-switch a {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   padding: 8px 0;
   border-radius: 9px;
   text-align: center;

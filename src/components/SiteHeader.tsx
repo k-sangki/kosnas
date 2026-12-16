@@ -3,6 +3,7 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { TAB_NAME } from "@/lib/session";
 import { KrFlag } from "./KrFlag";
+import { UsFlag } from "./UsFlag";
 import { HeaderClock } from "./HeaderClock";
 
 export function SiteHeader({
@@ -45,6 +46,7 @@ export function SiteHeader({
         <nav className="mkt-switch" aria-label="시장 고르기">
           {(["kr", "us"] as const).map((t) => (
             <Link key={t} href={`/${t}`} aria-current={active === t ? "page" : undefined}>
+              {t === "kr" ? <KrFlag /> : <UsFlag />}
               {TAB_NAME[t]}
             </Link>
           ))}
