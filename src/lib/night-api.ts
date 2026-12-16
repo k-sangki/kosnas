@@ -12,7 +12,8 @@ import {
   US_WEEKEND_COINS,
   refPrice,
   fxRefTime,
-  closeBy,
+  kstIsoDay,
+  currentFxSlot,
   weekendRef,
   HL_INFO,
   INPUTS,
@@ -25,6 +26,7 @@ import {
   stepFor,
   windowSpark,
   priceAt,
+  type FxSlot,
   type NightInput,
   type Candle,
   type NightData,
@@ -260,70 +262,46 @@ async function stockOpensFor(cache: Cache | undefined, base: string, now: number
 }
 
 /**
- * 원/달러 등락 기준. trade.xyz 원/달러 무기한선물은 체결이 없어(2026-12-08 30일 체결 0) 봉이 비고, 24시간 전 가격(prevDayPx) 대비로는
- * 국내 앱과 기준이 달라 거의 0.0%였다(2026-12-14 토스 −0.57% 대 +0.03%). 야후 KRW=X 5분봉에서 지금 값과 전 거래일 서울 15:30 값을 읽는다.
- * 삼성전자·SK하이닉스·현대차의 15:30 이후 환율 변동도 같은 5분봉에서 읽어 반영한다. 1분 둔다.
+ * 원/달러 기준 환율. trade.xyz 원/달러 무기한선물(xyz:KRW)은 체결이 없어 캔들이 비지만,
+ * metaAndAssetCtxs의 oraclePx는 매초 실시간 원/달러를 제공한다.
+ * NightRecord Durable Object의 alarm()이 평일 09:00·15:30 KST의 xyz:KRW 오라클을 저장하고,
+ * 여기서는 저장된 기준 환율과 현재 xyz:KRW 오라클(5초 갱신)을 같은 원천끼리 비교해 등락률·종목 환율 변동을 계산한다.
  */
-export function fxCandlesFromChart(j: unknown): Candle[] {
-  const r = (j as { chart?: { result?: { timestamp?: number[]; indicators?: { quote?: { close?: (number | null)[] }[] } }[] } })?.chart?.result?.[0];
-  const ts = r?.timestamp ?? [];
-  const cl = r?.indicators?.quote?.[0]?.close ?? [];
-  const cs: Candle[] = [];
-  ts.forEach((t, i) => {
-    const c = cl[i];
-    if (c != null && c > 0) cs.push({ t: t * 1000, c });
-  });
-  return cs;
-}
-
-/** 5분봉에서 at까지 끝난 마지막 종가. 기준 시각 앞뒤 한 시간 안에 봉이 없으면(자료 빠짐) null */
-export function fxAt(cs: readonly Candle[], at: number): number | null {
-  const close = closeBy(cs, at, 5 * MIN);
-  if (close == null || !cs.some((k) => Math.abs(k.t - at) <= 60 * MIN)) return null;
-  return close;
-}
-
-export function fxFromChart(j: unknown, now: number): { now: number; close: number } | null {
-  const cs = fxCandlesFromChart(j);
-  if (!cs.length) return null;
-  const close = fxAt(cs, fxRefTime(now));
-  if (close == null) return null;
-  const last = cs[cs.length - 1].c;
-  return Math.abs(last / close - 1) < 0.1 ? { now: last, close } : null;
-}
-
-export type FxRates = {
-  now: number;
-  /** 전 거래일 서울 15:30 종가 (원/달러 카드 등락 기준) */
+export type FxSnap = {
+  /** 전 거래일 서울 15:30 xyz:KRW 오라클 (원/달러 카드 등락 기준) */
   close: number | null;
-  /** 야간 구간 기준일 15:30 환율 (삼성·하이닉스·현대차 KRX 종가 환산 기준) */
+  /** 야간 구간 기준일 15:30 xyz:KRW 오라클 (삼성·하이닉스·현대차 KRX 종가 환산 기준) */
   atClose: number | null;
-  /** 다음 거래일 09:00 환율 (장중 적중 기록용) */
+  /** 다음 거래일 09:00 xyz:KRW 오라클 (장중 적중 기록용) */
   atOpen: number | null;
 };
 
-export function fxRatesFromChart(j: unknown, now: number, win: NightWindow): FxRates | null {
-  const cs = fxCandlesFromChart(j);
-  if (!cs.length) return null;
-  const last = cs[cs.length - 1].c;
-  const sane = (v: number | null) => (v != null && Math.abs(last / v - 1) < 0.1 ? v : null);
-  return {
-    now: last,
-    close: sane(fxAt(cs, fxRefTime(now))),
-    atClose: sane(fxAt(cs, win.start - KRX_CLOSE_LAG)),
-    atOpen: !win.live ? sane(fxAt(cs, win.end)) : null,
-  };
+export type FxStore = {
+  read(q: { closeDay: string; atCloseDay: string; atOpenDay: string | null }): Promise<FxSnap | null>;
+  save?(day: string, slot: FxSlot, rate: number): Promise<void>;
+};
+
+/** Hyperliquid trade.xyz에서 현재 xyz:KRW 오라클(fallback markPx)을 읽는다(NightRecord alarm() 전용) */
+export async function fetchKrwOracle(): Promise<number | null> {
+  const ctx = await info<[{ universe: { name: string }[] }, HlCtx[]]>({ type: "metaAndAssetCtxs", dex: DEX });
+  const i = ctx[0].universe.findIndex((u) => u.name === `${DEX}:KRW`);
+  if (i < 0) return null;
+  const v = Number(ctx[1][i]?.oraclePx ?? ctx[1][i]?.markPx);
+  return Number.isFinite(v) && v > 0 ? v : null;
 }
 
-async function fxFor(cache: Cache | undefined, base: string, now: number, win: NightWindow) {
-  const key = new Request(new URL(`/api/night/fx-krw2?${fxRefTime(now)}-${win.start}-${win.live ? 1 : 0}`, base).toString());
+async function fxFor(cache: Cache | undefined, base: string, now: number, win: NightWindow, store: FxStore | undefined): Promise<FxSnap | null> {
+  if (!store) return null;
+  const closeDay = kstIsoDay(fxRefTime(now));
+  const atCloseDay = kstIsoDay(win.start - KRX_CLOSE_LAG);
+  const atOpenDay = !win.live ? kstIsoDay(win.end) : null;
+  const key = new Request(new URL(`/api/night/fx-do?${closeDay}-${atCloseDay}-${atOpenDay ?? ""}`, base).toString());
   const hit = await cache?.match(key).catch(() => undefined);
-  if (hit) return (await hit.json()) as FxRates | null;
-  const j = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/KRW=X?interval=5m&range=7d", { headers: { "User-Agent": "Mozilla/5.0" } })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null);
-  const got = fxRatesFromChart(j, now, win);
-  await cache?.put(key, Response.json(got, { headers: { "Cache-Control": "public, max-age=60" } })).catch(() => undefined);
+  if (hit) return (await hit.json()) as FxSnap | null;
+  const got = await store.read({ closeDay, atCloseDay, atOpenDay }).catch(() => null);
+  const full = got != null && got.close != null && got.atClose != null && (atOpenDay == null || got.atOpen != null);
+  // 필요한 스냅샷이 모두 채워졌으면 1시간, 아직 알람 전이면 1분만 캐시한다
+  await cache?.put(key, Response.json(got, { headers: { "Cache-Control": `public, max-age=${full ? 3600 : 60}` } })).catch(() => undefined);
   return got;
 }
 
@@ -360,11 +338,11 @@ async function closeFor(cache: Cache | undefined, base: string, now: number, win
 
 type HlCtx = { markPx?: string; oraclePx?: string; prevDayPx?: string; premium?: string | null };
 
-async function load(now: number, cache: Cache | undefined, base: string) {
+async function load(now: number, cache: Cache | undefined, base: string, fxStore?: FxStore) {
   const win = nightWindow(now);
   const step = stepFor(win, now);
   const interval = step === 60_000 ? "1m" : "5m";
-  // 거래가 드문 종목(원/달러 등)도 15:45 직전 체결가를 찾도록 두 시간 앞부터 받는다
+  // 거래가 드문 종목도 15:45 직전 체결가를 찾도록 두 시간 앞부터 받는다
   const from = win.start - 120 * MIN;
   const [ctx, { candles, prem }, closes, extraCandles, mids, stockClose, open, stockOpen, fx] = await Promise.all([
     info<[{ universe: { name: string }[] }, HlCtx[]]>({ type: "metaAndAssetCtxs", dex: DEX }),
@@ -376,7 +354,7 @@ async function load(now: number, cache: Cache | undefined, base: string) {
     stockClosesFor(cache, base, now, win).catch(() => ({}) as Record<string, number | null>),
     openFor(cache, base, now, win).catch(() => null),
     stockOpensFor(cache, base, now, win).catch(() => ({}) as Record<string, number | null>),
-    fxFor(cache, base, now, win).catch(() => null),
+    fxFor(cache, base, now, win, fxStore).catch(() => null),
   ]);
   const marks: Record<string, number | null> = {};
   const extra: NonNullable<NightData["extra"]> = {};
@@ -402,11 +380,11 @@ async function load(now: number, cache: Cache | undefined, base: string) {
     return { price, prev: prev > 0 ? prev : null, ...(ref && prevAt ? { prevAt } : {}), ...(s ?? {}), ...(wk ? { wk } : {}), ...(fri ? { fri } : {}) };
   };
   let kr200: HlCtx | undefined;
-  let krwPrev = 0;
+  let krwCtx: HlCtx | undefined;
   ctx[0].universe.forEach((u, i) => {
     const c = u.name.replace(`${DEX}:`, "");
     if (c === "KR200") kr200 = ctx[1][i];
-    if (c === "KRW") krwPrev = Number(ctx[1][i]?.prevDayPx) || 0;
+    if (c === "KRW") krwCtx = ctx[1][i];
     if (coins.includes(c as (typeof coins)[number])) marks[c] = markOf(ctx[1][i]);
     if ((EXTRA_COINS as readonly string[]).includes(c) || (US_INDEX_COINS as readonly string[]).includes(c)) {
       const price = markOf(ctx[1][i]);
@@ -422,6 +400,17 @@ async function load(now: number, cache: Cache | undefined, base: string) {
   }
   const num = (v: string | null | undefined) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
   const oracle = num(kr200?.oraclePx);
+  const krwPrev = Number(krwCtx?.prevDayPx) || 0;
+  const krwOracle = num(krwCtx?.oraclePx) ?? marks.KRW ?? null;
+  // 09:00·15:30 KST 스냅샷 구간에 요청이 들어오면 alarm() 보조로 1회만 저장해 둔다(이미 저장돼 있으면 무시)
+  const fxSlot = currentFxSlot(now);
+  if (fxSlot && krwOracle && krwOracle > 0 && fxStore?.save) {
+    const skey = new Request(new URL(`/api/night/fx-saved?${fxSlot.day}-${fxSlot.slot}`, base).toString());
+    if (!(await cache?.match(skey).catch(() => undefined))) {
+      await fxStore.save(fxSlot.day, fxSlot.slot, krwOracle).catch(() => undefined);
+      await cache?.put(skey, new Response("1", { headers: { "Cache-Control": "public, max-age=3600" } })).catch(() => undefined);
+    }
+  }
   const data = assemble(now, win, candles, marks, step, {
     oracle: oracle && oracle > 0 ? oracle : null,
     premium: num(kr200?.premium),
@@ -432,18 +421,20 @@ async function load(now: number, cache: Cache | undefined, base: string) {
   if (!data) return data;
   // 원화 환산 종목(삼성전자·SK하이닉스·현대차): 등락률을 그날 KRX 종가 대비로(국내 앱의 시간외 시세와 같은 기준).
   // 종가 시각(15:30) 원화 환산값 대비 배율을 종가에 곱한다 — 환율·웃돈으로 생기는 수준 차이(11/11 약 1%)를 지우고 밤사이 환율 변동은 반영한다.
-  // trade.xyz KRW 무기한선물은 체결이 없어 캔들이 비므로, 야후 KRW=X 5분봉의 15:30 환율과 지금 환율을 우선 쓴다(같은 원천끼리 비교).
+  // NightRecord DO에 저장된 15:30 xyz:KRW 오라클과 현재 xyz:KRW 오라클(5초 갱신)을 같은 원천끼리 비교한다.
   const closeAt = win.start - KRX_CLOSE_LAG;
-  const fxNow = fx?.atClose != null ? fx.now : data.inputs.find((i) => i.coin === "KRW")?.price;
-  const fxClose = fx?.atClose ?? priceAt(candles.KRW ?? [], closeAt)?.c;
+  const fxNow = krwOracle ?? data.inputs.find((i) => i.coin === "KRW")?.price;
+  const saneFx = (v: number | null | undefined) => (v != null && fxNow != null && Math.abs(fxNow / v - 1) < 0.1 ? v : null);
+  const fxClose = saneFx(fx?.atClose) ?? priceAt(candles.KRW ?? [], closeAt)?.c;
+  const fxDayClose = saneFx(fx?.close);
   const inputs = data.inputs
     .map((i) => toKrxClose(i, stockClose[i.coin], priceAt(candles[i.coin] ?? [], closeAt)?.c, fxNow, fxClose))
-    // 원/달러: 전 거래일 서울 15:30 종가 대비(야후 KRW=X, 국내 앱과 같은 기준). 못 받으면 원천의 24시간 전 가격 대비
+    // 원/달러: 전 거래일 15:30 KST xyz:KRW 오라클 대비(국내 앱과 같은 기준). 스냅샷이 없으면 원천의 24시간 전 가격 대비
     .map((i) =>
       i.coin !== "KRW"
         ? i
-        : fx && fx.close != null
-          ? { ...i, chg: Math.round((fx.now / fx.close - 1) * 10000) / 100, fxClose: Math.round(fx.close * 100) / 100 }
+        : fxNow != null && fxDayClose != null
+          ? { ...i, chg: Math.round((fxNow / fxDayClose - 1) * 10000) / 100, fxClose: Math.round(fxDayClose * 100) / 100 }
           : i.chg == null && krwPrev > 0
             ? { ...i, chg: Math.round((i.price / krwPrev - 1) * 10000) / 100 }
             : i,
@@ -451,7 +442,7 @@ async function load(now: number, cache: Cache | undefined, base: string) {
   // 장중: 원화 환산 종목의 09:00 추정 원화 가격과 오늘 KRX 시가(적중 기록용)
   const stocks: NonNullable<NightData["stocks"]> = {};
   if (!win.live) {
-    const fx9 = fx?.atClose != null ? fx.atOpen : priceAt(candles.KRW ?? [], win.end)?.c;
+    const fx9 = saneFx(fx?.atClose) != null ? saneFx(fx?.atOpen) : priceAt(candles.KRW ?? [], win.end)?.c;
     for (const coin of Object.keys(KRX_CODES)) {
       const close = stockClose[coin];
       if (!close) continue;
@@ -466,13 +457,13 @@ async function load(now: number, cache: Cache | undefined, base: string) {
   return { ...data, inputs, extra, ...(win.live ? {} : { open: opened, stocks }) };
 }
 
-export async function nightGET(req: Request) {
+export async function nightGET(req: Request, fxStore?: FxStore) {
   const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
   const key = new Request(new URL("/api/night", req.url).toString());
   const hit = await cache?.match(key).catch(() => undefined);
   if (hit) return hit;
   try {
-    const data = await load(Date.now(), cache, req.url);
+    const data = await load(Date.now(), cache, req.url, fxStore);
     if (!data) return Response.json({ error: "기준 시각 자료가 없습니다" }, { status: 503 });
     const res = Response.json(data, { headers: { "Cache-Control": `public, max-age=${TTL}` } });
     await cache?.put(key, res.clone()).catch(() => undefined);

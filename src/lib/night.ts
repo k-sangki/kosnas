@@ -466,6 +466,35 @@ export function fxRefTime(now: number): number {
   return ref;
 }
 
+/** KST 날짜(YYYY-MM-DD) */
+export const kstIsoDay = (ms: number) => new Date(ms + KST).toISOString().slice(0, 10);
+
+export type FxSlot = "0900" | "1530";
+
+/** 다음 평일 09:00 또는 15:30 KST 시각(Durable Object alarm 예약용, now보다 엄격히 뒤) */
+export function nextFxAlarm(now: number): number {
+  let day = kstMidnight(now);
+  for (let i = 0; i < 8; i++, day += DAY) {
+    if (!isWeekday(day)) continue;
+    for (const off of [9 * HOUR, 15 * HOUR + 30 * MIN]) {
+      const at = day + off;
+      if (at > now) return at;
+    }
+  }
+  return now + DAY;
+}
+
+/** 평일 09:00(08:59~09:15) 또는 15:30(15:29~15:45) 스냅샷 구간이면 해당 날짜·슬롯을 돌려준다 */
+export function currentFxSlot(now: number): { day: string; slot: FxSlot } | null {
+  if (!isWeekday(now)) return null;
+  const d = new Date(now + KST);
+  const hm = d.getUTCHours() * 60 + d.getUTCMinutes();
+  const day = d.toISOString().slice(0, 10);
+  if (hm >= 8 * 60 + 59 && hm < 9 * 60 + 15) return { day, slot: "0900" };
+  if (hm >= 15 * 60 + 29 && hm < 15 * 60 + 45) return { day, slot: "1530" };
+  return null;
+}
+
 /** 봉(시작 시각 t, 길이 len) 가운데 at까지 끝난 마지막 봉의 종가 */
 export function closeBy(cs: readonly Candle[], at: number, len: number): number | null {
   let v: number | null = null;
