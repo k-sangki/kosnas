@@ -94,7 +94,7 @@ export function UsStockPage({ s, extra }: { s: UsStock; extra?: LiveQuote }) {
             <StockLogo src={logoOf(s)} name={s.ko} size={44} />
             <h1 className="night-title">
               {s.full} <span className="muted">{s.ticker}</span>
-              <small>주가 · 기관 보유</small>
+              <small>주가 · 누가 얼마나 가졌나</small>
             </h1>
           </div>
           <UsStockQuote ticker={s.ticker} />
