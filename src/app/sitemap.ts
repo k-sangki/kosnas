@@ -28,12 +28,12 @@ type Entry = MetadataRoute.Sitemap[number];
  * 이 페이지들의 글을 고치면 여기 날짜도 함께 고친다.
  */
 const PAGE_DATES = {
-  home: "2026-12-14",
+  home: "2026-12-16",
   night: "2026-12-14",
   nightStock: "2026-12-14",
   live: "2026-12-14",
   weekendOil: "2026-12-14",
-  us: "2026-12-15",
+  us: "2026-12-16",
 } as const;
 
 const KST = 9 * 3600_000;

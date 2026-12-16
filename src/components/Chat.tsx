@@ -136,7 +136,7 @@ const noop = () => () => {};
 
 export function Chat() {
   const admin = useSyncExternalStore(noop, readAdmin, () => "");
-  if (!CHAT_ENABLED && !admin) return null;
+  if (!CHAT_ENABLED) return null;
   return <ChatCard admin={admin} />;
 }
 
@@ -172,7 +172,6 @@ function ChatCard({ admin }: { admin: string }) {
           <span className="chat-title">
             <i className={`chat-dot${room.conn === "open" ? " live" : ""}`} aria-hidden />
             실시간 채팅
-            {!CHAT_ENABLED && <span className="chat-admin-note">운영자에게만 보임</span>}
           </span>
         </span>
         <span className="chat-head-right">

@@ -1,8 +1,12 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { WALL_GAP_MS, WALL_MAX, WALL_PER_DAY, WALL_REPLY_GAP_MS, WALL_REPLY_PER_DAY, checkWallText, isPromo, nickFromBytes, isThumb, isVoterId, wallDay, wallLimit } from "./wall";
+import { WALL_ENABLED, WALL_GAP_MS, WALL_MAX, WALL_PER_DAY, WALL_REPLY_GAP_MS, WALL_REPLY_PER_DAY, checkWallText, isPromo, nickFromBytes, isThumb, isVoterId, wallDay, wallLimit } from "./wall";
 
 describe("오늘의 한 줄 규칙", () => {
+  it("오늘의 한마디는 기본 비활성화(WALL_ENABLED=false)", () => {
+    expect(WALL_ENABLED).toBe(false);
+  });
+
   it("담벼락 날짜는 아침 8시(KST)에 바뀐다", () => {
     // 2026-11-17 07:59 KST = 2026-11-16 22:59 UTC
     expect(wallDay(Date.UTC(2026, 10, 16, 22, 59))).toBe("2026-11-16");

@@ -410,7 +410,6 @@ export function NightBoard({
           d={d}
           excludeCoins={fixed ? ["NIGHT"] : undefined}
           title={fixed ? "야간선물과 함께 보는 핵심 시세" : undefined}
-          showGuide={!fixed}
         />
         {/* 커뮤니티(투표·한 줄·채팅)는 첫 화면 전용 */}
         {!fixed && (
