@@ -3,6 +3,13 @@
  * 메시지는 24시간 또는 최근 300개까지만 두고, 링크는 받지 않고, 욕설은 가린다.
  */
 
+/**
+ * 실시간 채팅 켜기/끄기. 화면(Chat.tsx)과 서버(worker/chat-room.ts)가 함께 본다.
+ * 애드센스 승인 전까지 꺼 둔다: 화면에서 감추고 운영자 키 없는 접속·쓰기·신고도 서버에서 막는다.
+ * 다시 켜려면 true.
+ */
+export const CHAT_ENABLED = false;
+
 export const MAX_TEXT = 200;
 export const MAX_NICK = 12;
 export const KEEP_MS = 24 * 3600_000;

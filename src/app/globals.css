@@ -588,6 +588,7 @@ body:has(.fab-bar) .foot {
   font-size: 14px;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
 }
 .top-nav-scr {
   display: inline-flex;
@@ -600,38 +601,61 @@ body:has(.fab-bar) .foot {
   flex: none;
   border-radius: 2px;
 }
-/* 탭 4개가 좁은 휴대폰에 들어가게 */
-@media (max-width: 430px) {
+/* 탭 4개(대시보드·시장·조건검색·가이드) + 갱신 시계가 좁은 화면에서 깨지지 않게 */
+@media (max-width: 560px) {
   .top-nav {
     gap: 2px;
   }
   .top-nav a {
     padding: 6px 8px;
     font-size: 13px;
-    letter-spacing: -0.03em;
-  }
-  .theme-toggle {
-    width: 30px;
-    margin-left: 4px;
-  }
-}
-@media (max-width: 374px) {
-  .top-nav {
-    gap: 0;
-  }
-  .top-nav a {
-    padding: 6px 5px;
-    font-size: 12px;
-  }
-  .topbar .logo {
-    font-size: 18px;
-  }
-  .theme-toggle {
-    width: 28px;
-    height: 30px;
+    letter-spacing: -0.02em;
   }
   .top-nav-scr .kr-flag {
     display: none;
+  }
+}
+@media (max-width: 500px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 0 6px;
+    row-gap: 8px;
+  }
+  .topbar .brand {
+    order: 1;
+  }
+  .topbar .hclock {
+    order: 2;
+    margin-left: 8px;
+  }
+  .topbar .theme-toggle {
+    order: 3;
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+  }
+  .topbar .top-nav {
+    order: 4;
+    flex: 1 0 100%;
+    margin-left: 0;
+    gap: 2px;
+  }
+  .topbar .top-nav a {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 359px) {
+  .topbar .logo {
+    font-size: 19px;
+  }
+  .topbar .top-nav a {
+    font-size: 12px;
+    padding: 7px 2px;
   }
 }
 .top-nav a[aria-current="page"] {
@@ -5421,30 +5445,19 @@ body:has(.tabbar) .toast {
   background: var(--card);
   color: var(--ink);
 }
+/* 좁은 휴대폰에서는 시계 글자를 살짝 줄인다 */
 @media (max-width: 374px) {
   .hclock {
     margin-left: 6px;
   }
   .hclock small {
-    font-size: 9.5px;
+    font-size: 10.5px;
   }
 }
 .topbar .hclock,
 .topbar .theme-toggle,
 .topbar .brand {
   flex: none;
-}
-/* 시계가 들어갈 자리: 휴대폰에서는 조건검색 국기를 빼고 탭 안쪽 여백을 줄인다 */
-@media (max-width: 430px) {
-  .hclock {
-    margin-left: 8px;
-  }
-  .top-nav a {
-    padding: 6px 7px;
-  }
-  .top-nav-scr .kr-flag {
-    display: none;
-  }
 }
 .brief-day h2 {
   margin: 0 0 6px;

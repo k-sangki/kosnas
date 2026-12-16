@@ -192,7 +192,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     }),
-    at("/privacy", { changeFrequency: "yearly", priority: 0.2 }),
+    at("/terms", {
+      lastModified: day("2026-12-16"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    }),
+    at("/privacy", {
+      lastModified: day("2026-12-16"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    }),
     at("/contact", { changeFrequency: "yearly", priority: 0.2 }),
   ];
 }

@@ -243,8 +243,7 @@ export function NightContent({ page = "home" }: { page?: "home" | "night" }) {
             <Link href="/us">미국 증시</Link> ·{" "}
             <Link href="/econ">경제지표</Link> ·{" "}
             <Link href="/schedule">주요 일정</Link> ·{" "}
-            <Link href="/investors">유명 투자자</Link> ·{" "}
-            <Link href="/guide">투자 가이드</Link>
+            <Link href="/investors">유명 투자자</Link>
           </p>
           <p className="muted small-note">
             종목별 밤사이 가격:{" "}

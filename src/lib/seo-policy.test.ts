@@ -20,6 +20,7 @@ describe("sitemap 정책 회귀 테스트", () => {
     expect(entries.length).toBeGreaterThan(0);
     expect(urlSet.size).toBe(urls.length);
     expect(urlSet.has(ORIGIN)).toBe(true);
+    expect(urlSet.has(`${ORIGIN}/terms`)).toBe(true);
 
     for (const u of urls) {
       expect(u.startsWith(ORIGIN), u).toBe(true);

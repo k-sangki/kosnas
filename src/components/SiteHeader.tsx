@@ -35,6 +35,9 @@ export function SiteHeader({
             <KrFlag />
             <span>조건검색</span>
           </Link>
+          <Link href="/guide" aria-current={active === "guide" ? "page" : undefined}>
+            가이드
+          </Link>
         </nav>
         <ThemeToggle />
       </header>
@@ -64,12 +67,12 @@ export function SiteFooter() {
         종목의 매수·매도를 권하지 않으며 투자 판단과 그 결과의 책임은 이용자
         본인에게 있습니다.
       </p>
-      <nav className="foot-links">
+      <nav className="foot-links" aria-label="사이트 안내 및 정책">
         <Link href="/about">소개</Link>
-        <Link href="/guide">가이드</Link>
-        <Link href="/updates">업데이트 기록</Link>
+        <Link href="/terms">이용약관</Link>
         <Link href="/privacy">개인정보처리방침</Link>
         <Link href="/contact">문의</Link>
+        <Link href="/updates">업데이트 기록</Link>
       </nav>
       <p>© KosNas</p>
     </footer>
