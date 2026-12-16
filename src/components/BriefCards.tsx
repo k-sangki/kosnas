@@ -11,7 +11,7 @@ import { SLOTS, kstStamp, latestBrief, type Brief } from "@/lib/brief";
  * 내용은 지수 기록이 아니라 지난밤·주말에 있었던 일 중 앞으로 볼 것(SK 기준).
  */
 export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
   const row = useRef<HTMLDivElement>(null);
   if (!brief || !brief.cards.length) return null;
   const n = brief.cards.length;
@@ -41,9 +41,9 @@ export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
       <div className="brief-row" ref={row}>
         {brief.cards.map((c, i) => (
           <article
-            className={`brief-card g${i % 4}${open === i ? " open" : ""}`}
+            className={`brief-card g${i % 4}${open ? " open" : ""}`}
             key={i}
-            onClick={() => setOpen(open === i ? null : i)}
+            onClick={() => setOpen((v) => !v)}
           >
             <div className="brief-head">
               <h3>{c.head}</h3>
