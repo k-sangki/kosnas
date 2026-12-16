@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/live/[slug]">): P
     // 미국 개별 종목은 시세보다 13F 보유 기관이 중심(2026-12-15 SK: 시세·등락만 보여 주는 곳은 많다)
     const extra = findLiveQuote(slug);
     return pageMeta({
-      title: `${s.full} 주가 - 지금 누가 얼마나 가지고 있을까?`,
+      title: `${s.full} - 지금 누가 얼마나 가지고 있을까?`,
       description: `${holdersSummary(s)} ${s.ko} 실시간 주가·등락률과 기관별 보유 금액·지분율·비중을 함께 봅니다.`,
       keywords: [
         `${s.ko} 주가`,
