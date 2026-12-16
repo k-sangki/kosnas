@@ -11,7 +11,7 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore 빌드 산출물
 import handler from "../.open-next/worker.js";
-import { nightGET } from "../src/lib/night-api";
+import { nightGET, type FxSnap, type FxStore } from "../src/lib/night-api";
 import type { NightData } from "../src/lib/night";
 import { nightImage, pollImage } from "../src/lib/og-image";
 import type { PollState } from "../src/lib/poll";
@@ -36,6 +36,30 @@ type Env = {
 };
 
 export { ChatRoom, PollRoom, NightRecord, WallRoom };
+
+/** NightRecord DO에 저장된 평일 09:00·15:30 KST xyz:KRW 오라클 스냅샷을 읽고 보조 저장한다 */
+function fxStoreOf(env: Env): FxStore {
+  const stub = () => env.RECORD.get(env.RECORD.idFromName("main"));
+  return {
+    async read({ closeDay, atCloseDay, atOpenDay }) {
+      const u = new URL("https://kosnas.com/__fx");
+      u.searchParams.set("closeDay", closeDay);
+      u.searchParams.set("atCloseDay", atCloseDay);
+      if (atOpenDay) u.searchParams.set("atOpenDay", atOpenDay);
+      const r = await stub().fetch(new Request(u.toString()));
+      return r.ok ? ((await r.json()) as FxSnap) : null;
+    },
+    async save(day, slot, rate) {
+      await stub().fetch(
+        new Request("https://kosnas.com/__fx", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ day, slot, rate }),
+        }),
+      );
+    },
+  };
+}
 
 /** /api/night-record: 기록 요약. 엣지에 2분 담는다 */
 async function recordGET(req: Request, env: Env) {
@@ -126,7 +150,7 @@ async function ogImage(req: Request, env: Env, kind: "night" | "poll") {
   try {
     let png: Uint8Array;
     if (kind === "night") {
-      const r = await nightGET(new Request(`${origin}/api/night`));
+      const r = await nightGET(new Request(`${origin}/api/night`), fxStoreOf(env));
       if (!r.ok) throw new Error(`night ${r.status}`);
       png = await nightImage((await r.json()) as NightData);
     } else {
@@ -155,7 +179,7 @@ function withVersion(res: Response, version: string) {
 }
 
 async function page(req: Request, env: Env, ctx: ExecutionContext) {
-  return withVersion(withLiveOg(req, await withSnapshot(req, await cachedPage(req, env, ctx))), versionOf(env));
+  return withVersion(withLiveOg(req, await withSnapshot(req, await cachedPage(req, env, ctx), env)), versionOf(env));
 }
 
 /** 미리 넣는 값을 엣지에 두는 시간(초). 화면은 따로 실시간으로 받는다 */
@@ -176,7 +200,7 @@ async function readJson<T>(get: (r: Request) => Promise<Response>, url: string):
  * 페이지 HTML 캐시는 그대로 두고 내보낼 때만 바꾼다. 자료(night·us)는 1분 엣지 캐시에 담아 페이지마다 다시 계산하지 않는다.
  * 자료를 못 받으면 원래 글자 그대로 둔다.
  */
-async function withSnapshot(req: Request, res: Response) {
+async function withSnapshot(req: Request, res: Response, env: Env) {
   if (res.status !== 200 || !(res.headers.get("content-type") ?? "").startsWith("text/html")) return res;
   const u = new URL(req.url);
   const need = snapNeeds(u.pathname);
@@ -188,8 +212,9 @@ async function withSnapshot(req: Request, res: Response) {
   const hit = await cache?.match(key).catch(() => undefined);
   if (hit) snap = (await hit.json().catch(() => null)) as Snap | null;
   if (!snap) {
+    const fx = fxStoreOf(env);
     const [night, us] = await Promise.all([
-      need.night ? readJson<NightData>(nightGET, `${u.origin}/api/night`) : null,
+      need.night ? readJson<NightData>((r) => nightGET(r, fx), `${u.origin}/api/night`) : null,
       need.us ? readJson<UsData>(usGET, `${u.origin}/api/us`) : null,
     ]);
     // 차트 점 같은 큰 배열은 빼고 담는다(한 줄 글자만 만든다)
@@ -260,7 +285,7 @@ const worker = {
       // 홈 화면 앱이 새 배포(코드·자료)를 알아채는 데 쓴다. 캐시하지 않는다
       return Response.json({ v: versionOf(env) }, { headers: { "Cache-Control": "no-store" } });
     }
-    if (url.pathname === "/api/night") return nightGET(req);
+    if (url.pathname === "/api/night") return nightGET(req, fxStoreOf(env));
     if (url.pathname === "/og/night.png") return ogImage(req, env, "night");
     if (url.pathname === "/og/poll.png") return ogImage(req, env, "poll");
     if (url.pathname === "/api/us") return usGET(req);

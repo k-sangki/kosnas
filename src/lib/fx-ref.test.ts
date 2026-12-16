@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fxRefTime, nightWindow } from "./night";
-import { fxFromChart, fxRatesFromChart } from "./night-api";
+import { currentFxSlot, fxRefTime, kstIsoDay, nextFxAlarm } from "./night";
 
 const kst = (s: string) => Date.parse(`${s}+09:00`);
 
@@ -8,6 +7,7 @@ describe("fxRefTime (원/달러 = 전 거래일 서울 15:30)", () => {
   it("월요일 장중·장 뒤는 금요일 15:30", () => {
     expect(fxRefTime(kst("2026-12-14T17:22:00"))).toBe(kst("2026-12-11T15:30:00"));
     expect(fxRefTime(kst("2026-12-14T09:00:00"))).toBe(kst("2026-12-11T15:30:00"));
+    expect(kstIsoDay(fxRefTime(kst("2026-12-14T17:22:00")))).toBe("2026-12-11");
   });
   it("화요일 09:00 전(월요일 장의 새벽)은 여전히 금요일 15:30", () => {
     expect(fxRefTime(kst("2026-12-15T01:00:00"))).toBe(kst("2026-12-11T15:30:00"));
@@ -20,69 +20,28 @@ describe("fxRefTime (원/달러 = 전 거래일 서울 15:30)", () => {
   });
 });
 
-describe("fxFromChart", () => {
-  it("기준 시각까지 끝난 5분봉 종가와 마지막 값", () => {
-    const now = kst("2026-12-14T17:22:00");
-    const t0 = kst("2026-12-11T15:20:00") / 1000;
-    const j = { chart: { result: [{ timestamp: [t0, t0 + 300, t0 + 600, now / 1000 - 120], indicators: { quote: [{ close: [1330, 1331.5, 1332, 1323.9] }] } }] } };
-    expect(fxFromChart(j, now)).toEqual({ now: 1323.9, close: 1331.5 });
+describe("nextFxAlarm (평일 09:00·15:30 KST DO 알람 예약)", () => {
+  it("평일 09:00 전은 당일 09:00, 09:00~15:30 전은 당일 15:30", () => {
+    expect(nextFxAlarm(kst("2026-12-16T08:59:59"))).toBe(kst("2026-12-16T09:00:00"));
+    expect(nextFxAlarm(kst("2026-12-16T09:00:00"))).toBe(kst("2026-12-16T15:30:00"));
+    expect(nextFxAlarm(kst("2026-12-16T15:29:59"))).toBe(kst("2026-12-16T15:30:00"));
   });
-  it("기준 시각 근처 봉이 없으면 null", () => {
-    const now = kst("2026-12-14T17:22:00");
-    const j = { chart: { result: [{ timestamp: [kst("2026-12-10T10:00:00") / 1000, now / 1000], indicators: { quote: [{ close: [1320, 1323] }] } }] } };
-    expect(fxFromChart(j, now)).toBeNull();
-    expect(fxFromChart(null, now)).toBeNull();
+  it("평일 15:30 이후는 다음 평일 09:00, 금요일 15:30 이후·주말은 월요일 09:00", () => {
+    expect(nextFxAlarm(kst("2026-12-16T15:30:00"))).toBe(kst("2026-12-17T09:00:00"));
+    expect(nextFxAlarm(kst("2026-12-18T15:30:00"))).toBe(kst("2026-12-21T09:00:00"));
+    expect(nextFxAlarm(kst("2026-12-19T12:00:00"))).toBe(kst("2026-12-21T09:00:00"));
+    expect(nextFxAlarm(kst("2026-12-20T23:59:00"))).toBe(kst("2026-12-21T09:00:00"));
   });
 });
 
-describe("fxRatesFromChart (15:30·09:00 환율 추출)", () => {
-  it("야간에는 전일 15:30(close)과 당일 15:30(atClose)을 함께 추출한다", () => {
-    const now = kst("2026-12-16T20:30:00");
-    const win = nightWindow(now);
-    const j = {
-      chart: {
-        result: [
-          {
-            timestamp: [
-              kst("2026-12-15T15:25:00") / 1000,
-              kst("2026-12-16T15:25:00") / 1000,
-              kst("2026-12-16T20:25:00") / 1000,
-            ],
-            indicators: { quote: [{ close: [1344.28, 1349.68, 1355.0] }] },
-          },
-        ],
-      },
-    };
-    expect(fxRatesFromChart(j, now, win)).toEqual({
-      now: 1355.0,
-      close: 1344.28,
-      atClose: 1349.68,
-      atOpen: null,
-    });
-  });
-
-  it("장중(win.live=false)에는 다음 거래일 09:00 환율(atOpen)도 추출한다", () => {
-    const now = kst("2026-12-17T10:00:00");
-    const win = nightWindow(now);
-    const j = {
-      chart: {
-        result: [
-          {
-            timestamp: [
-              kst("2026-12-16T15:25:00") / 1000,
-              kst("2026-12-17T08:55:00") / 1000,
-              kst("2026-12-17T09:55:00") / 1000,
-            ],
-            indicators: { quote: [{ close: [1349.68, 1356.2, 1354.5] }] },
-          },
-        ],
-      },
-    };
-    expect(fxRatesFromChart(j, now, win)).toEqual({
-      now: 1354.5,
-      close: 1349.68,
-      atClose: 1349.68,
-      atOpen: 1356.2,
-    });
+describe("currentFxSlot (스냅샷 저장 구간 판별)", () => {
+  it("평일 09:00·15:30 구간만 슬롯을 반환하고 그 외·주말은 null", () => {
+    expect(currentFxSlot(kst("2026-12-16T08:59:30"))).toEqual({ day: "2026-12-16", slot: "0900" });
+    expect(currentFxSlot(kst("2026-12-16T09:00:05"))).toEqual({ day: "2026-12-16", slot: "0900" });
+    expect(currentFxSlot(kst("2026-12-16T09:15:00"))).toBeNull();
+    expect(currentFxSlot(kst("2026-12-16T15:30:00"))).toEqual({ day: "2026-12-16", slot: "1530" });
+    expect(currentFxSlot(kst("2026-12-16T15:44:59"))).toEqual({ day: "2026-12-16", slot: "1530" });
+    expect(currentFxSlot(kst("2026-12-16T15:45:00"))).toBeNull();
+    expect(currentFxSlot(kst("2026-12-19T09:00:00"))).toBeNull();
   });
 });
