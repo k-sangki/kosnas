@@ -18,7 +18,7 @@ import {
  * 첫 화면 익명 채팅방 하나. 웹소켓은 휴면(hibernation) 방식이라 말이 없을 때는 요금이 들지 않는다.
  * 메시지는 이 객체의 SQLite에 24시간·300개까지만 둔다. IP는 저장하지 않고 그날의 해시 꼬리표만 쓴다.
  */
-type Att = { tag: string; admin?: boolean };
+type Att = { tag: string };
 type Row = { id: number; at: number; nick: string; tag: string; text: string; reply_id: number | null; reply_nick: string | null; reply_text: string | null };
 
 /**
@@ -80,16 +80,15 @@ export class ChatRoom extends DurableObject {
   }
 
   async fetch(req: Request) {
-    // 꺼져 있으면(CHAT_ENABLED) 운영자 키 없는 웹소켓 접속을 403으로 막는다(Wall #194와 동일 방식)
-    const admin = await isAdmin(new URL(req.url).searchParams.get("key"));
-    if (!CHAT_ENABLED && !admin) return new Response("지금은 쓸 수 없습니다", { status: 403 });
+    // 꺼져 있으면(CHAT_ENABLED) 운영자 포함 모든 웹소켓 접속을 403으로 막는다
+    if (!CHAT_ENABLED) return new Response("지금은 쓸 수 없습니다", { status: 403 });
     if (req.headers.get("Upgrade") !== "websocket") return new Response("웹소켓으로만 접속합니다", { status: 426 });
     const now = Date.now();
     const tag = await tagOf(req.headers.get("CF-Connecting-IP") ?? "", now);
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     this.ctx.acceptWebSocket(server);
-    server.serializeAttachment({ tag, admin } satisfies Att);
+    server.serializeAttachment({ tag } satisfies Att);
     const online = this.ctx.getWebSockets().length;
     server.send(JSON.stringify({ type: "init", messages: this.recent(now), online, tag } satisfies ServerEvent));
     this.broadcast({ type: "online", online });
@@ -97,15 +96,15 @@ export class ChatRoom extends DurableObject {
   }
 
   async webSocketMessage(ws: WebSocket, data: string | ArrayBuffer) {
-    const { tag, admin } = ws.deserializeAttachment() as Att;
+    const { tag } = ws.deserializeAttachment() as Att;
     const err = (text: string) => ws.send(JSON.stringify({ type: "error", text } satisfies ServerEvent));
+    if (!CHAT_ENABLED) return err("지금은 쓸 수 없습니다.");
     let e: ClientEvent;
     try {
       e = JSON.parse(typeof data === "string" ? data : new TextDecoder().decode(data));
     } catch {
       return;
     }
-    if (!CHAT_ENABLED && !admin && e?.type !== "admin") return err("지금은 쓸 수 없습니다.");
     const now = Date.now();
     const sql = this.ctx.storage.sql;
     if (e?.type === "send") {

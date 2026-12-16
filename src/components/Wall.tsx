@@ -69,7 +69,7 @@ function ago(at: number, now: number) {
 /** full: 전용 페이지(/talk) — 글을 더 많이 보이고 '더 보기' 링크가 없다 */
 export function Wall({ full = false }: { full?: boolean }) {
   const admin = useSyncExternalStore(noop, readAdmin, () => "");
-  if (!WALL_ENABLED && !admin) return null;
+  if (!WALL_ENABLED) return null;
   return <WallCard admin={admin} full={full} />;
 }
 
@@ -229,7 +229,6 @@ function WallCard({ admin, full }: { admin: string; full: boolean }) {
     <section className="card wall no-capture" aria-label="오늘의 한마디">
       {/* 제목은 화면에 두지 않는다(2026-12-07 SK). 읽기 도구용 제목만 */}
       <h2 className="sr-only">오늘의 한마디</h2>
-      {!WALL_ENABLED && <p className="chat-admin-note">운영자에게만 보임</p>}
       {/* 내 닉네임은 입력 칸 위에(2026-12-08 SK) */}
       {s?.me && <p className="muted wall-me">내 닉네임 · {s.me}</p>}
       <form className="wall-form" onSubmit={submit}>

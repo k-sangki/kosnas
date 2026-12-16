@@ -61,8 +61,11 @@ export default async function GuidePage({ params }: PageProps<"/guide/[slug]">) 
 
 /** 가이드 주제에 맞는 화면 링크 줄(2026-11-25 외부 검색 진단: 투자자·섹터·실시간 화면으로 가는 링크 보강) */
 function relatedLinks(slug: string): ("live" | "econ" | "sectors" | "investors")[] {
-  if (slug === "13f") return ["investors", "econ"];
-  if (["night-estimate", "ewy-kospi", "perpetual-futures", "expiry-day"].includes(slug)) return ["live", "econ"];
+  if (slug === "13f" || slug === "investor-filings") return ["investors", "econ"];
+  if (["night-estimate", "ewy-kospi", "perpetual-futures", "expiry-day", "kosnas-dashboard", "us-market-hours"].includes(slug)) {
+    return ["live", "econ"];
+  }
+  if (["econ-calendar-guide", "schedule-guide"].includes(slug)) return ["econ", "live"];
   if (["usd-krw-kospi", "vix", "us-sector-map", "dollar-index"].includes(slug)) return ["live", "econ", "investors"];
   return ["sectors", "live"];
 }

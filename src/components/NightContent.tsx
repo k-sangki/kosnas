@@ -2,7 +2,6 @@ import Link from "next/link";
 import { AdSlot } from "./AdSlot";
 import { AD_SLOTS } from "@/lib/ad-slots";
 import { Fold } from "./Fold";
-import { FOMO_VISIBLE } from "@/lib/fear-greed";
 import { NightBoard } from "./NightBoard";
 import { UsHoldersPromo, type PromoItem } from "./UsHoldersPromo";
 import { US_STOCKS, famousTotal, firstFiling, logoOf } from "@/lib/us-stocks";
@@ -17,8 +16,6 @@ function promoItems(): PromoItem[] {
     n: famousTotal(s.ticker).count,
   }));
 }
-import { THEMES } from "@/lib/themes";
-import { SiteLinks } from "./SiteLinks";
 
 export const NIGHT_FAQ: [string, string][] = [
   [
@@ -176,93 +173,6 @@ export function NightContent({ page = "home" }: { page?: "home" | "night" }) {
         promo={<UsHoldersPromo items={promoItems()} />}
       />
       <AdSlot slot={AD_SLOTS.board} />
-      <section className="card seo-text">
-        <Fold title="코스나스 대시보드 안내">
-          <p>
-            코스나스 홈은 코스피200 야간선물 추정, 나스닥 100·S&P 500 해외 시세,
-            원/달러 환율, 국제유가(WTI), 주요 경제지표와 일정을 한 화면에 모아
-            보는 실시간 금융 대시보드입니다. 상단 &lsquo;카드 편집&rsquo;으로
-            관심 종목·지수·원자재를 추가하거나 순서를 바꿀 수 있으며, 카드를
-            누르면 전용 상세 화면으로 바로 이동합니다.
-          </p>
-          <p>
-            시간대별 야간선물 차트와 주간 종가·기준가 대비 등락률, 계산 원리는{" "}
-            <Link href="/night">
-              코스피200 야간선물 실시간 추정 · 차트 보기
-            </Link>
-            에서 전용으로 확인할 수 있습니다. 국내 업종 순환매와 조건검색은{" "}
-            <Link href="/kr">국내 증시</Link>, 미국 정규장 섹터는{" "}
-            <Link href="/us">미국 증시</Link>, 발표 예상치와 결과는{" "}
-            <Link href="/econ">경제지표</Link>와{" "}
-            <Link href="/schedule">주요 일정</Link>, 글로벌 대가의 보유 종목은{" "}
-            <Link href="/investors">유명 투자자 포트폴리오</Link>, 지표 해설은{" "}
-            <Link href="/guide">투자 가이드</Link>로 이어집니다.
-          </p>
-          <p>
-            대시보드의 해외 무기한선물 시세와 추정 지표는 시장 흐름 파악을 돕는
-            참고 정보이며, 특정 종목이나 금융상품의 매수·매도를 권하지 않습니다.
-          </p>
-        </Fold>
-        {FOMO_VISIBLE && (
-          <Fold title="국장 FOMO 지수(추정)는 어떻게 계산하나요">
-            <p>
-              공포·탐욕 지수 아래의 국장 FOMO 지수는 며칠째 오르는 장에서 추격
-              매수 분위기가 얼마나 강한지 KosNas가 일봉으로 직접 계산한
-              추정치입니다. 공포·탐욕 지수는 125일선·52주 위치처럼 긴 기간을
-              봐서 반등 초입의 짧은 쏠림을 늦게 잡기 때문에 짧은 기간과 쏠림만
-              따로 봅니다. 네 항목을 지난 1년 안의 백분위(0~100)로 바꿔 가중
-              합하고, 높을수록 FOMO가 강하다는 뜻입니다.
-            </p>
-            <p>
-              ① 단기 추격 30%: 코스피200의 5일 수익률·5일선 이격도·연속 상승일 ②
-              거래대금 30%: 거래대금 상위 300종목 합계가 직전 20일 평균의 몇
-              배인지 ③ 레버리지 25%: 레버리지 ETF 거래대금이 레버리지·인버스 ETF
-              합계에서 차지하는 비율 ④ 급등 확산 15%: 거래대금 상위 50종목 중 3%
-              넘게 오른 비율과 10% 넘게 오른 종목 수. 하락장에서도 거래대금은
-              늘어나므로 ②는 그날 지수가 오르고 고가 근처에서 끝났을 때만 온전히
-              반영하고, 내린 날에는 최대 10분의 1까지 줄입니다.
-            </p>
-            <p>
-              가중치는 검증한 값이 아니며, 지금 거래가 많은 종목으로 과거까지
-              계산해 과거 값은 실제보다 조금 다를 수 있습니다. 거래대금은 종가 ×
-              거래량으로 어림합니다. 16:20쯤 국장 종가로 하루 한 번 계산하고
-              장중에는 바뀌지 않습니다. 0~24 팝콘, 25~44 솔깃, 45~55 들썩, 56~75
-              복통, 76~100 벼거(벼락거지)로 나눕니다. 과거 시세로 만든 참고
-              지표이며 매수·매도를 권하지 않습니다.
-            </p>
-          </Fold>
-        )}
-        {/* 허브 아래 링크 줄은 길어 접어 둔다(2026-12-01 SK). 링크는 HTML에 그대로 남아 검색엔진이 읽는다 */}
-        <Fold title="전용 화면 바로가기">
-          <p className="muted small-note">
-            핵심 시장 허브:{" "}
-            <Link href="/night">
-              코스피200 야간선물 실시간 추정 · 차트 보기
-            </Link>{" "}
-            · <Link href="/kr">국내 증시</Link> ·{" "}
-            <Link href="/us">미국 증시</Link> ·{" "}
-            <Link href="/econ">경제지표</Link> ·{" "}
-            <Link href="/schedule">주요 일정</Link> ·{" "}
-            <Link href="/investors">유명 투자자</Link>
-          </p>
-          <p className="muted small-note">
-            종목별 밤사이 가격:{" "}
-            <Link href="/night/samsung-electronics">삼성전자 야간 시세</Link> ·{" "}
-            <Link href="/night/sk-hynix">SK하이닉스 야간 시세</Link> ·{" "}
-            <Link href="/weekend-oil">주말·실시간 유가(WTI)</Link>
-          </p>
-          <p className="muted small-note">
-            테마 관련주·대장주:{" "}
-            {THEMES.map((t, i) => (
-              <span key={t.id}>
-                {i > 0 && " · "}
-                <Link href={`/kr/theme/${t.id}`}>{t.name} 관련주</Link>
-              </span>
-            ))}
-          </p>
-          <SiteLinks />
-        </Fold>
-      </section>
     </>
   );
 }

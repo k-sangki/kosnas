@@ -2,16 +2,32 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
+import { SiteLinks } from "@/components/SiteLinks";
+import { openEarn, openEcon } from "@/lib/econ-pages";
 import { GUIDES, type Guide } from "@/lib/guides";
+import { THEMES } from "@/lib/themes";
 
 export const metadata: Metadata = pageMeta({
   title: "주식 지표 읽는 법 가이드 - 섹터 순환매·상대강도(RS)·야간선물·VIX",
   description:
-    "코스피 야간선물 추정, 해외 24시간 무기한선물, 국내 섹터 순환과 상대강도(RS), 금리·환율·유가·VIX, SEC 13F 공시까지 KosNas 화면의 계산 원리와 해석 방법을 주제별로 정리한 금융 가이드 모음입니다.",
+    "코스나스 대시보드·조건검색·미국장 개장시간·경제지표·공시 보는 법부터 코스피 야간선물 추정, 국내 섹터 순환과 상대강도(RS), 금리·환율·유가·VIX, SEC 13F 공시까지 주제별로 정리한 금융 가이드 모음입니다.",
   path: "/guide",
 });
 
 const GROUPS: { title: string; desc: string; slugs: string[] }[] = [
+  {
+    title: "코스나스 화면 안내 · 사용법",
+    desc: "대시보드 카드·국장 FOMO 지수, 국내 섹터 표·순환매 지도, 미국증시 개장시간, 조건검색·경제지표·일정·투자자 공시 보는 법",
+    slugs: [
+      "kosnas-dashboard",
+      "sector-table-guide",
+      "us-market-hours",
+      "screener-guide",
+      "econ-calendar-guide",
+      "schedule-guide",
+      "investor-filings",
+    ],
+  },
   {
     title: "야간선물 · 해외 시세",
     desc: "국내 장 마감 뒤 코스피200 추정 원리와 24시간 해외 선물·반도체 지수 읽는 법",
@@ -80,7 +96,7 @@ export default function GuideIndex() {
       <main className="stack">
         <h1 className="page-title">주식 지표 읽는 법 가이드</h1>
         <p className="lead">
-          KosNas 화면의 숫자가 무엇을 뜻하고 어떻게 계산하는지 주제별로 정리한 {GUIDES.length}편의 금융 정보 가이드입니다.
+          KosNas 각 화면의 사용법과 숫자가 무엇을 뜻하고 어떻게 계산하는지 주제별로 정리한 {GUIDES.length}편의 금융 정보 가이드입니다.
         </p>
         {sections.map((sec) => (
           <section key={sec.title} className="stack">
@@ -96,6 +112,58 @@ export default function GuideIndex() {
             ))}
           </section>
         ))}
+        <section className="card seo-text">
+          <h2 className="card-title">전용 화면 바로가기</h2>
+          <p className="muted small-note">
+            핵심 시장 허브:{" "}
+            <Link href="/">대시보드 홈</Link> ·{" "}
+            <Link href="/night">코스피200 야간선물 실시간 추정</Link> ·{" "}
+            <Link href="/kr">국내 증시</Link> ·{" "}
+            <Link href="/us">미국 증시</Link> ·{" "}
+            <Link href="/kr/screener">국내 조건검색</Link> ·{" "}
+            <Link href="/econ">경제지표</Link> ·{" "}
+            <Link href="/schedule">주요 일정</Link> ·{" "}
+            <Link href="/investors">유명 투자자</Link> ·{" "}
+            <Link href="/test">투자 성향 테스트</Link> ·{" "}
+            <Link href="/brief">시장 요약</Link>
+          </p>
+          <p className="muted small-note">
+            종목별 밤사이 가격:{" "}
+            <Link href="/night/samsung-electronics">삼성전자 야간 시세</Link> ·{" "}
+            <Link href="/night/sk-hynix">SK하이닉스 야간 시세</Link> ·{" "}
+            <Link href="/weekend-oil">주말·실시간 유가(WTI)</Link>
+          </p>
+          <p className="muted small-note">
+            테마 관련주·대장주:{" "}
+            {THEMES.map((t, i) => (
+              <span key={t.id}>
+                {i > 0 && " · "}
+                <Link href={`/kr/theme/${t.id}`}>{t.name} 관련주</Link>
+              </span>
+            ))}
+          </p>
+          <p className="muted small-note">
+            경제지표별 예상과 결과:{" "}
+            {openEcon.map((x, i) => (
+              <span key={x.id}>
+                {i > 0 && " · "}
+                <Link href={`/econ/${x.id}`}>{x.short}</Link>
+              </span>
+            ))}
+          </p>
+          {openEarn.length > 0 && (
+            <p className="muted small-note">
+              주요 기업 실적:{" "}
+              {openEarn.map((x, i) => (
+                <span key={x.sym}>
+                  {i > 0 && " · "}
+                  <Link href={`/econ/earnings/${x.slug}`}>{x.name} 실적</Link>
+                </span>
+              ))}
+            </p>
+          )}
+          <SiteLinks />
+        </section>
       </main>
       <SiteFooter />
     </div>
