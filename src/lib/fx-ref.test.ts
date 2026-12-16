@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fxRefTime } from "./night";
-import { fxFromChart } from "./night-api";
+import { fxRefTime, nightWindow } from "./night";
+import { fxFromChart, fxRatesFromChart } from "./night-api";
 
 const kst = (s: string) => Date.parse(`${s}+09:00`);
 
@@ -32,5 +32,57 @@ describe("fxFromChart", () => {
     const j = { chart: { result: [{ timestamp: [kst("2026-12-10T10:00:00") / 1000, now / 1000], indicators: { quote: [{ close: [1320, 1323] }] } }] } };
     expect(fxFromChart(j, now)).toBeNull();
     expect(fxFromChart(null, now)).toBeNull();
+  });
+});
+
+describe("fxRatesFromChart (15:30·09:00 환율 추출)", () => {
+  it("야간에는 전일 15:30(close)과 당일 15:30(atClose)을 함께 추출한다", () => {
+    const now = kst("2026-12-16T20:30:00");
+    const win = nightWindow(now);
+    const j = {
+      chart: {
+        result: [
+          {
+            timestamp: [
+              kst("2026-12-15T15:25:00") / 1000,
+              kst("2026-12-16T15:25:00") / 1000,
+              kst("2026-12-16T20:25:00") / 1000,
+            ],
+            indicators: { quote: [{ close: [1344.28, 1349.68, 1355.0] }] },
+          },
+        ],
+      },
+    };
+    expect(fxRatesFromChart(j, now, win)).toEqual({
+      now: 1355.0,
+      close: 1344.28,
+      atClose: 1349.68,
+      atOpen: null,
+    });
+  });
+
+  it("장중(win.live=false)에는 다음 거래일 09:00 환율(atOpen)도 추출한다", () => {
+    const now = kst("2026-12-17T10:00:00");
+    const win = nightWindow(now);
+    const j = {
+      chart: {
+        result: [
+          {
+            timestamp: [
+              kst("2026-12-16T15:25:00") / 1000,
+              kst("2026-12-17T08:55:00") / 1000,
+              kst("2026-12-17T09:55:00") / 1000,
+            ],
+            indicators: { quote: [{ close: [1349.68, 1356.2, 1354.5] }] },
+          },
+        ],
+      },
+    };
+    expect(fxRatesFromChart(j, now, win)).toEqual({
+      now: 1354.5,
+      close: 1349.68,
+      atClose: 1349.68,
+      atOpen: 1356.2,
+    });
   });
 });
