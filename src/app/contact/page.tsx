@@ -26,8 +26,8 @@ export default function Contact() {
       <p>종목 추천, 매수·매도 시점, 개별 투자 상담에는 답하지 않습니다. KosNas는 모든 이용자에게 같은 정보를 보여주는 서비스이며 투자 자문을 하지 않습니다.</p>
       <h2>답변</h2>
       <p>
-        보통 영업일 기준 3일 안에 답장합니다. 자료 수정은 확인되는 대로 다음 갱신에 반영합니다. 서비스 소개는 <Link href="/about">소개</Link>, 개인정보 처리는{" "}
-        <Link href="/privacy">개인정보처리방침</Link>에 있습니다.
+        보통 영업일 기준 3일 안에 답장합니다. 자료 수정은 확인되는 대로 다음 갱신에 반영합니다. 서비스 소개는 <Link href="/about">소개</Link>, 이용 조건은{" "}
+        <Link href="/terms">이용약관</Link>, 개인정보 처리는 <Link href="/privacy">개인정보처리방침</Link>에 있습니다.
       </p>
     </TextPage>
   );

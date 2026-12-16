@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { GAP_MS, PER_MIN, checkText, cleanNick, mask, quote, randomNick, rateLimit } from "./chat";
+import { CHAT_ENABLED, GAP_MS, PER_MIN, checkText, cleanNick, mask, quote, randomNick, rateLimit } from "./chat";
 
 describe("채팅 규칙", () => {
+  it("채팅은 기본 비활성화(CHAT_ENABLED=false)", () => {
+    expect(CHAT_ENABLED).toBe(false);
+  });
+
   it("B급 닉네임은 두 단어", () => {
     expect(randomNick(0, 0)).toBe("물린 개미");
     expect(randomNick(0.9999, 0.9999).split(" ").length).toBeGreaterThanOrEqual(2);

@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { MAX_NICK, MAX_TEXT, randomNick, type ChatMsg, type ClientEvent, type ServerEvent } from "@/lib/chat";
+import { CHAT_ENABLED, MAX_NICK, MAX_TEXT, randomNick, type ChatMsg, type ClientEvent, type ServerEvent } from "@/lib/chat";
 
 /**
  * 첫 화면 익명 실시간 채팅. 처음에는 접혀 있지만 웹소켓은 늘 붙어 있어서(휴면 웹소켓이라 말이 없을 때는 비용이 없다)
  * 접힌 상태에서도 읽지 않은 새 글 수를 보인다. 마지막으로 본 글 번호는 이 브라우저에 저장한다.
  * 닉네임은 B급 이름을 하나 골라 이 브라우저에 저장하고, 직접 바꿀 수 있다. 캡처에는 들어가지 않는다.
  */
-/** 애드센스 승인 전까지 꺼 둔다(2026-10-23 SK 결정). 꺼져 있어도 운영자 키가 있는 브라우저에는 보인다 */
-export const CHAT_ENABLED = false;
 
 const NICK_KEY = "kosnas:chat:nick";
 const ADMIN_KEY = "kosnas:chat:admin";
@@ -46,7 +44,7 @@ const hhmm = (ms: number) => {
 type Conn = "connecting" | "open" | "closed";
 
 /** 채팅방 연결. 펼치든 접든 붙어 있고, 끊기면 2초부터 30초까지 늘려 가며 다시 붙는다 */
-function useRoom() {
+function useRoom(admin: string) {
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
   const [conn, setConn] = useState<Conn>("connecting");
   const [myTag, setMyTag] = useState("");
@@ -59,7 +57,8 @@ function useRoom() {
     let timer: ReturnType<typeof setTimeout>;
     const connect = () => {
       setConn("connecting");
-      const s = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/chat`);
+      const q = !CHAT_ENABLED && admin ? `?key=${encodeURIComponent(admin)}` : "";
+      const s = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/api/chat${q}`);
       ws.current = s;
       s.onopen = () => {
         wait = 2000;
@@ -94,7 +93,7 @@ function useRoom() {
       ws.current?.close();
       ws.current = null;
     };
-  }, []);
+  }, [admin]);
 
   useEffect(() => {
     if (!error) return;
@@ -142,7 +141,7 @@ export function Chat() {
 }
 
 function ChatCard({ admin }: { admin: string }) {
-  const room = useRoom();
+  const room = useRoom(admin);
   const [open, setOpen] = useState(false);
   // 마지막으로 본 글 번호(브라우저 저장). 처음 온 사람은 null
   // (서버 렌더에서는 null이지만 그때는 글이 없어 화면이 같다)

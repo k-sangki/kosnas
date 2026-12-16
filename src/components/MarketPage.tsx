@@ -7,7 +7,6 @@ import { FlowTable, FlowTableNote } from "./FlowTable";
 import { Fold } from "./Fold";
 import { SectorBoard } from "./SectorBoard";
 import { SiteFooter, SiteHeader } from "./SiteHeader";
-import { GUIDES } from "@/lib/guides";
 import { THEMES, themeData } from "@/lib/themes";
 import { capLeaders, moveScores, ready, signed, sectorData, type Breadth, type Market, type SectorData } from "@/lib/sectors";
 
@@ -153,7 +152,6 @@ export function MarketContent({ market }: { market: Market }) {
         {data.breadth && <BreadthCard breadth={data.breadth} />}
         {!data.sample && <SectorIndex data={data} />}
         <AdSlot slot={AD_SLOTS.board} />
-        <GuideLinks />
       </>
     );
   return (
@@ -216,7 +214,6 @@ export function MarketContent({ market }: { market: Market }) {
                   <SectorLeaders data={data} />
                 </CaptureArea>
               )}
-              <GuideLinks />
             </>
           ),
         },
@@ -301,21 +298,6 @@ function SectorLeaders({ data }: { data: SectorData }) {
         ))}
       </ul>
       <p className="muted small-note">기본 필터를 통과한 종목 가운데 시가총액이 큰 순서입니다. 섹터를 누르면 산업별 대장주와 전체 종목이 나옵니다.</p>
-    </section>
-  );
-}
-
-export function GuideLinks() {
-  return (
-    <section className="card">
-      <h2 className="card-title">처음이라면</h2>
-      <ul className="guide-links">
-        {GUIDES.map((g) => (
-          <li key={g.slug}>
-            <Link href={`/guide/${g.slug}`}>{g.title}</Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
