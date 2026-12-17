@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-17",
+    items: ["가이드 추가: 공매도란 - 뜻과 구조, 공매도 잔고·숏커버링 읽는 법"],
+  },
+  {
     date: "2026-12-16",
     items: [
       "유명 투자자에 테리 스미스(펀드스미스)와 낸시 펠로시(의원 재산·거래 신고) 추가",
