@@ -1,5 +1,5 @@
 import list from "../data/us-stocks.json";
-import { DEX, HL_INFO, REF_RULES, closeBy, lastRefTime, markOf, usWeekend, type Candle } from "./night";
+import { DEX, HL_INFO, REF_RULES, closeBy, closeTime, lastRefTime, markOf, usWeekend, type Candle } from "./night";
 
 /**
  * /api/us-stocks 응답: 미국 개별 종목(src/data/us-stocks.json)의 지금 가격과 전일 미국 마감(뉴욕 16:00) 대비 등락.
@@ -78,8 +78,9 @@ export async function usStocksGET(req: Request) {
   if (hit) return hit;
   try {
     const now = Date.now();
-    const closeAt = lastRefTime(now, RULE);
-    const prevAt = lastRefTime(closeAt - 1, RULE);
+    // 주말은 금요일 마감·그 전 마감, 평일은 다음 거래일 시작(뉴욕 18:00) 전까지 전 거래일 마감 대비
+    const closeAt = usWeekend(now) ? closeTime(now, RULE) : lastRefTime(now, RULE);
+    const prevAt = closeTime(closeAt - 1, RULE);
     const [ctx, cl] = await Promise.all([
       info<[{ universe: { name: string }[] }, { markPx?: string; oraclePx?: string }[]]>({ type: "metaAndAssetCtxs", dex: DEX }),
       closes(origin, cache, closeAt, prevAt),
