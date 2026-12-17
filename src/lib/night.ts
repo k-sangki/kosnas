@@ -396,8 +396,13 @@ export const US_INDEX_COINS = ["XYZ100", "SP500", "EWY"] as const;
  * 등락률 기준 시각. 토스·업비트 같은 국내 앱이 보여 주는 기준에 맞춘다(2026-11-05).
  * ny = 미국 동부 시각(평일만), kst = 한국 시각(매일). 미국 휴장일은 따로 빼지 않는다(그날은 가격이 거의 움직이지 않는다)
  */
-export type RefRule = { tz: "ny" | "kst"; h: number; m: number; label: string };
-const US_CLOSE: RefRule = { tz: "ny", h: 16, m: 0, label: "전일 미국 마감 대비" };
+export type RefRule = { tz: "ny" | "kst"; h: number; m: number; label: string; hold?: number };
+/**
+ * hold(분) = 마감·정산 뒤에도 그 전 기준을 유지하는 시간. 미국 지수 선물·CME 상품은 뉴욕 18:00에 다음 거래일이 시작되고,
+ * 국내 앱도 그때까지는 그날 하루 등락(전 거래일 마감 대비)을 보여 준다. 마감 직후 바로 기준을 바꾸면
+ * 큰 상승일 아침(한국 06~08시)에 하루 상승분이 사라지고 마감 뒤 움직임만 남는다(2026-12-18 SK: 나스닥 100 +3.7%가 −0.5%로 보임)
+ */
+const US_CLOSE: RefRule = { tz: "ny", h: 16, m: 0, label: "전일 미국 마감 대비", hold: 120 };
 export const REF_RULES: Record<string, RefRule> = {
   XYZ100: US_CLOSE,
   SP500: US_CLOSE,
@@ -413,15 +418,16 @@ export const REF_RULES: Record<string, RefRule> = {
   AMZN: US_CLOSE,
   META: US_CLOSE,
   AVGO: US_CLOSE,
-  VIX: { tz: "ny", h: 16, m: 15, label: "전일 미국 마감 대비" },
+  VIX: { tz: "ny", h: 16, m: 15, label: "전일 미국 마감 대비", hold: 105 },
   // CME 원유 정산 14:30, 금·은 13:30(뉴욕). 브렌트(ICE, 런던 19:30)도 14:30으로 둔다
-  CL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
-  BRENTOIL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
-  GOLD: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비" },
-  SILVER: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비" },
+  // 정산 뒤 기준 유지는 다음 거래일 시작(뉴욕 18:00)까지
+  CL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비", hold: 210 },
+  BRENTOIL: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비", hold: 210 },
+  GOLD: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비", hold: 270 },
+  SILVER: { tz: "ny", h: 13, m: 30, label: "전일 정산 대비", hold: 270 },
   // CME 구리 13:00, 천연가스 14:30(뉴욕)
-  COPPER: { tz: "ny", h: 13, m: 0, label: "전일 정산 대비" },
-  NATGAS: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비" },
+  COPPER: { tz: "ny", h: 13, m: 0, label: "전일 정산 대비", hold: 300 },
+  NATGAS: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비", hold: 210 },
   // 엔/달러는 외환시장 하루 마감(뉴욕 17:00)
   JPY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
   DXY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
@@ -435,8 +441,13 @@ function nyParts(ms: number) {
   return { y: Number(o.year), mo: Number(o.month), d: Number(o.day), h: Number(o.hour) };
 }
 
-/** 지금보다 앞선 가장 최근 기준 시각(UTC ms) */
+/** 등락률 기준 시각(UTC ms): 마감·정산 뒤 hold분이 지나야 그 마감으로 넘어간다 */
 export function lastRefTime(now: number, r: RefRule): number {
+  return closeTime(now - (r.hold ?? 0) * MIN, r);
+}
+
+/** 지금보다 앞선 가장 최근 마감·정산 시각(UTC ms, hold 없이) */
+export function closeTime(now: number, r: RefRule): number {
   for (let back = 0; back < 8; back++) {
     let t: number;
     if (r.tz === "kst") {
@@ -523,9 +534,9 @@ export const US_WEEKEND_COINS = ["XYZ100", "SP500", "EWY", "NVDA", "TSLA", "MU",
 export type FridayRef = { close: number; prev: number; at: number };
 export function fridayRef(now: number, r: RefRule, cs: readonly Candle[]): FridayRef | null {
   if (!usWeekend(now)) return null;
-  const at = lastRefTime(now, r);
+  const at = closeTime(now, r);
   const close = refPrice(cs, at);
-  const prev = refPrice(cs, lastRefTime(at - MIN, r));
+  const prev = refPrice(cs, closeTime(at - MIN, r));
   return close && prev ? { close, prev, at } : null;
 }
 

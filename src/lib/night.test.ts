@@ -24,6 +24,7 @@ import {
   cmeFridayClose,
   weekendRef,
   lastRefTime,
+  closeTime,
   fridayRef,
   usWeekend,
   refPrice,
@@ -334,6 +335,17 @@ describe("등락률 기준 시각(국내 앱과 같게)", () => {
   it("서머타임 중이면 20:00Z, 월요일 아침이면 금요일 마감", () => {
     expect(lastRefTime(kst("2026-10-21T10:00:00"), REF_RULES.SP500)).toBe(utc("2026-10-20T20:00:00"));
     expect(lastRefTime(kst("2026-10-26T08:00:00"), REF_RULES.SP500)).toBe(utc("2026-10-23T20:00:00"));
+  });
+  it("마감 직후~뉴욕 18:00(다음 거래일 시작)은 전 거래일 마감 대비를 유지", () => {
+    // 12/18 06:48 KST = 12/17 16:48 ET: 아직 12/16 마감 대비(하루 등락)
+    expect(lastRefTime(kst("2026-12-18T06:48:00"), REF_RULES.XYZ100)).toBe(utc("2026-12-16T21:00:00"));
+    // 08:00 KST = 18:00 ET부터 12/17 마감 대비
+    expect(lastRefTime(kst("2026-12-18T08:00:00"), REF_RULES.XYZ100)).toBe(utc("2026-12-17T21:00:00"));
+    // 원유: 정산(14:30 ET) 뒤 18:00 ET까지 그 전 정산 대비
+    expect(lastRefTime(kst("2026-12-18T05:00:00"), REF_RULES.CL)).toBe(utc("2026-12-16T19:30:00"));
+    expect(lastRefTime(kst("2026-12-18T08:00:00"), REF_RULES.CL)).toBe(utc("2026-12-17T19:30:00"));
+    // 금요일 마감 직후 주말 표시는 금요일 마감 그대로
+    expect(closeTime(kst("2026-12-19T06:30:00"), REF_RULES.XYZ100)).toBe(utc("2026-12-18T21:00:00"));
   });
   it("원유 정산 14:30 ET, 비트코인 09:00 KST", () => {
     expect(lastRefTime(kst("2026-11-05T20:17:00"), REF_RULES.CL)).toBe(utc("2026-11-04T19:30:00"));
