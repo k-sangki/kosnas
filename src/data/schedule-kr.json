@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:06+09:00",
+ "updated": "2026-12-18T02:06+09:00",
  "events": [
   {
    "type": "dividend",
@@ -117,6 +117,16 @@
    "record": "2026-12-31",
    "perShare": 300.0,
    "yield": 4.3,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "332290",
+   "name": "누보",
+   "rcept": "20261217900530",
+   "record": "2026-12-31",
+   "perShare": 75.0,
+   "yield": 1.77,
    "kind": "결산배당"
   },
   {
@@ -347,6 +357,16 @@
    "record": "2026-12-31",
    "perShare": 600.0,
    "yield": 4.6,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "039490",
+   "name": "키움증권",
+   "rcept": "20261217800431",
+   "record": "2026-12-31",
+   "perShare": 18000.0,
+   "yield": 7.9,
    "kind": "결산배당"
   },
   {
