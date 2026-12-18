@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17",
- "since": "2026-11-17",
+ "updated": "2026-12-18",
+ "since": "2026-11-18",
  "window": 30,
  "failed": [],
  "investors": [
@@ -416,279 +416,83 @@
    "filed": "2026-11-30",
    "acc": "0001539497-26-003130",
    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003130/xslF345X06/ownership.xml"
-  },
-  {
-   "kind": "sell",
-   "shares": 163261.0,
-   "value": 3565620,
-   "price": 21.84,
-   "after": 12672350.0,
-   "from": "2026-11-13",
-   "to": "2026-11-13",
-   "issuer": "Centuri Holdings, Inc.",
-   "ticker": "CTRI",
-   "investor": "icahn",
-   "form": "4",
-   "filed": "2026-11-17",
-   "acc": "0001539497-26-003035",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003035/xslF345X06/ownership.xml"
   }
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-16",
+  "asof": "2026-12-17",
   "trades": [
    {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "NVDA",
-    "name": "NVIDIA CORP",
-    "kind": "sell",
-    "shares": 353614,
-    "value": 42157802
-   },
-   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKK",
     "ticker": "ABSI",
     "name": "ABSCI CORP",
-    "kind": "new",
-    "shares": 5597595,
-    "value": 38371514
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKG",
-    "ticker": "ABSI",
-    "name": "ABSCI CORP",
     "kind": "buy",
-    "shares": 1666635,
-    "value": 11424783
+    "shares": 857572,
+    "value": 6749089
    },
    {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "TSM",
-    "name": "TAIWAN SEMICONDUCTOR-SP ADR",
-    "kind": "buy",
-    "shares": 33518,
-    "value": 10638914
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKQ",
-    "ticker": "PLTR",
-    "name": "PALANTIR TECHNOLOGIES INC-A",
-    "kind": "sell",
-    "shares": 50600,
-    "value": 9004734
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "COIN",
-    "name": "COINBASE GLOBAL INC -CLASS A",
-    "kind": "buy",
-    "shares": 89666,
-    "value": 8096848
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "CRCL",
-    "name": "CIRCLE INTERNET GROUP INC",
-    "kind": "buy",
-    "shares": 198406,
-    "value": 8088994
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "AMZN",
-    "name": "AMAZON.COM INC",
-    "kind": "sell",
-    "shares": 31441,
-    "value": 7887506
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "META",
-    "name": "META PLATFORMS INC-CLASS A",
-    "kind": "sell",
-    "shares": 11973,
-    "value": 7874846
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKG",
-    "ticker": "ILMN",
-    "name": "ILLUMINA INC",
-    "kind": "sell",
-    "shares": 28182,
-    "value": 5937384
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKQ",
-    "ticker": "CAT",
-    "name": "CATERPILLAR INC",
-    "kind": "buy",
-    "shares": 8622,
-    "value": 4556533
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 3572231,
-    "value": 3572231
-   },
-   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKG",
     "ticker": "CDNA",
     "name": "CAREDX INC",
     "kind": "sell",
-    "shares": 39421,
-    "value": 3220696
+    "shares": 63995,
+    "value": 5596363
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKK",
-    "ticker": "SHOP",
-    "name": "SHOPIFY INC - CLASS A",
-    "kind": "sell",
-    "shares": 16078,
-    "value": 2709386
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "ARKY",
-    "name": "ARK ACTIVE AUTOCALL INC ETF",
-    "kind": "sell",
-    "shares": 153732,
-    "value": 2704149
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "NTRA",
-    "name": "NATERA INC",
-    "kind": "sell",
-    "shares": 9031,
-    "value": 2686091
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 2664,
-    "value": 2642896
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKF",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 2331396,
-    "value": 2331396
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKQ",
-    "ticker": "DE",
-    "name": "DEERE & CO",
-    "kind": "buy",
-    "shares": 3756,
-    "value": 2299142
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKQ",
-    "ticker": "SYM",
-    "name": "SYMBOTIC INC",
-    "kind": "buy",
-    "shares": 70938,
-    "value": 2265745
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKG",
-    "ticker": "ADPT",
-    "name": "ADAPTIVE BIOTECHNOLOGIES",
     "kind": "sell",
-    "shares": 38890,
-    "value": 1169422
+    "shares": 5365056,
+    "value": 5365056
    },
    {
-    "date": "2026-12-16",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 942,
-    "value": 1004997
-   },
-   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKG",
-    "ticker": "ARCT",
-    "name": "ARCTURUS THERAPEUTICS HOLDIN",
+    "ticker": "ABSI",
+    "name": "ABSCI CORP",
     "kind": "buy",
-    "shares": 123923,
-    "value": 967839
+    "shares": 263725,
+    "value": 2075516
    },
    {
-    "date": "2026-12-16",
-    "fund": "ARKG",
-    "ticker": "SDGR",
-    "name": "SCHRODINGER INC",
-    "kind": "sell",
-    "shares": 28106,
-    "value": 637163
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKF",
-    "ticker": "DASH",
-    "name": "DOORDASH INC - A",
-    "kind": "buy",
-    "shares": 3661,
-    "value": 614609
-   },
-   {
-    "date": "2026-12-16",
-    "fund": "ARKF",
-    "ticker": "ABNB",
-    "name": "AIRBNB INC-CLASS A",
-    "kind": "buy",
-    "shares": 3389,
-    "value": 610427
-   },
-   {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 330330,
-    "value": 330330
+    "shares": 1643142,
+    "value": 1643141
    },
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fund": "ARKK",
+    "ticker": "NVDA",
+    "name": "NVIDIA CORP",
+    "kind": "sell",
+    "shares": 11636,
+    "value": 1434537
+   },
+   {
+    "date": "2026-12-17",
+    "fund": "ARKF",
     "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 1236252,
+    "value": 1236252
+   },
+   {
+    "date": "2026-12-17",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 4519,
-    "value": 2982
+    "shares": 7197,
+    "value": 7197
    }
   ]
  }
