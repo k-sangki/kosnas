@@ -1,34 +1,6 @@
 {
- "updated": "2026-12-18T02:06+09:00",
+ "updated": "2026-12-19T01:34+09:00",
  "events": [
-  {
-   "type": "dividend",
-   "code": "000120",
-   "name": "CJ대한통운",
-   "rcept": "20261203800636",
-   "record": "2026-12-18",
-   "perShare": 3932.0,
-   "yield": 5.6,
-   "kind": "중간배당"
-  },
-  {
-   "type": "bonus",
-   "code": "024850",
-   "name": "HLB이노베이션",
-   "rcept": "20261216000340",
-   "record": "2026-12-18",
-   "ratio": 0.05,
-   "listing": "2027-01-08"
-  },
-  {
-   "type": "bonus",
-   "code": "014130",
-   "name": "한익스프레스",
-   "rcept": "20261203000093",
-   "record": "2026-12-18",
-   "ratio": 0.3,
-   "listing": "2027-01-14"
-  },
   {
    "type": "dividend",
    "code": "290120",
