@@ -48,4 +48,10 @@ describe("SEC 실적 보도자료", () => {
   it("표 단위로 매출", () => {
     expect(revenue("(in millions) Total revenues $ 12,345 $ 11,000")).toBe(12_345e6);
   });
+  it("마이크론: 순이익 금액 뒤의 'or $X per diluted share' · ± 가이던스(&#177;)", () => {
+    const MU = `<p>GAAP net income of $47.21 billion, or $41.19 per diluted share</p><p>Non-GAAP net income of $45.90 billion, or $39.93 per diluted share</p>
+<p>Revenue of $63.61 billion versus $54.23 billion</p><p>Outlook</p><table><tr><td>Revenue</td><td>$68.0 billion &#177; $1.5 billion</td></tr></table>`;
+    expect(nonGaapEps(plainText(MU))).toBe(39.93);
+    expect(readRelease(MU, 38.22, 62.16e9)).toMatchObject({ a: 39.93, ra: 63.61e9, na: 47.21e9, ga: 68e9, gl: 66.5e9, gh: 69.5e9 });
+  });
 });

@@ -43,6 +43,17 @@ const money = (v: unknown) => {
 
 /** 주목 기업의 그날(미국 날짜 그대로) 실적. 이름은 화면이 바탕 자료의 한글 이름으로 바꾼다 */
 async function earnDay(d: string): Promise<Earning[]> {
+  try {
+    return await nasdaqEarnDay(d);
+  } catch (err) {
+    // 나스닥이 막혀도(2026-12-17~18 마이크론: 달력이 HTTP/2 오류로 하루 넘게 막혀 실제 값이 아예 안 채워졌다)
+    // 바탕 자료에 받아 둔 그날 주목 기업 목록으로 야후·회사 공시를 읽는다
+    secTrace.push(`nasdaq earn ${d} ${String(err).slice(0, 40)}`);
+    return ((base as { earnings?: Earning[] }).earnings ?? []).filter((e) => e.date === d && EARN_FOCUS.has(e.symbol));
+  }
+}
+
+async function nasdaqEarnDay(d: string): Promise<Earning[]> {
   const r = await fetch(`https://api.nasdaq.com/api/calendar/earnings?date=${d}`, { headers: HEADERS });
   if (!r.ok) throw new Error(`nasdaq ${r.status}`);
   const body = (await r.json()) as { data?: { rows?: Record<string, unknown>[] } };
@@ -162,15 +173,23 @@ export async function econGET(req: Request) {
   let body: { rows: Row[]; earnings: Earning[]; live: boolean; at: number; sec?: string[] };
   secTrace.length = 0;
   try {
+    let rowsOk = true;
     const [rows, earnings] = await Promise.all([
-      Promise.all(ds.map(day)).then((x) => x.flat()),
+      // 경제지표 달력이 막혀도 실적(야후·공시)은 따로 낸다 — 전에는 지표가 실패하면 실적까지 통째로 빈 응답이었다
+      Promise.all(ds.map(day))
+        .then((x) => x.flat())
+        .catch((err) => {
+          rowsOk = false;
+          secTrace.push(`nasdaq econ ${String(err).slice(0, 40)}`);
+          return [] as Row[];
+        }),
       Promise.all(es.map(earnDay))
         .then((x) => x.flat())
         .then((x) => yahooFill(x).catch(() => x))
         .then((x) => secFill(x).catch(() => x))
         .catch(() => []),
     ]);
-    body = { rows, earnings, live: true, at: Date.now(), sec: secTrace.slice(-12) };
+    body = { rows, earnings, live: rowsOk || earnings.length > 0, at: Date.now(), sec: secTrace.slice(-12) };
   } catch {
     body = { rows: [], earnings: [], live: false, at: Date.now() };
   }

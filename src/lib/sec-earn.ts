@@ -19,6 +19,8 @@ export function plainText(html: string) {
     .replace(/&#8217;|&rsquo;/g, "'")
     .replace(/&#8212;|&#8211;|&mdash;|&ndash;/g, "-")
     .replace(/&#36;/g, "$")
+    .replace(/&#177;|&plusmn;/gi, "±")
+    .replace(/&#58;/g, ":")
     .replace(/&#40;/g, "(")
     .replace(/&#41;/g, ")")
     .replace(/&[a-z#0-9]+;/gi, " ")
@@ -41,7 +43,10 @@ export function nonGaapEps(text: string): number | null {
   // 문장: 'GAAP and non-GAAP earnings per diluted share were $2.70 and $2.68'
   const both = text.match(/GAAP\s+and\s+non-GAAP\s+(?:diluted\s+)?(?:earnings|net\s+income)\s+per\s+diluted\s+share\s+(?:was|were)\s+\$?(\(?-?\d+\.\d{2}\)?)\s*(?:,|and)\s*\$?(\(?-?\d+\.\d{2}\)?)/i);
   if (both) return num(both[2]);
-  const one = text.match(/(?:non-GAAP|adjusted)\s+(?:diluted\s+)?(?:earnings|EPS|net\s+income)(?:\s+per\s+(?:diluted\s+)?share)?\s+(?:was|were|of)\s+\$(\(?-?\d+\.\d{2}\)?)/i);
+  // 'Non-GAAP net income of $45.90 billion, or $39.93 per diluted share'(마이크론 2026-12-17) — 순이익 금액을 EPS로 읽으면 안 된다
+  const per = text.match(/(?:non-GAAP|adjusted)\s+net\s+income\s+(?:was|of)\s+\$\s?[\d,.]+\s*(?:billion|million)?,?\s+or\s+\$(\(?-?\d+\.\d{2}\)?)\s+per\s+diluted\s+share/i);
+  if (per) return num(per[1]);
+  const one = text.match(/(?:non-GAAP|adjusted)\s+(?:diluted\s+)?(?:earnings|EPS|net\s+income)(?:\s+per\s+(?:diluted\s+)?share)?\s+(?:was|were|of)\s+\$(\(?-?\d+\.\d{2}\)?)(?!\d|\s*(?:billion|million))/i);
   if (one) return num(one[1]);
   // 표: 희석 EPS 줄 가운데, 바로 앞(1,500자 안)의 가장 가까운 머리가 'Non-GAAP'·'Adjusted' 인 첫 줄
   for (const m of text.matchAll(EPS_ROW)) {
