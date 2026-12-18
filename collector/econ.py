@@ -51,8 +51,12 @@ def nasdaq(url: str) -> dict:
     args = ["curl", "-sS", "--compressed", "-m", "30", "--retry", "2", "-f"]
     for k, v in NASDAQ_HEADERS.items():
         args += ["-H", f"{k}: {v}"]
-    out = subprocess.run([*args, url], capture_output=True, check=True).stdout
-    return json.loads(out)
+    r = subprocess.run([*args, url], capture_output=True)
+    if r.returncode != 0:
+        # 2026-12-17부터 curl 92(HTTP/2 스트림이 깔끔히 닫히지 않음)로 계속 실패했다 → HTTP/1.1로 한 번 더
+        print(f"  나스닥 HTTP/2 실패(curl {r.returncode}) → HTTP/1.1로 다시")
+        r = subprocess.run([*args, "--http1.1", url], capture_output=True, check=True)
+    return json.loads(r.stdout)
 
 
 def wanted(country: str, name: str) -> bool:
