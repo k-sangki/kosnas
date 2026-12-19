@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18",
- "since": "2026-11-18",
+ "updated": "2026-12-19",
+ "since": "2026-11-19",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,54 @@
   }
  ],
  "events": [
+  {
+   "kind": "sell",
+   "shares": 115069.0,
+   "value": 949319,
+   "price": 8.25,
+   "after": 7046728.0,
+   "from": "2026-12-17",
+   "to": "2026-12-17",
+   "issuer": "QVC Group, Inc.",
+   "ticker": "QVCG",
+   "investor": "marks",
+   "form": "4",
+   "filed": "2026-12-18",
+   "acc": "0001193125-26-503574",
+   "url": "https://www.sec.gov/Archives/edgar/data/949509/000119312526503574/xslF345X06/ownership.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Centuri Holdings, Inc.",
+   "ticker": "CTRI",
+   "pct": 4.53,
+   "shares": 4572918.0,
+   "event_date": "2026-12-15",
+   "amend": true,
+   "active": true,
+   "prev_pct": 6.28,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-17",
+   "acc": "0001539497-26-003365",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003365/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "MONRO, INC.",
+   "ticker": "MNRO",
+   "pct": 0.0,
+   "shares": 0.0,
+   "event_date": "2026-12-15",
+   "amend": true,
+   "active": true,
+   "prev_pct": 7.27,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-17",
+   "acc": "0001539497-26-003364",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003364/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
   {
    "kind": "stake",
    "issuer": "CVR Energy, Inc.",
@@ -420,79 +468,34 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "trades": [
    {
-    "date": "2026-12-17",
-    "fund": "ARKK",
-    "ticker": "ABSI",
-    "name": "ABSCI CORP",
-    "kind": "buy",
-    "shares": 857572,
-    "value": 6749089
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKG",
-    "ticker": "CDNA",
-    "name": "CAREDX INC",
-    "kind": "sell",
-    "shares": 63995,
-    "value": 5596363
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 5365056,
-    "value": 5365056
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKG",
-    "ticker": "ABSI",
-    "name": "ABSCI CORP",
-    "kind": "buy",
-    "shares": 263725,
-    "value": 2075516
-   },
-   {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 1643142,
-    "value": 1643141
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKK",
-    "ticker": "NVDA",
-    "name": "NVIDIA CORP",
-    "kind": "sell",
-    "shares": 11636,
-    "value": 1434537
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 1236252,
-    "value": 1236252
-   },
-   {
-    "date": "2026-12-17",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 7197,
-    "value": 7197
+    "shares": 3431017,
+    "value": 3431017
+   },
+   {
+    "date": "2026-12-18",
+    "fund": "ARKK",
+    "ticker": "ACHR",
+    "name": "ARCHER AVIATION INC-A",
+    "kind": "buy",
+    "shares": 901830,
+    "value": 2452978
+   },
+   {
+    "date": "2026-12-18",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 379427,
+    "value": 379427
    }
   ]
  }
