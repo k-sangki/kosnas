@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19",
- "since": "2026-11-19",
+ "updated": "2026-12-20",
+ "since": "2026-11-20",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,22 @@
   }
  ],
  "events": [
+  {
+   "kind": "buy",
+   "shares": 3815762.0,
+   "value": 308416553,
+   "price": 80.83,
+   "after": 69607000.0,
+   "from": "2026-12-16",
+   "to": "2026-12-18",
+   "issuer": "DELTA AIR LINES, INC.",
+   "ticker": "DAL",
+   "investor": "buffett",
+   "form": "4",
+   "filed": "2026-12-18",
+   "acc": "0001193125-26-503585",
+   "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X06/ownership.xml"
+  },
   {
    "kind": "sell",
    "shares": 115069.0,
