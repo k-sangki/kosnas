@@ -43,6 +43,9 @@ export const SLOTS: Record<BriefSlot, { name: string; short: string; title: stri
 /** 첫 화면에 보일 가장 최근 묶음(없으면 null) */
 export const latestBrief = (latestJson as { brief: Brief | null }).brief;
 
+/** a가 b보다 뒤에 쓴 묶음인가(다른 묶음이고 시각이 같거나 늦음) */
+export const newerBrief = (a: Brief, b: Brief) => a.id !== b.id ? Date.parse(a.at) >= Date.parse(b.at) : a.at !== b.at || a.cards.length !== b.cards.length || a.cards.some((c, i) => c.head !== b.cards[i]?.head || c.body !== b.cards[i]?.body);
+
 export const kstHm = (iso: string) => {
   const d = new Date(new Date(iso).getTime() + 9 * 3600_000);
   return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
