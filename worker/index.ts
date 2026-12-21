@@ -19,6 +19,7 @@ import { usGET } from "../src/lib/us-api";
 import { usStocksGET } from "../src/lib/us-stocks-api";
 import { econGET } from "../src/lib/econ-api";
 import { snapFor, snapNeeds } from "../src/lib/snapshot";
+import briefLatest from "../src/data/brief-latest.json";
 import type { UsData } from "../src/lib/us";
 import { ChatRoom } from "./chat-room";
 import { PollRoom } from "./poll-room";
@@ -248,7 +249,7 @@ async function cachedPage(req: Request, env: Env, ctx: ExecutionContext) {
     const out = new Response(hit.body, hit);
     out.headers.set("Cache-Control", hit.headers.get("x-kn-cc") ?? "public, max-age=0, must-revalidate");
     out.headers.delete("x-kn-cc");
-    return out;
+    return noStaleHtml(out);
   }
   const res = (await handler.fetch(req, env, ctx)) as Response;
   if (cacheable(res)) {
@@ -258,7 +259,18 @@ async function cachedPage(req: Request, env: Env, ctx: ExecutionContext) {
     copy.headers.delete("vary");
     ctx.waitUntil(cache.put(key, copy).catch(() => undefined));
   }
-  return res;
+  return noStaleHtml(res);
+}
+
+/**
+ * 브라우저가 HTML을 제 캐시에서 그대로 꺼내 쓰지 못하게 한다(2026-12-22 SK: 새로고침해도 요약 카드가 안 바뀌고 앱을 완전히 꺼야 바뀜).
+ * Next가 주는 s-maxage만 있는 머리는 브라우저가 어림 캐시로 오래 쓸 수 있다. 엣지 캐시(caches.default)는 그대로다.
+ */
+function noStaleHtml(res: Response) {
+  if (!(res.headers.get("content-type") ?? "").startsWith("text/html")) return res;
+  const out = new Response(res.body, res);
+  out.headers.set("Cache-Control", "no-cache");
+  return out;
 }
 
 const worker = {
@@ -284,6 +296,10 @@ const worker = {
     if (url.pathname === "/api/version") {
       // 홈 화면 앱이 새 배포(코드·자료)를 알아채는 데 쓴다. 캐시하지 않는다
       return Response.json({ v: versionOf(env) }, { headers: { "Cache-Control": "no-store" } });
+    }
+    if (url.pathname === "/api/brief") {
+      // 첫 화면 요약 카드가 열릴 때·앱으로 돌아올 때 최신 묶음을 다시 받는다(이 배포에 든 자료, 캐시하지 않는다)
+      return Response.json(briefLatest, { headers: { "Cache-Control": "no-store" } });
     }
     if (url.pathname === "/api/night") return nightGET(req, fxStoreOf(env));
     if (url.pathname === "/og/night.png") return ogImage(req, env, "night");

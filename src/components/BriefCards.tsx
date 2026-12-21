@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { SLOTS, kstStamp, latestBrief, type Brief } from "@/lib/brief";
+import { useEffect, useRef, useState } from "react";
+import { SLOTS, kstStamp, latestBrief, newerBrief, type Brief } from "@/lib/brief";
 
 /**
  * 시장 요약 카드 뉴스(2026-12-09·14 SK): 색 카드 3~4장을 옆으로 넘긴다.
@@ -10,8 +10,9 @@ import { SLOTS, kstStamp, latestBrief, type Brief } from "@/lib/brief";
  * 설명은 한 줄 + …(누르면 펼침). PC는 손가락으로 밀 수 없어 ‹ › 단추로 넘긴다.
  * 내용은 지수 기록이 아니라 지난밤·주말에 있었던 일 중 앞으로 볼 것(SK 기준).
  */
-export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
+export function BriefCards({ brief: initial = latestBrief }: { brief?: Brief | null }) {
   const [open, setOpen] = useState(false);
+  const brief = useLatestBrief(initial);
   const row = useRef<HTMLDivElement>(null);
   if (!brief || !brief.cards.length) return null;
   const n = brief.cards.length;
@@ -57,4 +58,35 @@ export function BriefCards({ brief = latestBrief }: { brief?: Brief | null }) {
       </div>
     </section>
   );
+}
+
+/**
+ * 화면이 열릴 때·앱으로 돌아올 때 /api/brief 로 최신 묶음을 다시 받는다(2026-12-22 SK: 새로고침해도 안 바뀌고 앱을 꺼야 바뀜).
+ * 홈 화면 앱은 HTML·JS를 제 캐시에서 다시 쓸 수 있어 빌드 때 넣은 묶음만으로는 늦다. 더 늦게 쓴 묶음일 때만 바꾼다.
+ */
+function useLatestBrief(initial: Brief | null) {
+  const [brief, setBrief] = useState(initial);
+  useEffect(() => {
+    let alive = true;
+    const load = () =>
+      fetch("/api/brief", { cache: "no-store" })
+        .then((r) => (r.ok ? (r.json() as Promise<{ brief: Brief | null }>) : null))
+        .then((d) => {
+          const b = d?.brief;
+          if (alive && b?.cards?.length) setBrief((cur) => (!cur || newerBrief(b, cur) ? b : cur));
+        })
+        .catch(() => undefined);
+    const onShow = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+    void load();
+    document.addEventListener("visibilitychange", onShow);
+    window.addEventListener("pageshow", onShow);
+    return () => {
+      alive = false;
+      document.removeEventListener("visibilitychange", onShow);
+      window.removeEventListener("pageshow", onShow);
+    };
+  }, []);
+  return brief;
 }

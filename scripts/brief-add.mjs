@@ -13,7 +13,7 @@ const bad = (m) => {
 };
 if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date ?? "")) bad("date 형식");
 if (!SLOTS.includes(b.slot)) bad("slot 값");
-if (Number.isNaN(Date.parse(b.at))) bad("at 형식");
+if (b.at !== undefined && Number.isNaN(Date.parse(b.at))) bad("at 형식");
 if (!Array.isArray(b.cards) || b.cards.length < 1) bad("카드는 1장 이상");
 for (const c of b.cards) {
   if (!c.head || !c.body) bad("카드 head·body 필요");
@@ -21,7 +21,11 @@ for (const c of b.cards) {
   if (c.body.length > 110) bad(`설명이 김(110자): ${c.body}`);
 }
 for (const l of b.links ?? []) if (!/^https:\/\//.test(l.url ?? "") || !l.title || !l.source) bad("링크 형식");
-const brief = { id: `${b.date}-${b.slot}`, date: b.date, slot: b.slot, at: b.at, cards: b.cards, ...(b.links?.length ? { links: b.links.slice(0, 3) } : {}) };
+// at = 실제로 올린 시각(2026-12-22 SK: 07:00에 이미 '07:30'으로 보였다 — 작업이 정해진 시각을 적어 넣고 있었다).
+// 글에 적힌 at은 쓰지 않는다. 시험용으로만 --keep-at.
+const kstNow = () => new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 19) + "+09:00";
+const at = args.includes("--keep-at") && b.at ? b.at : kstNow();
+const brief = { id: `${b.date}-${b.slot}`, date: b.date, slot: b.slot, at, cards: b.cards, ...(b.links?.length ? { links: b.links.slice(0, 3) } : {}) };
 
 if (check) {
   console.log(`brief-add: ${brief.id} 검사 통과`);
