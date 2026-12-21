@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-21",
+    items: ["가이드 추가: 코스피와 코스닥 차이 - 시장 성격·지수 계산·이전상장 정리"],
+  },
+  {
     date: "2026-12-17",
     items: ["가이드 추가: 공매도란 - 뜻과 구조, 공매도 잔고·숏커버링 읽는 법"],
   },
