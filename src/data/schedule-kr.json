@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:01+09:00",
+ "updated": "2026-12-22T12:39+09:00",
  "events": [
   {
    "type": "dividend",
@@ -329,6 +329,16 @@
    "record": "2026-12-31",
    "perShare": 110.0,
    "yield": 4.3,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "007370",
+   "name": "진양제약",
+   "rcept": "20261222900180",
+   "record": "2026-12-31",
+   "perShare": 150.0,
+   "yield": 4.1,
    "kind": "결산배당"
   },
   {
