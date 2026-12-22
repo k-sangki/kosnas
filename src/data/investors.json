@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21",
- "since": "2026-11-21",
+ "updated": "2026-12-22",
+ "since": "2026-11-22",
  "window": 30,
  "failed": [],
  "investors": [
@@ -484,34 +484,52 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-18",
+  "asof": "2026-12-21",
   "trades": [
    {
-    "date": "2026-12-18",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 3431017,
-    "value": 3431017
-   },
-   {
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "fund": "ARKK",
     "ticker": "ACHR",
     "name": "ARCHER AVIATION INC-A",
     "kind": "buy",
-    "shares": 901830,
-    "value": 2452978
+    "shares": 1062657,
+    "value": 3156093
    },
    {
-    "date": "2026-12-18",
+    "date": "2026-12-21",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 379427,
-    "value": 379427
+    "kind": "buy",
+    "shares": 769793,
+    "value": 769794
+   },
+   {
+    "date": "2026-12-21",
+    "fund": "ARKQ",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 256232,
+    "value": 256232
+   },
+   {
+    "date": "2026-12-21",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 229305,
+    "value": 229305
+   },
+   {
+    "date": "2026-12-21",
+    "fund": "ARKG",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "buy",
+    "shares": 69413,
+    "value": 69413
    }
   ]
  }
