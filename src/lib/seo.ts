@@ -142,12 +142,12 @@ export function datasetDescription(text: string, asof: string) {
  * 장 마감 자료로 만든 표 페이지의 Dataset 구조화 데이터. 기준일(dateModified)·출처·만든 곳을 밝혀
  * AI 답변·검색이 '언제 기준, 누가 계산한 숫자'인지 알고 인용하게 한다(2026-11-02).
  */
-export function datasetLd(site: string, p: { name: string; description: string; path: string; asof: string; keywords?: string[] }) {
+export function datasetLd(site: string, p: { name: string; description: string; path: string; asof: string; keywords?: string[]; /** DART 분기 실적으로 만든 표(시세 없음). 설명문은 50자 넘게 직접 쓴다 */ earnings?: boolean }) {
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: p.name,
-    description: datasetDescription(p.description, p.asof),
+    description: p.earnings ? p.description : datasetDescription(p.description, p.asof),
     url: `${site}${p.path}`,
     inLanguage: "ko-KR",
     isAccessibleForFree: true,
@@ -158,6 +158,6 @@ export function datasetLd(site: string, p: { name: string; description: string; 
     creator: { "@type": "Organization", "@id": `${site}/#org`, name: SITE_NAME, url: site },
     publisher: { "@id": `${site}/#org` },
     // 출처는 주소만 적는다. 이름까지 넣은 Dataset으로 두면 구글이 별도 데이터세트로 보고 description·license·creator 누락을 경고한다(2026-11-03)
-    isBasedOn: "https://www.data.go.kr/data/15094808/openapi.do",
+    isBasedOn: p.earnings ? "https://opendart.fss.or.kr" : "https://www.data.go.kr/data/15094808/openapi.do",
   };
 }

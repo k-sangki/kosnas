@@ -51,7 +51,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python collector/krx.py --state state --out src/data/kr-sectors.json --stocks public/data/kr-stocks.json
       - name: 테마 관련주 자료
-        run: python collector/themes.py --stocks public/data/kr-stocks.json --out src/data/kr-themes.json
+        run: python collector/themes.py --stocks public/data/kr-stocks.json --state state --out src/data/kr-themes.json
       # 받기가 중간에 실패해도 받은 데까지는 남긴다
       - name: 시세를 data 브랜치에 저장
         if: always()

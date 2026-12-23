@@ -6,7 +6,8 @@ import { CaptureArea } from "./CaptureArea";
 import { FlowTable } from "./FlowTable";
 import { SectorBoard } from "./SectorBoard";
 import { SiteFooter, SiteHeader } from "./SiteHeader";
-import { THEMES, themeData } from "@/lib/themes";
+import { periodText } from "@/lib/earnings";
+import { THEMES, themeData, themeLeaders, themePeriod, themeStats } from "@/lib/themes";
 import { capLeaders, signed, sectorData, type Breadth, type Market, type SectorData } from "@/lib/sectors";
 
 export function SampleNotice({ asof }: { asof: string }) {
@@ -133,7 +134,7 @@ export function MarketContent({ market }: { market: Market }) {
                   heading="테마·섹터 대장주"
                   title="테마·섹터 대장주"
                   url="https://kosnas.com/kr#theme"
-                  foot="테마에 속한 종목의 평균 등락률 · 장 마감 자료로 계산"
+                  foot="테마는 분기 영업이익, 섹터는 장 마감 자료로 계산"
                   dock
                 >
                   <ThemeIndex />
@@ -173,25 +174,26 @@ function SectorIndex({ data }: { data: SectorData }) {
   );
 }
 
-/** 업종 분류로는 흩어진 테마 관련주 페이지로 가는 길. 테마마다 시총 상위 3종목(대장주)을 함께 */
+/** 업종 분류로는 흩어진 테마 관련주 페이지로 가는 길. 테마마다 직접 고른 대장주를 함께 */
 function ThemeIndex() {
   return (
     <section className="card">
       <h2 className="card-title">
-        테마 관련주·대장주 <span className="muted">20일 테마 평균 등락률</span>
+        테마 관련주·대장주 <span className="muted">{periodText(themePeriod)} 영업이익</span>
       </h2>
       <ul className="lead-index">
         {THEMES.map((t) => {
-          const { ret, stocks } = themeData(t.id);
-          const r = ret["20"];
+          const st = themeStats(themeData(t.id));
           return (
             <li key={t.id}>
               <Link href={`/kr/theme/${t.id}`} className="lead-row">
                 <span className="lead-head">
                   <b>{t.name} 관련주</b>
-                  <span className={`num ${(r ?? 0) >= 0 ? "up" : "down"}`}>20일 {signed(r)}%</span>
+                  <span className="num muted">
+                    흑자 {st.profit} · 적자 {st.loss}
+                  </span>
                 </span>
-                <small className="muted">대장주 {stocks.slice(0, 3).map((s) => s.name).join(" · ")}</small>
+                <small className="muted">대장주 {themeLeaders(t).slice(0, 3).map((s) => s.name).join(" · ")}</small>
               </Link>
             </li>
           );
