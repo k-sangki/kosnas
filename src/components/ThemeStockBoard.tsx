@@ -1,116 +1,110 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { StockList } from "./StockList";
-import { capText } from "@/lib/screens";
-import { valText, type ThemeStock } from "@/lib/themes";
+import { eokText, lastQ, opChange, pct, periodShort, revYoY, type Quarter } from "@/lib/earnings";
+import type { ThemeStock } from "@/lib/themes";
 
-type SortKey = "cap" | "val" | "ret";
-type PeriodKey = 5 | 20 | 60;
+type SortKey = "op" | "rev" | "growth";
 
 const SORTS: [SortKey, string][] = [
-  ["cap", "시가총액순"],
-  ["val", "거래대금순"],
-  ["ret", "수익률순"],
+  ["op", "영업이익순"],
+  ["rev", "매출순"],
+  ["growth", "매출 증가율순"],
 ];
 
-const PERIODS: PeriodKey[] = [5, 20, 60];
+const value = (s: ThemeStock, k: SortKey) => {
+  const q = lastQ(s);
+  return (k === "op" ? q?.op : k === "rev" ? q?.rev : revYoY(q)) ?? -Infinity;
+};
 
-function earnLabel(s: ThemeStock) {
-  if (s.opEok == null) return null;
-  if (s.opEok > 0) return `영업이익 +${Math.round(s.opEok).toLocaleString()}억`;
-  if (s.opEok < 0) return `영업적자 ${Math.round(s.opEok).toLocaleString()}억`;
-  return "영업이익 0억";
+/** 다섯 분기 영업이익 막대. 0을 기준으로 흑자는 위, 적자는 아래 */
+function OpBars({ q }: { q: Quarter[] }) {
+  const v = q.map((x) => x.op ?? 0);
+  const hi = Math.max(0, ...v);
+  const lo = Math.min(0, ...v);
+  const h = (x: number) => (x / (hi - lo || 1)) * 24;
+  return (
+    <svg className="op-bars" viewBox="0 0 48 26" width="48" height="26" aria-hidden>
+      {v.map((x, i) => (
+        <rect key={q[i].p} x={i * 10} width="7" rx="1.5" y={1 + h(hi) - (x > 0 ? h(x) : 0)} height={Math.max(Math.abs(h(x)), 1)} className={x < 0 ? "neg" : "pos"} />
+      ))}
+    </svg>
+  );
 }
 
-/**
- * 테마 종목 표: 시가총액·거래대금(20일 중앙값)·기간 수익률 기준으로 정렬하고 5·20·60일 등락률을 비교한다.
- * 초기 SSR은 시가총액순 + 20일 기준으로 전체 종목과 관련 사업·거래대금·실적을 출력한다.
- */
-export function ThemeStockBoard({
-  stocks,
-  from,
-  asof,
-}: {
-  stocks: ThemeStock[];
-  from?: string;
-  asof: string;
-}) {
-  const [sort, setSort] = useState<SortKey>("cap");
-  const [period, setPeriod] = useState<PeriodKey>(20);
-
-  const ordered = useMemo(() => {
-    const arr = [...stocks];
-    if (sort === "val") {
-      arr.sort((a, b) => (b.medValEok ?? -1) - (a.medValEok ?? -1));
-    } else if (sort === "ret") {
-      const k = String(period);
-      arr.sort((a, b) => (b.r[k] ?? -9999) - (a.r[k] ?? -9999));
-    } else {
-      arr.sort((a, b) => (b.capEok || 0) - (a.capEok || 0));
-    }
-    return arr;
-  }, [stocks, sort, period]);
-
-  const rows = useMemo(
-    () =>
-      ordered.map((s) => {
-        const parts = [s.note, `시총 ${capText(s.capEok)}`];
-        const v = valText(s.medValEok);
-        if (v) parts.push(`거래대금 ${v}`);
-        const op = earnLabel(s);
-        if (op) parts.push(op);
-        return {
-          code: s.code,
-          name: s.name,
-          tv: `KRX:${s.code}`,
-          rs: s.rs ?? 0,
-          market: s.market,
-          close: s.close,
-          chg: s.chg,
-          r: s.r,
-          above50: s.above50,
-          fromHigh: s.fromHigh,
-          capEok: s.capEok,
-          ind: parts.join(" · "),
-        };
-      }),
-    [ordered],
-  );
+/** 테마 종목 표: 관련 사업과 최근 분기 실적. 누르면 다섯 분기 표가 열린다. 처음 HTML은 영업이익순 전체 종목 */
+export function ThemeStockBoard({ stocks }: { stocks: ThemeStock[] }) {
+  const [sort, setSort] = useState<SortKey>("op");
+  const [open, setOpen] = useState<string | null>(null);
+  const ordered = useMemo(() => [...stocks].sort((a, b) => (value(b, sort) > value(a, sort) ? 1 : value(b, sort) < value(a, sort) ? -1 : 0)), [stocks, sort]);
 
   return (
     <>
-      <div className="theme-controls no-capture">
-        <div className="tabs" role="tablist" aria-label="정렬 기준">
-          {SORTS.map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={sort === k}
-              className={sort === k ? "on" : ""}
-              onClick={() => setSort(k)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="tabs" role="tablist" aria-label="비교 기간">
-          {PERIODS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              role="tab"
-              aria-selected={period === p}
-              className={period === p ? "on" : ""}
-              onClick={() => setPeriod(p)}
-            >
-              {p}일
-            </button>
-          ))}
-        </div>
+      <div className="seg small no-capture" role="group" aria-label="정렬 기준">
+        {SORTS.map(([k, label]) => (
+          <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>
+            {label}
+          </button>
+        ))}
       </div>
-      <StockList stocks={rows} from={from} asof={asof} period={period} showInd />
+      <ul className="stocks earn-list">
+        {ordered.map((s) => {
+          const q = lastQ(s);
+          const g = pct(revYoY(q));
+          const main = sort === "rev" ? eokText(q?.rev) : sort === "growth" ? (g ?? "-") : eokText(q?.op);
+          const neg = sort === "op" ? (q?.op ?? 0) < 0 : sort === "growth" ? (revYoY(q) ?? 0) < 0 : false;
+          const sub = sort === "op" ? opChange(q) : sort === "rev" ? g : `매출 ${eokText(q?.rev)}`;
+          return (
+            <li key={s.code}>
+              <button className="stock-row" aria-expanded={open === s.code} onClick={() => setOpen(open === s.code ? null : s.code)}>
+                <span className="stock-name">
+                  {s.name}
+                  <small className="muted stock-sub">{s.note}</small>
+                </span>
+                <OpBars q={s.q} />
+                <span className="earn-num">
+                  <b className={`num${neg ? " down" : ""}`}>{main}</b>
+                  <small className="muted">{sub ?? ""}</small>
+                </span>
+                <i className="tri" aria-hidden />
+              </button>
+              {open === s.code && (
+                <div className="earn-detail">
+                  <table className="ptable">
+                    <thead>
+                      <tr>
+                        <th>분기</th>
+                        <th>매출</th>
+                        <th>전년 대비</th>
+                        <th>영업이익</th>
+                        <th>순이익</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...s.q].reverse().map((x) => (
+                        <tr key={x.p}>
+                          <td>{periodShort(x.p)}</td>
+                          <td>{eokText(x.rev)}</td>
+                          <td>{pct(revYoY(x)) ?? "-"}</td>
+                          <td className={(x.op ?? 0) < 0 ? "down" : ""}>{eokText(x.op)}</td>
+                          <td className={(x.net ?? 0) < 0 ? "down" : ""}>{eokText(x.net)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="muted small-note">
+                    {s.market === "KOSPI" ? "코스피" : "코스닥"} {s.code} ·{" "}
+                    <a href={`https://finance.naver.com/item/main.naver?code=${s.code}`} target="_blank" rel="noopener nofollow" className="inline-link">
+                      네이버 증권에서 주가 보기
+                    </a>
+                  </p>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="muted small-note">막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다.</p>
     </>
   );
 }

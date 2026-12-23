@@ -16,7 +16,7 @@ import { GUIDES } from "@/lib/guides";
 import { DATA as RECENT } from "@/lib/investors";
 import { SITE_URL } from "./layout";
 import { SCREENS } from "@/lib/screens";
-import { THEMES } from "@/lib/themes";
+import { THEMES, themeUpdated } from "@/lib/themes";
 import { CHANGELOG } from "@/lib/changelog";
 import { EARN_INDEXABLE, econIndexable, econUpdated, indicatorReleases, openEarn, openEcon } from "@/lib/econ-pages";
 
@@ -150,8 +150,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     ...THEMES.map((t) =>
       at(`/kr/theme/${t.id}`, {
-        lastModified: kr,
-        changeFrequency: "daily",
+        lastModified: themeUpdated,
+        changeFrequency: "weekly",
         priority: 0.7,
       }),
     ),

@@ -3,17 +3,21 @@
 
 업종 분류(KSIC)로는 한 칸에 모이지 않지만 사람들이 '로봇 관련주'처럼 묶어 찾는 종목들이다.
 사업보고서·공시에 적힌 사업 내용을 보고 직접 고른 목록이며(네이버 테마 등 남의 분류는 쓰지 않는다),
-값은 종목 검색 자료(kr-stocks.json)에서 그대로 가져와 src/data/kr-themes.json 으로 쓴다.
+숫자는 DART 분기 실적(state/earnings)만 쓴다(2026-12-23, 시세는 상업적 이용이 안 되는 자료라 뺐다).
 Collect KR 워크플로가 krx.py 다음에 돌린다.
 
-    python collector/themes.py --stocks public/data/kr-stocks.json --out src/data/kr-themes.json
+    python collector/themes.py --stocks public/data/kr-stocks.json --state state --out src/data/kr-themes.json
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 from pathlib import Path
+
+from compute import latest_quarter
+from krx import REPORTS
 
 # 테마 id → [(종목코드, 관련 사업)]. 고칠 때는 사업 내용이 공시로 확인되는 종목만 넣는다.
 THEMES: dict[str, list[tuple[str, str]]] = {
@@ -160,51 +164,85 @@ THEMES: dict[str, list[tuple[str, str]]] = {
 
 KEEP = ["code", "name", "market", "rs", "close", "chg", "fromHigh", "above50", "capEok", "base", "industry"]
 OPT_KEEP = ["medValEok", "minValEok", "volRatio", "earnP", "opEok", "netEok", "revYoY"]
-PERIODS = [5, 10, 20, 30, 60]
 
 
-def avg(xs: list[float]) -> float | None:
-    return round(sum(xs) / len(xs), 2) if xs else None
+QKEYS = ("rev", "op", "net")
 
 
-def build(stocks: dict) -> dict:
+def eok(v: float | None) -> float | None:
+    """원 → 억원(소수 한 자리)."""
+    return None if v is None else round(v / 1e8, 1)
+
+
+def load_reports(state: Path) -> dict[str, dict]:
+    """state/earnings/{연도}_{보고서}.json 들 → 종목코드 → {'2026.3Q': 주요계정}."""
+    names = {code: name for code, _, name in REPORTS}
+    out: dict[str, dict] = {}
+    for f in sorted((state / "earnings").glob("*_*.json")):
+        year, report = f.stem.split("_")
+        for c, v in json.loads(f.read_text())["data"].items():
+            out.setdefault(c, {})[f"{year}.{names[report]}"] = v
+    return out
+
+
+def quarters(reports: dict, n: int = 5) -> list[dict]:
+    """최근 n개 분기(오래된 것부터): {p, rev, op, net, rev0, op0} (억원, 0은 전년 같은 분기).
+    사업보고서는 연간 값이라 같은 해 3분기 누적을 뺀 값을 4분기로 쓴다(latest_quarter와 같은 계산)."""
+    out = []
+    for p in sorted(reports):
+        y, q = p.split(".")
+        need = {p: reports[p]}
+        if q == "4Q":
+            if f"{y}.3Q" not in reports:
+                continue
+            need[f"{y}.3Q"] = reports[f"{y}.3Q"]
+        got = latest_quarter(need)
+        if got is None or got[0] != p:
+            continue
+        _, rev, op, net, rev0, op0 = got
+        out.append({"p": p, "rev": eok(rev), "op": eok(op), "net": eok(net), "rev0": eok(rev0), "op0": eok(op0)})
+    return out[-n:]
+
+
+def build(stocks: dict, reports: dict[str, dict]) -> dict:
+    """종목 이름·시장만 종목 자료에서 가져오고, 숫자는 모두 DART 분기 실적이다(시세는 쓰지 않는다)."""
     i = {c: k for k, c in enumerate(stocks["cols"])}
     rows = {r[i["code"]]: r for r in stocks["rows"]}
-    # 국내 전체 비교 기준: 기본 필터(시총·유동성) 통과 종목의 기간별 단순 평균 등락률(테마 단순 평균과 동일 기준)
-    base_rows = [r for r in stocks["rows"] if r[i["base"]]] or stocks["rows"]
-    market_ret = {
-        str(p): avg([r[i[f"r{p}"]] for r in base_rows if r[i[f"r{p}"]] is not None])
-        for p in PERIODS
-    }
-    out = {}
+    out, last = {}, ""
     for tid, members in THEMES.items():
         items = []
         for code, note in members:
             r = rows.get(code)
             if r is None:  # 상장폐지·거래정지 등으로 자료가 없으면 뺀다
                 continue
-            s = {k: r[i[k]] for k in KEEP}
-            for k in OPT_KEEP:
-                if k in i:
-                    s[k] = r[i[k]]
-            s["r"] = {str(p): r[i[f"r{p}"]] for p in PERIODS}
-            s["note"] = note
-            items.append(s)
-        items.sort(key=lambda s: -(s["capEok"] or 0))
-        # 테마 등락률은 종목 단순 평균(시총이 큰 한 종목이 테마 전체를 대신하지 않게)
-        ret = {str(p): avg([s["r"][str(p)] for s in items if s["r"][str(p)] is not None]) for p in PERIODS}
-        out[tid] = {"stocks": items, "ret": ret}
-    return {"asof": stocks["asof"], "sparkFrom": stocks.get("sparkFrom"), "marketRet": market_ret, "themes": out}
+            q = quarters(reports.get(code, {}))
+            if q:
+                last = max(last, q[-1]["p"])
+            items.append({"code": code, "name": r[i["name"]], "market": r[i["market"]], "note": note, "q": q})
+        out[tid] = items
+    for items in out.values():
+        # 가장 최근 분기를 낸 회사끼리 영업이익 큰 순, 아직 안 낸 회사는 뒤로
+        items.sort(key=lambda s: -s["q"][-1]["op"] if s["q"] and s["q"][-1]["p"] == last and s["q"][-1]["op"] is not None else float("inf"))
+    return {"period": last, "themes": out}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stocks", required=True)
+    ap.add_argument("--stocks", required=True, help="종목 이름·시장을 읽을 곳(kr-stocks.json)")
+    ap.add_argument("--state", required=True, help="DART 분기 실적이 있는 곳(data 브랜치)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    data = build(json.loads(Path(a.stocks).read_text()))
-    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print({k: len(v["stocks"]) for k, v in data["themes"].items()})
+    data = build(json.loads(Path(a.stocks).read_text()), load_reports(Path(a.state)))
+    if not data["period"]:
+        raise SystemExit("DART 분기 실적이 없어 테마 자료를 쓰지 않습니다")
+    out = Path(a.out)
+    old = json.loads(out.read_text()) if out.exists() else {}
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date().isoformat()
+    # updated는 실적이 실제로 바뀐 날(사이트맵 lastmod). 그대로면 파일도 그대로 둔다
+    same = {k: v for k, v in old.items() if k != "updated"} == data
+    data = {"updated": old["updated"] if same else today, **data}
+    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(data["period"], {k: len(v) for k, v in data["themes"].items()})
 
 
 if __name__ == "__main__":
