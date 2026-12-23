@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22",
- "since": "2026-11-22",
+ "updated": "2026-12-23",
+ "since": "2026-11-23",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,21 @@
   }
  ],
  "events": [
+  {
+   "kind": "stake",
+   "issuer": "EVgo Inc.",
+   "ticker": "EVGO",
+   "pct": 5.8,
+   "shares": 8279424.0,
+   "event_date": "2026-12-15",
+   "amend": false,
+   "active": true,
+   "investor": "soros",
+   "form": "SCHEDULE 13D",
+   "filed": "2026-12-22",
+   "acc": "0000902664-26-004953",
+   "url": "https://www.sec.gov/Archives/edgar/data/1029160/000090266426004953/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
   {
    "kind": "buy",
    "shares": 3815762.0,
@@ -484,52 +499,97 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-21",
+  "asof": "2026-12-22",
   "trades": [
    {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "OPENAI GROUP PBC SERIES C",
+    "kind": "buy",
+    "shares": 3675,
+    "value": 3645838
+   },
+   {
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "AMZN",
+    "name": "AMAZON.COM INC",
+    "kind": "sell",
+    "shares": 8834,
+    "value": 2381761
+   },
+   {
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "PLTR",
+    "name": "PALANTIR TECHNOLOGIES INC-A",
+    "kind": "sell",
+    "shares": 11446,
+    "value": 2369870
+   },
+   {
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "META",
+    "name": "META PLATFORMS INC-CLASS A",
+    "kind": "sell",
+    "shares": 3267,
+    "value": 2360555
+   },
+   {
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 2175545,
+    "value": 2175545
+   },
+   {
+    "date": "2026-12-22",
     "fund": "ARKK",
     "ticker": "ACHR",
     "name": "ARCHER AVIATION INC-A",
     "kind": "buy",
-    "shares": 1062657,
-    "value": 3156093
+    "shares": 570204,
+    "value": 1704910
    },
    {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "NVDA",
+    "name": "NVIDIA CORP",
+    "kind": "sell",
+    "shares": 10482,
+    "value": 1482616
+   },
+   {
+    "date": "2026-12-22",
     "fund": "ARKK",
     "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "name": "KALSHI INC.",
     "kind": "buy",
-    "shares": 769793,
-    "value": 769794
+    "shares": 1300,
+    "value": 1386379
    },
    {
-    "date": "2026-12-21",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 256232,
-    "value": 256232
-   },
-   {
-    "date": "2026-12-21",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 229305,
-    "value": 229305
-   },
-   {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 62414,
+    "value": 62414
+   },
+   {
+    "date": "2026-12-22",
+    "fund": "ARKK",
+    "ticker": "",
+    "name": "BRERA HOLDINGS PLC WTS",
     "kind": "buy",
-    "shares": 69413,
-    "value": 69413
+    "shares": 6233,
+    "value": 4239
    }
   ]
  }
