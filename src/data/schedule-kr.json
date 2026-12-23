@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:04+09:00",
+ "updated": "2026-12-24T02:42+09:00",
  "events": [
   {
    "type": "dividend",
@@ -263,6 +263,16 @@
   },
   {
    "type": "dividend",
+   "code": "044990",
+   "name": "에이치엔에스하이텍",
+   "rcept": "20261223900358",
+   "record": "2026-12-31",
+   "perShare": 250.0,
+   "yield": 2.5,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "037950",
    "name": "엘컴텍",
    "rcept": "20261215901363",
@@ -333,6 +343,26 @@
   },
   {
    "type": "dividend",
+   "code": "086390",
+   "name": "유니테스트",
+   "rcept": "20261223900339",
+   "record": "2026-12-31",
+   "perShare": 200.0,
+   "yield": 1.83,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "119610",
+   "name": "인터로조",
+   "rcept": "20261223900893",
+   "record": "2026-12-31",
+   "perShare": 700.0,
+   "yield": 4.58,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "007370",
    "name": "진양제약",
    "rcept": "20261222900180",
@@ -349,6 +379,16 @@
    "record": "2026-12-31",
    "perShare": 600.0,
    "yield": 4.6,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "102370",
+   "name": "케이옥션",
+   "rcept": "20261223900387",
+   "record": "2026-12-31",
+   "perShare": 50.0,
+   "yield": 2.0,
    "kind": "결산배당"
   },
   {
@@ -373,6 +413,16 @@
   },
   {
    "type": "dividend",
+   "code": "023160",
+   "name": "태광",
+   "rcept": "20261223900471",
+   "record": "2026-12-31",
+   "perShare": 250.0,
+   "yield": 1.0,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
    "code": "340570",
    "name": "티앤엘",
    "rcept": "20261223900141",
@@ -389,6 +439,16 @@
    "record": "2026-12-31",
    "perShare": 310.0,
    "yield": 8.22,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "035200",
+   "name": "프럼파스트",
+   "rcept": "20261223900331",
+   "record": "2026-12-31",
+   "perShare": 100.0,
+   "yield": 3.87,
    "kind": "결산배당"
   },
   {
@@ -503,6 +563,18 @@
    "price": 7500.0,
    "brokers": [
     "한국투자증권"
+   ],
+   "spac": false
+  },
+  {
+   "type": "ipo",
+   "name": "비앤비코리아",
+   "rcept": "20261223000712",
+   "start": "2027-01-21",
+   "end": "2027-01-22",
+   "price": 60000.0,
+   "brokers": [
+    "미래에셋증권"
    ],
    "spac": false
   },
