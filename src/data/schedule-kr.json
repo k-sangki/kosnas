@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T12:39+09:00",
+ "updated": "2026-12-23T12:04+09:00",
  "events": [
   {
    "type": "dividend",
@@ -369,6 +369,16 @@
    "record": "2026-12-31",
    "perShare": 18000.0,
    "yield": 7.9,
+   "kind": "결산배당"
+  },
+  {
+   "type": "dividend",
+   "code": "340570",
+   "name": "티앤엘",
+   "rcept": "20261223900141",
+   "record": "2026-12-31",
+   "perShare": 950.0,
+   "yield": null,
    "kind": "결산배당"
   },
   {
