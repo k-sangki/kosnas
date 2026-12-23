@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { SITE_URL } from "@/app/layout";
 import Link from "next/link";
 import { SiteLinks } from "@/components/SiteLinks";
@@ -30,6 +30,7 @@ export default async function GuidePage({ params }: PageProps<"/guide/[slug]">) 
       <SiteHeader active="guide" />
       <main className="stack">
         <JsonLd data={breadcrumbLd(SITE_URL, [["가이드", "/guide"], [g.title, `/guide/${g.slug}`]])} />
+        <JsonLd data={articleLd(SITE_URL, { title: g.title, description: g.description, path: `/guide/${g.slug}`, updated: g.updated })} />
         <Link href="/guide" className="back">
           ← 가이드
         </Link>
