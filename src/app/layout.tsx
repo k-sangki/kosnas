@@ -15,8 +15,9 @@ const ADSENSE = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-280742
 const GA_ID = "G-Z3JCEMSBJT";
 
 const TITLE = "코스나스 | 국내외 증시·선물·환율 실시간 금융 대시보드";
+// 네이버 서치어드바이저 권장: 사이트 설명 80자 이내
 const DESCRIPTION =
-  "코스피200 야간선물 추정, 나스닥100·S&P 500 해외 시세, 원/달러 환율, 국제유가(WTI), 주요 경제지표·일정, 국내외 섹터 순환과 테마 흐름을 한 화면에서 확인하고 전용 페이지로 바로 이동하는 실시간 금융 대시보드입니다.";
+  "코스피200 야간선물 추정, 미국 지수, 환율·유가, 경제지표, 섹터·테마 흐름을 한 화면에 보는 실시간 금융 대시보드";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
