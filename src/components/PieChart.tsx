@@ -66,6 +66,8 @@ export function PieChart({
         role="img"
         aria-label={label}
       >
+        {/* 조각마다 <title>을 달면 네이버 웹마스터가 문서 <title> 중복으로 잡는다(2026-12-23).
+            이름·비중은 아래 범례가 같은 내용을 보인다. */}
         {parts.map((p) => (
           <path
             key={p.key}
@@ -73,9 +75,7 @@ export function PieChart({
             fill={p.color}
             stroke="var(--card)"
             strokeWidth={parts.length > 1 ? 0.8 : 0}
-          >
-            <title>{`${p.name}${p.tag ? ` ${p.tag}` : ""}: ${p.weight.toFixed(1)}%`}</title>
-          </path>
+          />
         ))}
       </svg>
       <ul className="pie-legend">
