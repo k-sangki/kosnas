@@ -89,6 +89,22 @@ export function siteLd(site: string, description: string) {
   };
 }
 
+/** 가이드 글의 Article 구조화 데이터 — AI 검색이 글 주체·작성일을 알아보게(2026-12-23, 트립날씨에서 인용된 가이드와 같은 형태) */
+export function articleLd(site: string, p: { title: string; description: string; path: string; updated?: string }) {
+  const org = { "@type": "Organization", "@id": `${site}/#org`, name: SITE_NAME, url: site };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.title,
+    description: p.description,
+    ...(p.updated ? { dateModified: p.updated } : {}),
+    inLanguage: "ko-KR",
+    author: org,
+    publisher: org,
+    mainEntityOfPage: `${site}${p.path}`,
+  };
+}
+
 /** 산업 이름과 다르게 더 많이 찾는 이름(네이버 키워드 도구 2026-10-28: 2차전지·방산·HBM 관련주 등). 제목에 첫 별칭을 괄호로 붙인다 */
 export const INDUSTRY_ALIASES: Record<string, string[]> = {
   메모리: ["HBM", "메모리 반도체", "반도체"],
