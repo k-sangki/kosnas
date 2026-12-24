@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23",
- "since": "2026-11-23",
+ "updated": "2026-12-24",
+ "since": "2026-11-24",
  "window": 30,
  "failed": [],
  "investors": [
@@ -499,97 +499,79 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-22",
+  "asof": "2026-12-23",
   "trades": [
    {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 3675,
-    "value": 3645838
-   },
-   {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "AMZN",
-    "name": "AMAZON.COM INC",
-    "kind": "sell",
-    "shares": 8834,
-    "value": 2381761
-   },
-   {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "PLTR",
-    "name": "PALANTIR TECHNOLOGIES INC-A",
-    "kind": "sell",
-    "shares": 11446,
-    "value": 2369870
-   },
-   {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "META",
-    "name": "META PLATFORMS INC-CLASS A",
-    "kind": "sell",
-    "shares": 3267,
-    "value": 2360555
-   },
-   {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 2175545,
-    "value": 2175545
+    "kind": "buy",
+    "shares": 1882919,
+    "value": 1882919
    },
    {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
+    "fund": "ARKF",
+    "ticker": "SHOP",
+    "name": "SHOPIFY INC - CLASS A",
+    "kind": "sell",
+    "shares": 9361,
+    "value": 1647630
+   },
+   {
+    "date": "2026-12-23",
+    "fund": "ARKF",
+    "ticker": "KLAR",
+    "name": "KLARNA GROUP PLC",
+    "kind": "buy",
+    "shares": 107240,
+    "value": 1622541
+   },
+   {
+    "date": "2026-12-23",
+    "fund": "ARKX",
+    "ticker": "PLTR",
+    "name": "PALANTIR TECHNOLOGIES INC-A",
+    "kind": "sell",
+    "shares": 7860,
+    "value": 1617195
+   },
+   {
+    "date": "2026-12-23",
+    "fund": "ARKX",
+    "ticker": "ACHR",
+    "name": "ARCHER AVIATION INC-A",
+    "kind": "buy",
+    "shares": 555626,
+    "value": 1605759
+   },
+   {
+    "date": "2026-12-23",
     "fund": "ARKK",
     "ticker": "ACHR",
     "name": "ARCHER AVIATION INC-A",
     "kind": "buy",
-    "shares": 570204,
-    "value": 1704910
+    "shares": 389330,
+    "value": 1125165
    },
    {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "NVDA",
-    "name": "NVIDIA CORP",
-    "kind": "sell",
-    "shares": 10482,
-    "value": 1482616
-   },
-   {
-    "date": "2026-12-22",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 1300,
-    "value": 1386379
-   },
-   {
-    "date": "2026-12-22",
-    "fund": "ARKG",
+    "date": "2026-12-23",
+    "fund": "ARKF",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 62414,
-    "value": 62414
+    "shares": 565261,
+    "value": 565261
    },
    {
-    "date": "2026-12-22",
-    "fund": "ARKK",
+    "date": "2026-12-23",
+    "fund": "ARKG",
     "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 6233,
-    "value": 4239
+    "shares": 87969,
+    "value": 87969
    }
   ]
  }
