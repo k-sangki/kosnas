@@ -2,7 +2,7 @@
 
 import { announce, clearStamp } from "@/lib/live-stamp";
 import { useEffect, useRef, useState } from "react";
-import { MAIN_COINS, hhmm, type NightData } from "@/lib/night";
+import { MAIN_COINS, closedTradeWord, hhmm, nyDayName, type NightData } from "@/lib/night";
 import type { LiveQuote } from "@/lib/live-quotes";
 import { PriceLine } from "./PriceLine";
 
@@ -97,11 +97,11 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
               </p>
               {fri && (
                 <p className="muted">
-                  주말 거래 {u}
+                  {closedTradeWord(d.updated, fri.at)} {u}
                   {num(x.price)}{" "}
                   <span className={tone(x.price - fri.close)}>
                     ({x.price >= fri.close ? "+" : ""}
-                    {((x.price / fri.close - 1) * 100).toFixed(2)}%, 금요일 마감 대비)
+                    {((x.price / fri.close - 1) * 100).toFixed(2)}%, {nyDayName(fri.at)} 마감 대비)
                   </span>
                 </p>
               )}
@@ -109,7 +109,7 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
             <dl className="night-stats">
               <div>
                 <dt>기준</dt>
-                <dd>{x.wk ? "금요일 CME 마감 대비(주말 추정)" : fri ? "금요일 미국 마감 · 전 거래일 대비" : x.prevAt ? q.basis : "24시간 전 대비"}</dd>
+                <dd>{x.wk ? `${nyDayName(x.wk.at)} CME 마감 대비(주말 추정)` : fri ? `${nyDayName(fri.at)} 미국 마감 · 전 거래일 대비` : x.prevAt ? q.basis : "24시간 전 대비"}</dd>
               </div>
               <div>
                 <dt>기준 가격</dt>
@@ -117,7 +117,7 @@ export function LiveQuoteView({ q }: { q: Pick<LiveQuote, "coin" | "name" | "uni
               </div>
               {(x.wk?.at ?? fri?.at ?? x.prevAt) && (
                 <div>
-                  <dt>{fri ? "금요일 마감" : "기준 시각"}</dt>
+                  <dt>{fri ? `${nyDayName(fri.at)} 마감` : "기준 시각"}</dt>
                   <dd>{at((x.wk?.at ?? fri?.at ?? x.prevAt)!)}</dd>
                 </div>
               )}

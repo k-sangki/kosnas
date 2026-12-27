@@ -41,4 +41,10 @@ describe("미국 정규장", () => {
     expect(hhmm(s.open)).toBe("23:30");
     expect(s.prevClose).toBe(kst("2026-10-31T05:00:00"));
   });
+  it("휴장일은 건너뛰고 조기 폐장일은 13:00 ET에 닫는다", () => {
+    const s = usSession(kst("2026-12-27T20:00:00"));
+    expect(s.close).toBe(Date.parse("2026-12-24T18:00:00Z"));
+    expect(s.prevClose).toBe(Date.parse("2026-12-23T21:00:00Z"));
+    expect(s.live).toBe(false);
+  });
 });

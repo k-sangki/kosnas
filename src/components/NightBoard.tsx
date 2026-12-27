@@ -15,6 +15,8 @@ import {
   timeTicks,
   usOpenIn,
   type NightData,
+  kstDayName,
+  spansClosed,
 } from "@/lib/night";
 import { InstallButton } from "./InstallButton";
 import { CaptureSheet } from "./CaptureSheet";
@@ -371,7 +373,7 @@ export function NightBoard({
             <div className="night-top">
               {fixed ? (
                 <Title className="night-title">
-                  {fixed} <span className="night-kind">{kindOf(state)}</span>
+                  {fixed} <span className="night-kind">{d ? kindOf(state, d) : "야간 추정"}</span>
                 </Title>
               ) : (
                 <Title className="night-title">{titleOf(d, state)}</Title>
@@ -414,7 +416,7 @@ export function NightBoard({
         {/* 커뮤니티(투표·한 줄·채팅)는 첫 화면 전용 */}
         {!fixed && (
           <>
-            <Poll weekend={weekend} />
+            <Poll nextDay={weekend && d ? kstDayName(d.window.end) : undefined} />
             {promo}
             <Wall />
             <Chat />
@@ -459,21 +461,17 @@ export function NightBoard({
 
 /** 맨 위 카드 제목(2026-11-10 SK 사양표: 야간·장중·주말) */
 function titleOf(d: NightData | null, state: BoardState) {
-  if (state === "weekend") return "월요일 시작 추정가";
+  if (state === "weekend") return d ? `${kstDayName(d.window.end)} 시작 추정가` : "월요일 시작 추정가";
   if (state === "day") return "코스피 선물 장중 실시간 추정";
   return "코스피 야간선물 실시간 추정";
 }
 
 /** 고정 제목 옆 작은 상태 글씨 */
-function kindOf(state: BoardState) {
-  if (state === "weekend") return "월요일 시작 추정";
+function kindOf(state: BoardState, d: NightData) {
+  if (state === "weekend") return `${kstDayName(d.window.end)} 시작 추정`;
   if (state === "day") return "장중 추정";
   return "야간 추정";
 }
-
-/** 금요일 15:45에 시작한(주말을 낀) 구간인가 */
-const fromFriday = (d: NightData) =>
-  new Date(d.window.start + 9 * 3600_000).getUTCDay() === 5;
 
 function Main({ d }: { d: NightData }) {
   const state = boardState(d.window, d.updated);
@@ -482,7 +480,7 @@ function Main({ d }: { d: NightData }) {
   const basis =
     d.baseKind === "close"
       ? state === "weekend"
-        ? "금요일 종가 대비"
+        ? `${kstDayName(d.window.start)} 종가 대비`
         : day
           ? "전일 종가 대비"
           : "주간 종가 대비"
@@ -517,10 +515,10 @@ function Main({ d }: { d: NightData }) {
             <dt>
               {d.baseKind === "close"
                 ? state === "weekend"
-                  ? "금요일 종가"
+                  ? `${kstDayName(d.window.start)} 종가`
                   : day
-                    ? fromFriday(d)
-                      ? "금요일 종가"
+                    ? spansClosed(d.window)
+                      ? `${kstDayName(d.window.start)} 종가`
                       : "전일 종가"
                     : baseName(d)
                 : baseName(d)}
@@ -566,7 +564,7 @@ function MorningCheck({ d }: { d: NightData }) {
   const est = d.at0900 ?? null;
   if (est == null) return null;
   const open = d.open ?? null;
-  const night = fromFriday(d) ? "주말" : "어젯밤";
+  const night = spansClosed(d.window) ? (kstDayName(d.window.start) === "금요일" && kstDayName(d.window.end) === "월요일" ? "주말" : "휴장 뒤") : "어젯밤";
   if (open == null)
     return (
       <p className="night-check muted">

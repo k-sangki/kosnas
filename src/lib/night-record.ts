@@ -1,4 +1,4 @@
-import type { NightData } from "./night";
+import { spansClosed, type NightData } from "./night";
 
 /**
  * 추정 적중 기록: 거래일마다 '09:00 직전 추정값 vs 그날 KRX 코스피200 선물 주간 시가'를 하나씩 남긴다.
@@ -12,7 +12,7 @@ export type RecordRow = {
   base: number;
   /** close = KRX 주간 종가 기준(방향을 볼 수 있음), est = 15:45 추정 기준 */
   baseKind: "close" | "est";
-  /** 금요일 밤~월요일 아침(주말을 낀 추정) */
+  /** 주말·휴장일을 낀 추정(금요일 밤~월요일 아침 등) */
   weekend: boolean;
 };
 
@@ -65,7 +65,7 @@ export function rowFrom(d: NightData): RecordRow | null {
   const est = d.at0900 ?? d.est;
   if (d.window.live || d.open == null || !(d.base > 0) || !(est > 0)) return null;
   const day = new Date(d.window.end + 9 * 3600_000).toISOString().slice(0, 10);
-  const weekend = new Date(d.window.start + 9 * 3600_000).getUTCDay() === 5;
+  const weekend = spansClosed(d.window);
   return { day, est, open: d.open, base: d.base, baseKind: d.baseKind, weekend };
 }
 

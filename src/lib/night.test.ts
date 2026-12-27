@@ -27,6 +27,10 @@ import {
   closeTime,
   fridayRef,
   usWeekend,
+  closedTradeWord,
+  fxRefTime,
+  kstDayName,
+  nyDayName,
   refPrice,
   REF_RULES,
   type Candle,
@@ -406,5 +410,52 @@ describe("미국 주말에는 금요일 하루 등락(2026-11-22 나스닥 카�
     expect(usWeekend(kst("2026-11-23T14:30:00"))).toBe(false);
     expect(usWeekend(kst("2026-11-23T08:00:00"))).toBe(true);
     expect(fridayRef(kst("2026-11-20T10:00:00"), REF_RULES.XYZ100, cs)).toBeNull();
+  });
+});
+
+describe("휴장일을 낀 구간(2026-12-25 성탄절 금요일: 국장·미장 모두 휴장)", () => {
+  const utc = (s: string) => Date.parse(`${s}Z`);
+  const sun = kst("2026-12-27T20:35:00");
+  it("야간 구간은 12/24(목) 15:45 ~ 12/28(월) 09:00, 연말은 12/30(수) ~ 1/4(월)", () => {
+    const w = nightWindow(sun);
+    expect([w.start, w.end]).toEqual([kst("2026-12-24T15:45:00"), kst("2026-12-28T09:00:00")]);
+    expect(boardState(w, sun)).toBe("weekend");
+    expect(boardState(w, kst("2026-12-25T03:00:00"))).toBe("night");
+    expect([kstDayName(w.start), kstDayName(w.end)]).toEqual(["목요일", "월요일"]);
+    // 다음 거래일 장중에도 12/24 종가 대비
+    expect(nightWindow(kst("2026-12-28T10:00:00")).start).toBe(kst("2026-12-24T15:45:00"));
+    const y = nightWindow(kst("2026-12-31T10:00:00"));
+    expect([y.start, y.end, y.live]).toEqual([kst("2026-12-30T15:45:00"), kst("2027-01-04T09:00:00"), true]);
+  });
+  it("원/달러 기준도 휴장일을 건너뛴다", () => {
+    expect(fxRefTime(sun)).toBe(kst("2026-12-23T15:30:00"));
+    expect(fxRefTime(kst("2026-12-28T10:00:00"))).toBe(kst("2026-12-24T15:30:00"));
+  });
+  it("미국 지수는 조기 폐장한 12/24(13:00 ET) 마감과 12/23 마감", () => {
+    const cs: Candle[] = [
+      { t: utc("2026-12-23T20:45:00"), c: 27844 },
+      { t: utc("2026-12-24T17:45:00"), c: 27984 },
+      { t: utc("2026-12-24T20:45:00"), c: 27948 },
+      { t: utc("2026-12-25T20:45:00"), c: 27883 },
+    ];
+    const f = fridayRef(sun, REF_RULES.XYZ100, cs);
+    expect(f).toEqual({ close: 27984, prev: 27844, at: utc("2026-12-24T18:00:00") });
+    expect(nyDayName(f!.at)).toBe("목요일");
+    expect(closedTradeWord(sun, f!.at)).toBe("주말 거래");
+    expect(closedTradeWord(kst("2026-12-25T20:00:00"), f!.at)).toBe("휴장 중 거래");
+    // 월요일 장이 열리면 12/24 마감 대비
+    expect(lastRefTime(kst("2026-12-28T20:00:00"), REF_RULES.XYZ100)).toBe(utc("2026-12-24T18:00:00"));
+    expect(usWeekend(kst("2026-12-25T02:59:00"))).toBe(false);
+    expect(usWeekend(kst("2026-12-25T03:01:00"))).toBe(true);
+  });
+  it("원유는 휴장 금요일 대신 12/24 마감, 외환은 휴장일에도 하루를 센다", () => {
+    const w = nightWindow(sun);
+    const cs: Candle[] = [{ t: utc("2026-12-24T21:45:00"), c: 80.5 }, { t: utc("2026-12-25T21:45:00"), c: 81 }];
+    expect(weekendRef(w, sun, cs, chartEnd(w, sun) - w.start)).toMatchObject({ close: 80.5, at: utc("2026-12-24T22:00:00") });
+    expect(lastRefTime(sun, REF_RULES.JPY)).toBe(utc("2026-12-25T22:00:00"));
+  });
+  it("미국만 쉬는 날(1/18 월)은 금요일 하루 등락을 이어 보인다", () => {
+    expect(usWeekend(kst("2027-01-18T23:00:00"))).toBe(true);
+    expect(lastRefTime(kst("2027-01-19T20:00:00"), REF_RULES.XYZ100)).toBe(utc("2027-01-15T21:00:00"));
   });
 });
