@@ -6472,3 +6472,22 @@ a.fam-pill:hover {
   border-radius: 8px;
   font-weight: 600;
 }
+.ptable.heat {
+  width: 100%;
+  table-layout: fixed;
+}
+.ptable.heat :is(th, td):not(:first-child) {
+  text-align: center;
+}
+.ptable.heat td {
+  color: var(--ink);
+}
+.earn-top.bars {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px 16px;
+}
+@media (max-width: 560px) {
+  .earn-top.bars {
+    grid-template-columns: 1fr;
+  }
+}
