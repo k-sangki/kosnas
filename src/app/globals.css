@@ -6423,21 +6423,28 @@ a.fam-pill:hover {
 }
 .earn-top.bars dd {
   position: relative;
-  z-index: 0;
   align-items: center;
-  margin-bottom: 4px;
-  padding: 7px 10px 7px 7px;
+  gap: 6px;
+  padding: 6px 0 11px;
+  white-space: nowrap;
 }
-.earn-top.bars dd::before {
+.earn-top.bars dd::before,
+.earn-top.bars dd::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 0;
+  left: 0;
+  bottom: 3px;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+}
+.earn-top.bars dd::after {
   width: var(--w);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--acc) 26%, transparent);
+  background: var(--acc);
 }
 .earn-top .rank {
+  flex: none;
   display: grid;
   place-items: center;
   width: 20px;
@@ -6473,6 +6480,7 @@ a.fam-pill:hover {
   font-weight: 600;
 }
 .ptable.heat {
+  display: table;
   width: 100%;
   table-layout: fixed;
 }
