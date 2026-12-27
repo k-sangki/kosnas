@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { ChangePill, OpBars } from "@/components/EarnVisuals";
+import { StockLogo } from "@/components/StockLogo";
 import { eokText, lastQ, opChange, pct, periodShort, revYoY, type Quarter } from "@/lib/earnings";
 
 /** 표에 필요한 것만(테마·섹터 공통). note는 이름 아래 작은 글씨(관련 사업·산업) */
-type BoardStock = { code: string; name: string; market: string; note: string; /** 산업 색 점 */ color?: string; q: Quarter[] };
+type BoardStock = { code: string; name: string; market: string; note: string; /** 산업 색 점 */ color?: string; logo: string | null; q: Quarter[] };
 
 type SortKey = "op" | "rev" | "growth";
 
@@ -48,6 +49,7 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
           return (
             <li key={s.code}>
               <button className="stock-row" aria-expanded={open === s.code} onClick={() => setOpen(open === s.code ? null : s.code)}>
+                <StockLogo src={s.logo} name={s.name} size={34} />
                 <span className="stock-name">
                   {s.name}
                   <small className="muted stock-sub">

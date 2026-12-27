@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
+import { StockLogo } from "@/components/StockLogo";
 import { eokText, lastQ, opChange, type Quarter } from "@/lib/earnings";
 
 /** 섹터·테마 실적 화면의 색 있는 조각들. 빨강 = 흑자·증가, 파랑 = 적자·감소(국내 관례) */
@@ -32,16 +34,14 @@ export function OpBars({ q }: { q: Quarter[] }) {
 }
 
 /** 대표 기업 목록 */
-export function Leaders({ rows }: { rows: { code: string; name: string; why: string; q: Quarter[]; color?: string; tag?: string | null }[] }) {
+export function Leaders({ rows }: { rows: { code: string; name: string; why: string; q: Quarter[]; logo: string | null; color?: string; tag?: string | null }[] }) {
   return (
     <ul className="leaders lead-color">
       {rows.map((x) => {
         const q = lastQ(x);
         return (
           <li key={x.code} style={{ "--c": x.color ?? "var(--acc)" } as CSSProperties}>
-            <span className="ini" aria-hidden>
-              {x.name.slice(0, 1)}
-            </span>
+            <StockLogo src={x.logo} name={x.name} size={40} />
             <span className="lead-main">
               <b>{x.name}</b>
               {x.tag && <span className="ind-tag">{x.tag}</span>}
@@ -60,17 +60,21 @@ export function Leaders({ rows }: { rows: { code: string; name: string; why: str
 }
 
 /** 상위 종목: 묶음마다 1위를 가득 찬 막대로 놓고 길이로 비교한다 */
-export function TopBars({ groups }: { groups: { label: string; rows: { code: string; name: string; text: string | null; v: number }[] }[] }) {
+export function TopBars({ groups }: { groups: { label: string; /** 50위까지 보는 순위 페이지 */ href: string; rows: { code: string; name: string; text: string | null; v: number; logo: string | null }[] }[] }) {
   return (
     <dl className="earn-top bars">
       {groups.map(
-        ({ label, rows }) =>
+        ({ label, href, rows }) =>
           rows.length > 0 && (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>
+                <Link href={href}>
+                  {label} <span aria-hidden>›</span>
+                </Link>
+              </dt>
               {rows.map((x, i) => (
                 <dd key={x.code} style={{ "--w": `${Math.max(2, (x.v / (rows[0].v || 1)) * 100)}%` } as CSSProperties}>
-                  <span className="rank">{i + 1}</span> {x.name} <b className="num">{x.text}</b>
+                  <span className="rank">{i + 1}</span> <StockLogo src={x.logo} name={x.name} size={22} /> {x.name} <b className="num">{x.text}</b>
                 </dd>
               ))}
             </div>

@@ -44,3 +44,21 @@ export function sectorLook(id: string) {
 export function indColors(ids: string[]): Record<string, string> {
   return Object.fromEntries(ids.map((id, i) => [id, i < 5 ? `var(--cat-${i + 1})` : "var(--line-2)"]));
 }
+
+const THEME_LOOKS: Record<string, [string, string]> = {
+  robot: [T, "🤖"],
+  ess: [G, "🔋"],
+  nuclear: [Y, "⚛️"],
+  quantum: [V, "🌀"],
+  datacenter: [V, "🗄️"],
+  autonomous: [O, "🚗"],
+  obesity: [M, "💉"],
+  crypto: [Y, "🪙"],
+  glass: [T, "🔲"],
+  space: [V, "🚀"],
+};
+
+export function themeLook(id: string) {
+  const [color, emoji] = THEME_LOOKS[id] ?? [T, "📊"];
+  return { color, emoji };
+}

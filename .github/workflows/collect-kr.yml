@@ -54,6 +54,12 @@ jobs:
         run: python collector/themes.py --stocks public/data/kr-stocks.json --state state --out src/data/kr-themes.json
       - name: 섹터 종목·분기 실적 자료
         run: python collector/sector_earnings.py --stocks public/data/kr-stocks.json --sectors src/data/kr-sectors.json --state state --out src/data/kr-sector-earnings.json
+      # 로고를 못 받아도 자료 갱신은 멈추지 않는다(화면은 첫 글자로 대신)
+      - name: 새 종목 로고 받기
+        continue-on-error: true
+        run: |
+          pip install -q pillow
+          python collector/kr_logos.py --out public/logos/kr src/data/kr-sector-earnings.json src/data/kr-themes.json
       # 받기가 중간에 실패해도 받은 데까지는 남긴다
       - name: 시세를 data 브랜치에 저장
         if: always()
@@ -68,7 +74,7 @@ jobs:
       - name: 섹터 자료를 main에 올리기
         id: publish
         run: |
-          git add src/data/kr-sectors.json public/data/kr-stocks.json src/data/kr-themes.json src/data/kr-sector-earnings.json
+          git add src/data/kr-sectors.json public/data/kr-stocks.json src/data/kr-themes.json src/data/kr-sector-earnings.json public/logos/kr
           if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -qm "국내 섹터 자료 $(jq -r .asof src/data/kr-sectors.json)"
           git pull -q --rebase origin main
