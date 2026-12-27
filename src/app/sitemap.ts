@@ -11,6 +11,7 @@ import {
   industryPages,
   sectorData,
 } from "@/lib/sectors";
+import { sectorEarnings } from "@/lib/sector-earnings";
 import { NIGHT_STOCKS } from "@/lib/night-stocks";
 import { GUIDES } from "@/lib/guides";
 import { DATA as RECENT } from "@/lib/investors";
@@ -96,15 +97,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     at("/kr", { lastModified: kr, changeFrequency: "daily", priority: 0.9 }),
     at("/us", { lastModified: page("us"), changeFrequency: "hourly", priority: 0.8 }),
-    ...MARKETS.flatMap((m) =>
-      sectorData(m).sectors.map((s) =>
-        at(`/${m}/sector/${s.id}`, {
-          lastModified: day(sectorData(m).asof),
-          changeFrequency: "daily",
-          priority: 0.7,
-        }),
-      ),
-    ),
+    // 섹터는 분기 실적이 실제로 바뀐 날
+    ...sectorEarnings().sectors.map((s) => at(`/kr/sector/${s.id}`, { lastModified: day(sectorEarnings().updated), changeFrequency: "weekly", priority: 0.7 })),
     ...MARKETS.flatMap((m) =>
       industryPages(m)
         .filter((i) => industryIndexable(m, i))

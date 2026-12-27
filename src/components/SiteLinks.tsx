@@ -44,7 +44,7 @@ export function SiteLinks({ show = ["live", "econ", "sectors", "investors"] }: {
       />
     ),
     sectors: () => (
-      <Row key="sectors" head="국장 섹터 대장주·등락률" items={sectorData("kr").sectors.map((s) => [s.name, `/kr/sector/${s.id}`])} />
+      <Row key="sectors" head="국장 섹터 대장주·종목" items={sectorData("kr").sectors.map((s) => [s.name, `/kr/sector/${s.id}`])} />
     ),
     investors: () => (
       <Row
