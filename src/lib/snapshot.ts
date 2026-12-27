@@ -7,7 +7,7 @@
  * - 경제지표·주요 일정: 바탕 자료가 정적 파일이라 빌드할 때 서버 렌더링으로 넣는다(자료가 바뀌면 다시 배포된다).
  * 숫자는 모두 '추정'·'참고' 값이며 기준 시각을 함께 적는다.
  */
-import { REF_RULES, boardState, hhmm, type NightData } from "./night";
+import { REF_RULES, boardState, hhmm, kstDayName, nyDayName, type NightData } from "./night";
 import type { UsData } from "./us";
 
 const KST = 9 * 3600_000;
@@ -26,9 +26,9 @@ const tail = (ms: number) => ` · ${stamp(ms)} 기준 · 실시간 값을 불러
 /** 맨 위 코스피200 선물 추정 카드 */
 export function nightSnap(d: NightData) {
   const state = boardState(d.window, d.updated);
-  const label = state === "weekend" ? "월요일 시작 추정가(코스피200 선물)" : state === "day" ? "코스피200 선물 장중 추정" : "코스피200 야간선물 추정";
+  const label = state === "weekend" ? `${kstDayName(d.window.end)} 시작 추정가(코스피200 선물)` : state === "day" ? "코스피200 선물 장중 추정" : "코스피200 야간선물 추정";
   const basis =
-    d.baseKind === "close" ? (state === "weekend" ? "금요일 종가 대비" : state === "day" ? "전일 종가 대비" : "주간 종가 대비") : "15:45 추정 대비";
+    d.baseKind === "close" ? (state === "weekend" ? `${kstDayName(d.window.start)} 종가 대비` : state === "day" ? "전일 종가 대비" : "주간 종가 대비") : "15:45 추정 대비";
   return `${label} ${two(d.est)} (${pct(d.chgPct)}, ${basis})${tail(d.updated)}`;
 }
 
@@ -47,7 +47,7 @@ export function liveSnap(d: NightData, coin: string, name: string, unit: string,
   const fri = x.fri;
   const base = x.wk?.close ?? fri?.prev ?? x.prev ?? null;
   const shown = fri ? fri.close : x.price;
-  const why = x.wk ? "금요일 CME 마감 대비" : fri ? "금요일 미국 마감 · 전 거래일 대비" : x.prevAt ? basis : "24시간 전 대비";
+  const why = x.wk ? `${nyDayName(x.wk.at)} CME 마감 대비` : fri ? `${nyDayName(fri.at)} 미국 마감 · 전 거래일 대비` : x.prevAt ? basis : "24시간 전 대비";
   const chg = base ? ` (${pct((shown / base - 1) * 100)}, ${why})` : "";
   return `${name} ${unit}${two(shown)}${chg}${tail(d.updated)}`;
 }
@@ -65,8 +65,8 @@ export function oilSnap(d: NightData) {
     return [`${name} $${two(x.price)}${base ? ` (${pct((x.price / base - 1) * 100)})` : ""}`];
   });
   if (!parts.length) return null;
-  const weekend = items.some(([c]) => d.extra?.[c]?.wk);
-  return `${parts.join(" · ")} · ${weekend ? "금요일 뉴욕 마감 대비(주말 추정)" : "전일 CME 정산 대비"}${tail(d.updated)}`;
+  const wk = items.map(([c]) => d.extra?.[c]?.wk).find(Boolean);
+  return `${parts.join(" · ")} · ${wk ? `${nyDayName(wk.at)} 뉴욕 마감 대비(주말 추정)` : "전일 CME 정산 대비"}${tail(d.updated)}`;
 }
 
 /** 미국 정규장 S&P 500·나스닥 100 등락 */
@@ -88,9 +88,9 @@ export function tileSnap(d: NightData, coin: string, name: string, unit: string)
     const price = x.fri ? x.fri.close : x.price;
     const ref = x.wk ? x.wk.close : x.fri ? x.fri.prev : x.prev;
     const why = x.wk
-      ? "금요일 마감 대비 · 주말 추정"
+      ? `${nyDayName(x.wk.at)} 마감 대비 · 주말 추정`
       : x.fri
-        ? "금요일 미국 마감 · 전 거래일 대비"
+        ? `${nyDayName(x.fri.at)} 미국 마감 · 전 거래일 대비`
         : x.prev && REF_RULES[coin] && x.prevAt
           ? REF_RULES[coin].label
           : "24시간 전 대비";

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { announce, clearStamp } from "@/lib/live-stamp";
-import { hhmm } from "@/lib/night";
+import { closedTradeWord, hhmm, nyDayName } from "@/lib/night";
 import { shownQuote, type UsStocksData } from "@/lib/us-stocks-api";
 import { StockLogo } from "./StockLogo";
 
@@ -70,11 +70,11 @@ export function UsStockQuote({ ticker }: { ticker: string }) {
             )}
           </p>
           <p className="muted small-note">
-            {d!.weekend ? "금요일 미국 마감 · 전 거래일 마감 대비" : "실시간 · 전일 미국 정규장 마감(뉴욕 16:00) 대비"} · {hhmm(d!.updated)} 갱신 · 해외 무기한선물로 본 참고 시세
+            {d!.weekend ? `${nyDayName(d!.closeAt)} 미국 마감 · 전 거래일 마감 대비` : "실시간 · 전일 미국 정규장 마감(뉴욕 16:00) 대비"} · {hhmm(d!.updated)} 갱신 · 해외 무기한선물로 본 참고 시세
             {d!.weekend && q?.price != null && q.close ? (
               <>
                 {" "}
-                · 주말 거래 ${num(q.price)}{" "}
+                · {closedTradeWord(d!.updated, d!.closeAt)} ${num(q.price)}{" "}
                 <span className={tone(q.price - q.close)}>
                   ({sign(q.price - q.close)}
                   {((q.price / q.close - 1) * 100).toFixed(2)}%)

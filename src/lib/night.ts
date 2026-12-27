@@ -21,6 +21,9 @@
  * 원천은 Hyperliquid의 trade.xyz 시장(공개 API, 키 없음).
  */
 
+import { isTradingDay } from "./poll";
+import { isUsTradingDay, nextDay, usCloseHour } from "./us-days";
+
 export const HL_INFO = "https://api.hyperliquid.xyz/info";
 export const DEX = "xyz";
 
@@ -68,16 +71,17 @@ export type NightWindow = {
 };
 
 /**
- * 지금 볼 야간 구간. 평일 15:45부터 다음 평일 09:00까지다. 장중(09:00~15:45)에는 지난밤 구간을 돌려준다.
- * 국내 휴장일은 따로 보지 않는다(그날도 15:45를 기준으로 삼는다).
+ * 지금 볼 야간 구간. 국내 거래일 15:45부터 다음 거래일 09:00까지다. 장중(09:00~15:45)에는 지난밤 구간을 돌려준다.
+ * 국내 휴장일(poll.ts HOLIDAYS)은 건너뛴다: 휴장일을 거래일로 세면 그날 KRX 종가가 없어
+ * 휴장일 15:45의 무기한선물 가격 대비로 등락이 나온다(2026-12-25~27 코스피·삼성·하이닉스·현대차).
  */
 export function nightWindow(now: number): NightWindow {
   let day = kstMidnight(now);
   for (let i = 0; i < 10; i++, day -= DAY) {
     const start = day + (15 * 60 + 45) * MIN;
-    if (!isWeekday(day) || start > now) continue;
+    if (!isTradingDay(day) || start > now) continue;
     let next = day + DAY;
-    while (!isWeekday(next)) next += DAY;
+    while (!isTradingDay(next)) next += DAY;
     const end = next + 9 * 60 * MIN;
     return { start, end, live: now < end };
   }
@@ -297,14 +301,20 @@ export type NightData = {
 /**
  * 맨 위 카드의 상태(2026-11-10 SK 사양표).
  *  - night: 15:45 ~ 다음 거래일 09:00(금요일 밤은 토요일 06:00 야간선물 마감까지)
- *  - weekend: 토요일 06:00 ~ 월요일 09:00 — 월요일 시작 추정가
+ *  - weekend: 토요일 06:00 ~ 월요일 09:00 — 월요일 시작 추정가. 휴장일을 낀 구간도 같다(야간 마감 뒤 ~ 다음 거래일 09:00)
  *  - day: 09:00 ~ 15:45 장중 — 어젯밤(주말) 추정 vs 오늘 시가
  */
 export type BoardState = "night" | "weekend" | "day";
 export function boardState(win: NightWindow, now: number): BoardState {
   if (!win.live) return "day";
-  return kstWeekday(win.start) === 5 && now >= nightClose(win) ? "weekend" : "night";
+  return spansClosed(win) && now >= nightClose(win) ? "weekend" : "night";
 }
+
+/** 주말이나 휴장일을 낀 구간인가(다음 날 바로 열리지 않는다) */
+export const spansClosed = (win: Pick<NightWindow, "start" | "end">) => win.end - win.start > DAY;
+
+/** KST 요일 이름("목요일") — 구간 시작·끝을 부를 때 */
+export const kstDayName = (ms: number) => `${"일월화수목금토"[kstWeekday(ms)]}요일`;
 
 /** 그 시각까지 남은 시간을 "N시간 M분"으로(1분 안이면 "곧") */
 export function untilText(to: number, now: number) {
@@ -394,9 +404,10 @@ export const US_INDEX_COINS = ["XYZ100", "SP500", "EWY"] as const;
 
 /**
  * 등락률 기준 시각. 토스·업비트 같은 국내 앱이 보여 주는 기준에 맞춘다(2026-11-05).
- * ny = 미국 동부 시각(평일만), kst = 한국 시각(매일). 미국 휴장일은 따로 빼지 않는다(그날은 가격이 거의 움직이지 않는다)
+ * ny = 미국 동부 시각(미국 거래일만), kst = 한국 시각(매일). 16시대 마감은 조기 폐장일이면 13시대로 당긴다.
+ * fx = 외환이라 미국 증시 휴장일에도 하루를 센다(평일 전부)
  */
-export type RefRule = { tz: "ny" | "kst"; h: number; m: number; label: string; hold?: number };
+export type RefRule = { tz: "ny" | "kst"; h: number; m: number; label: string; hold?: number; fx?: boolean };
 /**
  * hold(분) = 마감·정산 뒤에도 그 전 기준을 유지하는 시간. 미국 지수 선물·CME 상품은 뉴욕 18:00에 다음 거래일이 시작되고,
  * 국내 앱도 그때까지는 그날 하루 등락(전 거래일 마감 대비)을 보여 준다. 마감 직후 바로 기준을 바꾸면
@@ -429,8 +440,8 @@ export const REF_RULES: Record<string, RefRule> = {
   COPPER: { tz: "ny", h: 13, m: 0, label: "전일 정산 대비", hold: 300 },
   NATGAS: { tz: "ny", h: 14, m: 30, label: "전일 정산 대비", hold: 210 },
   // 엔/달러는 외환시장 하루 마감(뉴욕 17:00)
-  JPY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
-  DXY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비" },
+  JPY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비", fx: true },
+  DXY: { tz: "ny", h: 17, m: 0, label: "전일 마감 대비", fx: true },
   // 업비트·토스 코인은 매일 09:00(KST) 기준
   BTC: { tz: "kst", h: 9, m: 0, label: "오늘 09:00 대비" },
 };
@@ -454,11 +465,13 @@ export function closeTime(now: number, r: RefRule): number {
       t = kstMidnight(now) - back * DAY + r.h * HOUR + r.m * MIN;
     } else {
       const p = nyParts(now - back * DAY);
-      const wd = new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay();
-      if (wd === 0 || wd === 6) continue;
+      const day = Date.UTC(p.y, p.mo - 1, p.d);
+      const wd = new Date(day).getUTCDay();
+      if (r.fx ? wd === 0 || wd === 6 : !isUsTradingDay(day)) continue;
+      const h = r.h === 16 ? usCloseHour(day) : r.h;
       // 서머타임(UTC−4)이면 h+4시, 아니면 h+5시
-      t = Date.UTC(p.y, p.mo - 1, p.d, r.h + 4, r.m);
-      if (nyParts(t).h !== r.h) t += HOUR;
+      t = Date.UTC(p.y, p.mo - 1, p.d, h + 4, r.m);
+      if (nyParts(t).h !== h) t += HOUR;
     }
     if (t <= now) return t;
   }
@@ -467,13 +480,13 @@ export function closeTime(now: number, r: RefRule): number {
 
 /**
  * 원/달러 등락 기준 시각: 전 거래일 서울 외환시장 주간 종가(15:30 KST). 토스증권 등 국내 앱과 같은 기준(2026-12-14 SK).
- * 그날 09:00(개장)부터 다음 거래일 09:00 전까지는 그 전 거래일 15:30을 쓴다. 국내 휴장일은 따로 빼지 않는다
+ * 그날 09:00(개장)부터 다음 거래일 09:00 전까지는 그 전 거래일 15:30을 쓴다. 국내 휴장일은 건너뛴다
  */
 export function fxRefTime(now: number): number {
   let start = kstMidnight(now) + 9 * HOUR;
-  for (let k = 0; k < 8 && (start > now || !isWeekday(start)); k++) start -= DAY;
+  for (let k = 0; k < 10 && (start > now || !isTradingDay(start)); k++) start -= DAY;
   let ref = kstMidnight(start) - DAY + 15 * HOUR + 30 * MIN;
-  for (let k = 0; k < 8 && !isWeekday(ref); k++) ref -= DAY;
+  for (let k = 0; k < 10 && !isTradingDay(ref); k++) ref -= DAY;
   return ref;
 }
 
@@ -520,17 +533,32 @@ export function refPrice(cs: readonly Candle[], at: number): number | null {
   return v;
 }
 
-/** 미국 주말(뉴욕 금요일 16:00 마감 뒤 ~ 월요일 0시)인가. 국내 앱은 이때 금요일 하루 등락을 그대로 보여 준다 */
+/**
+ * 미국 증시가 쉬는 동안(마지막 거래일 마감 뒤 ~ 다음 거래일 0시, 뉴욕)인가. 보통 주말이고, 휴장일도 같다.
+ * 국내 앱은 이때 마지막 거래일의 하루 등락을 그대로 보여 준다
+ */
 export function usWeekend(now: number) {
   const p = nyParts(now);
-  const wd = new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay();
-  return wd === 0 || wd === 6 || (wd === 5 && p.h >= 16);
+  const day = Date.UTC(p.y, p.mo - 1, p.d);
+  return !isUsTradingDay(day) || (p.h >= usCloseHour(day) && !isUsTradingDay(nextDay(day)));
 }
 
-/** 주말에 금요일 하루 등락으로 보여 줄 미국 지수·종목 무기한선물 */
+/** 뉴욕 요일 이름("금요일") — 미국 마감 시각을 부를 때 */
+export function nyDayName(ms: number) {
+  const p = nyParts(ms);
+  return `${"일월화수목금토"[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()]}요일`;
+}
+
+/** 쉬는 동안의 거래를 부르는 말: 토·일요일과 금요일 마감 뒤는 "주말 거래", 평일 휴장은 "휴장 중 거래" */
+export function closedTradeWord(now: number, closeAt: number) {
+  const d = nyDayName(now);
+  return d === "토요일" || d === "일요일" || (d === "금요일" && nyDayName(closeAt) === d) ? "주말 거래" : "휴장 중 거래";
+}
+
+/** 주말·휴장에 마지막 거래일 하루 등락으로 보여 줄 미국 지수·종목 무기한선물 */
 export const US_WEEKEND_COINS = ["XYZ100", "SP500", "EWY", "NVDA", "TSLA", "MU", "TSM", "SPCX", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "AVGO", "VIX"] as const;
 
-/** 금요일 미국 마감(close)과 그 전 거래일 마감(prev). 주말 거래는 얇은 무기한선물만 움직여 국내 앱(토스 등)은 금요일 하루 등락을 보여 준다 */
+/** 마지막 미국 마감(close, 보통 금요일)과 그 전 거래일 마감(prev). 주말 거래는 얇은 무기한선물만 움직여 국내 앱(토스 등)은 금요일 하루 등락을 보여 준다 */
 export type FridayRef = { close: number; prev: number; at: number };
 export function fridayRef(now: number, r: RefRule, cs: readonly Candle[]): FridayRef | null {
   if (!usWeekend(now)) return null;
@@ -551,12 +579,17 @@ export function cmeFridayClose(friday: number) {
 }
 
 /**
- * 주말(금요일 CME 마감 뒤 ~ 월요일 국내 09:00)이면 금요일 마감 때 가격. 아니면 null.
+ * 주말(금요일 CME 마감 뒤 ~ 다음 국내 거래일 09:00)이면 금요일 마감 때 가격. 아니면 null.
+ * 금요일이 미국 휴장이면(성탄절 등) 그 전 거래일 마감, 구간이 휴장으로 목요일 전에 시작해도 그 안의 금요일을 찾는다.
  * cs = 15분봉 종가(시작 시각), 마감 시각까지 끝난 마지막 봉을 쓴다.
  */
 export function weekendRef(win: NightWindow, now: number, cs: readonly Candle[], span: number): WeekendRef | null {
-  if (kstWeekday(win.start) !== 5) return null;
-  const at = cmeFridayClose(kstMidnight(win.start));
+  let day = kstMidnight(win.start);
+  while (kstWeekday(day) !== 5 && day < win.end) day += DAY;
+  if (day >= win.end) return null;
+  // day + 9시간 = 그 KST 날짜의 UTC 자정(뉴욕 달력 날짜로 쓴다)
+  while (!isUsTradingDay(day + KST)) day -= DAY;
+  const at = cmeFridayClose(day);
   if (now < at || now >= win.end) return null;
   let close: number | undefined;
   for (const k of cs) if (k.t + 15 * MIN <= at) close = k.c;

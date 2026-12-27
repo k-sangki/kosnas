@@ -1,7 +1,8 @@
 /**
  * 탭 이름과 미국 정규장 시각 계산.
- * 미국 개장은 서머타임이면 KST 22:30, 표준시면 23:30이다. 휴장일은 따로 보지 않는다.
+ * 미국 개장은 서머타임이면 KST 22:30, 표준시면 23:30이다. 휴장일은 건너뛰고 조기 폐장일은 13:00에 닫는다(us-days.ts).
  */
+import { isUsTradingDay, usCloseHour } from "./us-days";
 
 export type Tab = "kr" | "night" | "us";
 
@@ -42,14 +43,13 @@ export function nyTime(y: number, m: number, d: number, min: number) {
 }
 
 const OPEN = 9 * 60 + 30;
-const CLOSE = 16 * 60;
 
 export type UsSession = {
-  /** 직전 거래일 16:00 (등락 기준) */
+  /** 직전 거래일 마감(보통 16:00, 등락 기준) */
   prevClose: number;
   /** 정규장 09:30 */
   open: number;
-  /** 정규장 16:00 */
+  /** 정규장 마감(보통 16:00) */
   close: number;
   /** 지금 정규장 중인가 */
   live: boolean;
@@ -59,15 +59,17 @@ export type UsSession = {
 export function usSession(now: number): UsSession {
   for (let back = 0; back < 10; back++) {
     const p = nyParts(now - back * DAY);
-    if (p.weekday === 0 || p.weekday === 6) continue;
+    const day = Date.UTC(p.y, p.m - 1, p.d);
+    if (!isUsTradingDay(day)) continue;
     const open = nyTime(p.y, p.m, p.d, OPEN);
     if (open > now) continue;
-    const close = nyTime(p.y, p.m, p.d, CLOSE);
+    const close = nyTime(p.y, p.m, p.d, usCloseHour(day) * 60);
     let prev = 0;
     for (let k = 1; k < 10; k++) {
       const q = nyParts(open - k * DAY);
-      if (q.weekday === 0 || q.weekday === 6) continue;
-      prev = nyTime(q.y, q.m, q.d, CLOSE);
+      const before = Date.UTC(q.y, q.m - 1, q.d);
+      if (!isUsTradingDay(before)) continue;
+      prev = nyTime(q.y, q.m, q.d, usCloseHour(before) * 60);
       break;
     }
     return { prevClose: prev, open, close, live: now < close };

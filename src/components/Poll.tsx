@@ -78,9 +78,9 @@ function remain(ms: number) {
 const pctOf = (a: number, b: number) =>
   a + b ? Math.round((a / (a + b)) * 100) : 0;
 
-/** weekend: 토요일 06:00 ~ 월요일 09:00에는 제목을 "월요일 코스피"로(2026-11-10 SK) */
-export function Poll({ weekend = false }: { weekend?: boolean }) {
-  const lead = weekend ? "월요일" : "다음 장";
+/** nextDay: 주말(토요일 06:00 ~ 월요일 09:00)·휴장에는 다음 거래일 요일을 받아 제목을 "월요일 코스피"로(2026-11-10 SK) */
+export function Poll({ nextDay }: { nextDay?: string }) {
+  const lead = nextDay ?? "다음 장";
   const [s, setS] = useState<PollState | null>(null);
   const [mine, setMine] = useState<Record<string, Side>>({});
   const [busy, setBusy] = useState(false);

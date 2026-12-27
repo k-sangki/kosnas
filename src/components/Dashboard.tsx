@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { REF_RULES, boardState, sparkEnd, type NightData } from "@/lib/night";
+import { REF_RULES, boardState, closedTradeWord, kstDayName, nyDayName, sparkEnd, type NightData } from "@/lib/night";
 import { NIGHT_STOCKS } from "@/lib/night-stocks";
 import { TvWidget } from "./TvWidget";
 
@@ -311,7 +311,7 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
     d?.inputs.find((v) => v.coin === t.coin);
   // 원화 환산 종목은 등락률이 KRX 종가 대비라, 선 차트 점선도 그 종가를 달러 가격으로 되돌린 값에 둔다
   const krxBase = !x && i && "krxClose" in i && i.krxClose && i.krw ? (i.price * i.krxClose) / i.krw : undefined;
-  const basis = wk ? "주말 거래 · 금요일 마감 대비 · 추정치" : fri ? "금요일 미국 마감 · 전 거래일 대비" : x?.prev && REF_RULES[t.coin] && x.prevAt ? REF_RULES[t.coin].label : x ? "24시간 전 대비" : i && "krxClose" in i && i.krxClose ? "KRX 정규장 종가 대비" : i && "fxClose" in i && i.fxClose ? "전일 서울 종가(15:30) 대비" : t.coin === "KRW" ? "24시간 전 대비" : "15:45 대비";
+  const basis = wk ? `주말 거래 · ${nyDayName(wk.at)} 마감 대비 · 추정치` : fri ? `${nyDayName(fri.at)} 미국 마감 · 전 거래일 대비` : x?.prev && REF_RULES[t.coin] && x.prevAt ? REF_RULES[t.coin].label : x ? "24시간 전 대비" : i && "krxClose" in i && i.krxClose ? "KRX 정규장 종가 대비" : i && "fxClose" in i && i.fxClose ? "전일 서울 종가(15:30) 대비" : t.coin === "KRW" ? "24시간 전 대비" : "15:45 대비";
   // 자료를 받기 전: 서버(Worker)가 최근 값·기준·시각을 미리 넣는 자리(lib/snapshot.ts tileSnap). 받아 오면 덮어쓴다
   if (!i && !d)
     return (
@@ -337,7 +337,7 @@ function HlBody({ t, d }: { t: Extract<Tile, { kind: "hl" }>; d: NightData | nul
       </div>
       {fri && x && (
         <p className="tile-wk">
-          주말 거래 {fmt(x.price)} <span className={tone(x.price - fri.close)}>{`${x.price >= fri.close ? "+" : ""}${fmt((x.price / fri.close - 1) * 100)}%`}</span>
+          {closedTradeWord(d!.updated, fri.at)} {fmt(x.price)} <span className={tone(x.price - fri.close)}>{`${x.price >= fri.close ? "+" : ""}${fmt((x.price / fri.close - 1) * 100)}%`}</span>
         </p>
       )}
       <p className="tile-sub">{wk ? basis : `${t.sub} · ${basis}`}</p>
@@ -408,8 +408,8 @@ function NightBody({ d }: { d: NightData | null }) {
   const state = boardState(d.window, d.updated);
   const pts = d.points;
   const span = pts.length ? sparkEnd(d.window, pts[pts.length - 1][0]) - d.window.start : 0;
-  const basis = d.baseKind === "close" ? (state === "weekend" ? "금요일 종가 대비" : state === "day" ? "전일 종가 대비" : "주간 종가 대비") : "15:45 대비";
-  const kind = state === "weekend" ? "월요일 시작 추정" : state === "day" ? "장중 추정" : "실시간 추정";
+  const basis = d.baseKind === "close" ? (state === "weekend" ? `${kstDayName(d.window.start)} 종가 대비` : state === "day" ? "전일 종가 대비" : "주간 종가 대비") : "15:45 대비";
+  const kind = state === "weekend" ? `${kstDayName(d.window.end)} 시작 추정` : state === "day" ? "장중 추정" : "실시간 추정";
   return (
     <>
       <div className="tile-body">
