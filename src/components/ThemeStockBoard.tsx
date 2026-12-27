@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChangePill, OpBars } from "@/components/EarnVisuals";
 import { eokText, lastQ, opChange, pct, periodShort, revYoY, type Quarter } from "@/lib/earnings";
 
 /** 표에 필요한 것만(테마·섹터 공통). note는 이름 아래 작은 글씨(관련 사업·산업) */
-type BoardStock = { code: string; name: string; market: string; note: string; q: Quarter[] };
+type BoardStock = { code: string; name: string; market: string; note: string; /** 산업 색 점 */ color?: string; q: Quarter[] };
 
 type SortKey = "op" | "rev" | "growth";
 
@@ -18,21 +19,6 @@ const value = (s: BoardStock, k: SortKey) => {
   const q = lastQ(s);
   return (k === "op" ? q?.op : k === "rev" ? q?.rev : revYoY(q)) ?? -Infinity;
 };
-
-/** 다섯 분기 영업이익 막대. 0을 기준으로 흑자는 위, 적자는 아래 */
-function OpBars({ q }: { q: Quarter[] }) {
-  const v = q.map((x) => x.op ?? 0);
-  const hi = Math.max(0, ...v);
-  const lo = Math.min(0, ...v);
-  const h = (x: number) => (x / (hi - lo || 1)) * 24;
-  return (
-    <svg className="op-bars" viewBox="0 0 48 26" width="48" height="26" aria-hidden>
-      {v.map((x, i) => (
-        <rect key={q[i].p} x={i * 10} width="7" rx="1.5" y={1 + h(hi) - (x > 0 ? h(x) : 0)} height={Math.max(Math.abs(h(x)), 1)} className={x < 0 ? "neg" : "pos"} />
-      ))}
-    </svg>
-  );
-}
 
 /** 테마 종목 표: 관련 사업과 최근 분기 실적. 누르면 다섯 분기 표가 열린다. 처음 HTML은 영업이익순 전체 종목 */
 export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stocks: BoardStock[]; /** 처음에 보일 종목 수. 나머지는 더보기 */ limit?: number; /** 금융처럼 매출을 비교하지 않는 업종 */ noRevenue?: boolean }) {
@@ -64,12 +50,15 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
               <button className="stock-row" aria-expanded={open === s.code} onClick={() => setOpen(open === s.code ? null : s.code)}>
                 <span className="stock-name">
                   {s.name}
-                  <small className="muted stock-sub">{s.note}</small>
+                  <small className="muted stock-sub">
+                    {s.color && <i className="ind-dot" style={{ background: s.color }} aria-hidden />}
+                    {s.note}
+                  </small>
                 </span>
                 <OpBars q={s.q} />
                 <span className="earn-num">
                   <b className={`num${neg ? " down" : ""}`}>{main}</b>
-                  <small className="muted">{sub ?? ""}</small>
+                  {sort === "growth" ? <small className="muted">{sub}</small> : <ChangePill text={sub} />}
                 </span>
                 <i className="tri" aria-hidden />
               </button>
@@ -90,7 +79,7 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
                         <tr key={x.p}>
                           <td>{periodShort(x.p)}</td>
                           <td>{eokText(x.rev)}</td>
-                          <td>{pct(revYoY(x)) ?? "-"}</td>
+                          <td className={(revYoY(x) ?? 0) < 0 ? "down" : "up"}>{pct(revYoY(x)) ?? "-"}</td>
                           <td className={(x.op ?? 0) < 0 ? "down" : ""}>{eokText(x.op)}</td>
                           <td className={(x.net ?? 0) < 0 ? "down" : ""}>{eokText(x.net)}</td>
                         </tr>
