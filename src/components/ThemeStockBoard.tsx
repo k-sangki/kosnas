@@ -105,7 +105,7 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
           더보기 ({ordered.length - shown}종목 남음)
         </button>
       )}
-      <p className="muted small-note">막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다.</p>
+      <p className="muted small-note">▲▼는 전년 같은 분기 대비, 막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다.</p>
     </>
   );
 }
