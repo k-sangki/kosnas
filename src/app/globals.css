@@ -6243,7 +6243,8 @@ a.fam-pill:hover {
 }
 
 /* ---------- 섹터·테마 실적 화면의 색(2026-12-27 SK: 흑백 같아 보임) ----------
- * --acc 섹터 색(제목·비율), --cat-1~5 산업 색, 빨강·파랑은 흑자·증가와 적자·감소에만 쓴다 */
+ * --sec 섹터 색은 맨 위 카드에만. 목록·막대·표는 모든 섹터가 같은 --acc 하나(2026-12-27 SK: 섹터별로 다르게 하지 말 것).
+ * --cat-1~5 산업 색, 빨강·파랑은 흑자·증가와 적자·감소에만 쓴다 */
 :root {
   --cat-1: #6a4ce2;
   --cat-2: #00b894;
@@ -6258,7 +6259,11 @@ a.fam-pill:hover {
   --cat-4: #e24d8b;
   --cat-5: #d28e05;
 }
+.earn-page {
+  --acc: var(--cat-2);
+}
 .earn-hero {
+  --acc: var(--sec);
   background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 24%, var(--card)), color-mix(in srgb, var(--acc) 7%, var(--card)) 70%);
 }
 .earn-hero .page-title {
@@ -6428,7 +6433,7 @@ a.fam-pill:hover {
   width: 100%;
   height: 5px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  background: var(--chip);
 }
 .earn-top.bars dd::after {
   width: var(--w);
@@ -6441,7 +6446,7 @@ a.fam-pill:hover {
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--acc) 30%, var(--card));
+  background: var(--chip);
   font-size: 12px;
   font-weight: 700;
 }
@@ -6512,7 +6517,7 @@ a.fam-pill:hover {
   margin-bottom: 4px;
   padding: 7px 10px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--acc) 16%, var(--card));
+  background: var(--chip);
   color: var(--ink);
 }
 .rank-tabs {
@@ -6553,7 +6558,7 @@ a.fam-pill:hover {
   width: calc(100% - 34px);
   height: 4px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  background: var(--chip);
 }
 .rank-list li::after {
   width: calc((100% - 34px) * var(--w) / 100);

@@ -109,7 +109,7 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
   const now = rates[0];
 
   return (
-    <div className="shell earn-page" style={{ "--acc": look.color } as CSSProperties}>
+    <div className="shell earn-page" style={{ "--sec": look.color } as CSSProperties}>
       <SiteHeader active="kr" />
       <main className="stack">
         <JsonLd

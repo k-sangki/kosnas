@@ -60,7 +60,7 @@ export default async function ThemePage({
   const others = THEMES.filter((o) => o.id !== t.id);
 
   return (
-    <div className="shell earn-page" style={{ "--acc": look.color } as CSSProperties}>
+    <div className="shell earn-page" style={{ "--sec": look.color } as CSSProperties}>
       <SiteHeader active="kr" />
       <main className="stack">
         <JsonLd
