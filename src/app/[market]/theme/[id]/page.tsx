@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/app/layout";
 import { AdSlot } from "@/components/AdSlot";
 import { AD_SLOTS } from "@/lib/ad-slots";
+import { Leaders, SplitBar, StatMeter, TopBars } from "@/components/EarnVisuals";
 import { Fold } from "@/components/Fold";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
@@ -11,7 +13,9 @@ import { ThemeStockBoard } from "@/components/ThemeStockBoard";
 import { THEME_GUIDES } from "@/lib/theme-guides";
 import { SiteLinks } from "@/components/SiteLinks";
 import { breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
-import { eokText, lastQ, opChange, pct, periodText } from "@/lib/earnings";
+import { krLogo } from "@/lib/kr-logos";
+import { themeLook } from "@/lib/sector-look";
+import { eokText, pct, periodText } from "@/lib/earnings";
 import { THEMES, findTheme, themeData, themeFaq, themeLabel, themeLeaders, themePeriod, themeSeoTitle, themeStats, themeUpdated } from "@/lib/themes";
 
 /**
@@ -51,10 +55,12 @@ export default async function ThemePage({
   const st = themeStats(stocks);
   const faq = themeFaq(t);
   const period = periodText(themePeriod);
+  const cmp = stocks.flatMap((x) => x.q.slice(-1)).filter((q) => q.p === themePeriod && q.op != null && q.op0 != null);
+  const look = themeLook(t.id);
   const others = THEMES.filter((o) => o.id !== t.id);
 
   return (
-    <div className="shell">
+    <div className="shell earn-page" style={{ "--acc": look.color } as CSSProperties}>
       <SiteHeader active="kr" />
       <main className="stack">
         <JsonLd
@@ -87,59 +93,42 @@ export default async function ThemePage({
         <Link href="/kr" className="back">
           ← 국장 섹터 순환
         </Link>
-        <h1 className="page-title">
-          {themeLabel(t)} 관련주·대장주 {stocks.length}종목
-        </h1>
-        <p className="lead">
-          {t.about} {period} 영업이익은 {st.profit}종목이 흑자, {st.loss}종목이 적자입니다.
-        </p>
+        <section className="card earn-hero">
+          <h1 className="page-title">
+            <span className="earn-emoji" aria-hidden>
+              {look.emoji}
+            </span>
+            {themeLabel(t)} 관련주·대장주 {stocks.length}종목
+          </h1>
+          <p className="lead">
+            {t.about} {period} 영업이익은 {st.profit}종목이 흑자, {st.loss}종목이 적자입니다.
+          </p>
+          <div className="earn-stats">
+            <SplitBar profit={st.profit} loss={st.loss} />
+            <StatMeter label="매출이 늘어난 종목" value={share(st.revUp, st.revCount)} />
+            <StatMeter label="영업이익이 늘어난 종목" value={share(cmp.filter((q) => q.op! > q.op0!).length, cmp.length)} />
+          </div>
+        </section>
 
         <section className="card">
           <h2 className="card-title">
             {t.name} 대장주 <span className="muted">대표 기업</span>
           </h2>
-          <ul className="leaders">
-            {leaders.map((s) => {
-              const q = lastQ(s);
-              const chg = opChange(q);
-              return (
-                <li key={s.code}>
-                  <b>{s.name}</b>
-                  <span className={`num${(q?.op ?? 0) < 0 ? " down" : ""}`}>{eokText(q?.op)}</span>
-                  <small>{s.why}</small>
-                  <small className="num muted">{chg === "적자 지속" || !chg ? chg : /전환/.test(chg) ? chg : `전년보다 ${chg}`}</small>
-                </li>
-              );
-            })}
-          </ul>
+          <Leaders rows={leaders.map((x) => ({ ...x, logo: krLogo(x.code) }))} />
           <p className="muted small-note">오른쪽은 {period} 영업이익. 사업 내용으로 고른 기업이며 순서는 순위가 아닙니다.</p>
         </section>
 
         <section className="card">
           <h2 className="card-title">
-            실적 상위 <span className="muted">{period}</span>
+            실적 상위 <span className="muted">{period} · 제목을 누르면 50위까지</span>
           </h2>
-          <dl className="earn-top">
-            {(
-              [
-                ["영업이익", st.byOp.map((x) => [x.s, eokText(x.q.op)] as const)],
-                ["매출", st.byRev.map((x) => [x.s, eokText(x.q.rev)] as const)],
-                ["매출 증가율", st.byGrowth.map((x) => [x.s, pct(x.g)] as const)],
-              ] as const
-            ).map(
-              ([label, rows]) =>
-                rows.length > 0 && (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    {rows.map(([s, v], i) => (
-                      <dd key={s.code}>
-                        <span className="muted">{i + 1}</span> {s.name} <b className="num">{v}</b>
-                      </dd>
-                    ))}
-                  </div>
-                ),
-            )}
-          </dl>
+          <TopBars
+            groups={[
+              { label: "영업이익", href: `/kr/theme/${t.id}/op`, rows: st.byOp.map((x) => top(x.s, eokText(x.q.op), x.q.op)) },
+              { label: "매출", href: `/kr/theme/${t.id}/rev`, rows: st.byRev.map((x) => top(x.s, eokText(x.q.rev), x.q.rev)) },
+              { label: "매출 증가율", href: `/kr/theme/${t.id}/growth`, rows: st.byGrowth.map((x) => top(x.s, pct(x.g), x.g)) },
+            ]}
+          />
           <p className="muted small-note">매출 증가율은 전년 같은 분기 대비입니다. 실적은 회사 전체 숫자라 큰 회사는 {t.name} 사업의 몫이 작을 수 있습니다.</p>
         </section>
 
@@ -147,7 +136,7 @@ export default async function ThemePage({
           <h2 className="card-title">
             {t.name} 관련주 전체 <span className="muted">{stocks.length}종목 · 누르면 다섯 분기 실적</span>
           </h2>
-          {stocks.length ? <ThemeStockBoard stocks={stocks} /> : <p className="muted">지금은 자료가 없습니다.</p>}
+          {stocks.length ? <ThemeStockBoard stocks={stocks.map((x) => ({ ...x, logo: krLogo(x.code) }))} /> : <p className="muted">지금은 자료가 없습니다.</p>}
         </section>
 
         {st.count > 0 && (
@@ -207,6 +196,10 @@ export default async function ThemePage({
     </div>
   );
 }
+
+const top = (s: { code: string; name: string }, text: string | null, v: number | null | undefined) => ({ code: s.code, name: s.name, logo: krLogo(s.code), text, v: v ?? 0 });
+
+const share = (n: number, of: number) => (of ? Math.round((n / of) * 100) : null);
 
 /** 그 분기 실적으로 쓰는 한 문단. 공시된 숫자를 적을 뿐 권유하지 않는다 */
 function themeSummary(name: string, st: ReturnType<typeof themeStats>) {

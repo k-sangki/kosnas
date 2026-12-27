@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,9 +8,11 @@ import { Fold } from "@/components/Fold";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { SiteLinks } from "@/components/SiteLinks";
+import { Leaders, SplitBar, StatMeter, TopBars } from "@/components/EarnVisuals";
+import { StockLogo } from "@/components/StockLogo";
 import { ThemeStockBoard } from "@/components/ThemeStockBoard";
 import { AD_SLOTS } from "@/lib/ad-slots";
-import { eokText, lastQ, opChange, pct, periodShort, periodText } from "@/lib/earnings";
+import { eokText, pct, periodShort, periodText } from "@/lib/earnings";
 import {
   GROWTH_MIN,
   findEarnSector,
@@ -22,6 +25,9 @@ import {
   type EarnSector,
   type EarnStock,
 } from "@/lib/sector-earnings";
+import { krLogo } from "@/lib/kr-logos";
+import { rankKeys } from "@/lib/earn-rank";
+import { indColors, sectorLook } from "@/lib/sector-look";
 import { SECTOR_NOTES } from "@/lib/sector-notes";
 import { industryPages } from "@/lib/sectors";
 import { breadcrumbLd, datasetLd, industryLabel, pageMeta } from "@/lib/seo";
@@ -81,13 +87,13 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
   const period = periodText(sectorEarnings().period);
   const plain = noRevenue(s.id);
   const pages = new Set(industryPages("kr").map((i) => i.id));
-  const tops: (readonly [string, (readonly [EarnStock, string | null])[]])[] = [
-    ["영업이익", st.byOp.map((x) => [x.s, eokText(x.q.op)] as const)],
+  const tops: (readonly [string, (readonly [EarnStock, string | null, number])[]])[] = [
+    ["영업이익", st.byOp.map((x) => [x.s, eokText(x.q.op), x.q.op ?? 0] as const)],
     ...(plain
-      ? ([["순이익", st.byNet.map((x) => [x.s, eokText(x.q.net)] as const)]] as const)
+      ? ([["순이익", st.byNet.map((x) => [x.s, eokText(x.q.net), x.q.net ?? 0] as const)]] as const)
       : ([
-          ["매출", st.byRev.map((x) => [x.s, eokText(x.q.rev)] as const)],
-          ["매출 증가율", st.byGrowth.map((x) => [x.s, pct(x.g)] as const)],
+          ["매출", st.byRev.map((x) => [x.s, eokText(x.q.rev), x.q.rev ?? 0] as const)],
+          ["매출 증가율", st.byGrowth.map((x) => [x.s, pct(x.g), x.g ?? 0] as const)],
         ] as const)),
   ];
   // 산업별 묶음. 산업 이름이 없는 종목은 '그 밖'으로
@@ -98,8 +104,12 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
     .filter((g) => g.stocks.length)
     .sort((a, b) => b.stocks.length - a.stocks.length);
 
+  const colors = indColors(groups.map((g) => g.id));
+  const look = sectorLook(s.id);
+  const now = rates[0];
+
   return (
-    <div className="shell">
+    <div className="shell earn-page" style={{ "--acc": look.color } as CSSProperties}>
       <SiteHeader active="kr" />
       <main className="stack">
         <JsonLd
@@ -128,53 +138,36 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
         <Link href="/kr" className="back">
           ← 섹터 순환
         </Link>
-        <h1 className="page-title">
-          {s.name} 대장주·관련주 {s.stocks.length}종목
-        </h1>
-        <p className="lead">
-          {s.intro} 대표 기업은 {s.leaders.map((x) => x.name).join(", ")}이며, {period} 영업이익은 {st.profit}종목이 흑자, {st.loss}종목이 적자입니다.
-        </p>
+        <section className="card earn-hero">
+          <h1 className="page-title">
+            <span className="earn-emoji" aria-hidden>
+              {look.emoji}
+            </span>
+            {s.name} 대장주·관련주 {s.stocks.length}종목
+          </h1>
+          <p className="lead">
+            {s.intro} 대표 기업은 {s.leaders.map((x) => x.name).join(", ")}이며, {period} 영업이익은 {st.profit}종목이 흑자, {st.loss}종목이 적자입니다.
+          </p>
+          <div className="earn-stats">
+            <SplitBar profit={st.profit} loss={st.loss} />
+            {!plain && <StatMeter label="매출이 늘어난 종목" value={now.revUp} />}
+            <StatMeter label="영업이익이 늘어난 종목" value={now.opUp} />
+          </div>
+        </section>
 
         <section className="card">
           <h2 className="card-title">
             {s.name} 대장주 <span className="muted">대표 기업</span>
           </h2>
-          <ul className="leaders">
-            {s.leaders.map((x) => {
-              const q = lastQ(x);
-              const chg = opChange(q);
-              return (
-                <li key={x.code}>
-                  <b>{x.name}</b>
-                  <span className={`num${(q?.op ?? 0) < 0 ? " down" : ""}`}>{eokText(q?.op)}</span>
-                  <small>{x.why}</small>
-                  <small className="num muted">{!chg || /적자|전환/.test(chg) ? chg : `전년보다 ${chg}`}</small>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="muted small-note">오른쪽은 {period} 영업이익. 사업 내용으로 고른 기업이며 순서는 순위가 아닙니다.</p>
+          <Leaders rows={s.leaders.map((x) => ({ ...x, logo: krLogo(x.code), color: colors[x.ind ?? `${s.id}-none`], tag: s.industries.length > 1 ? x.note : null }))} />
+          <p className="muted small-note">오른쪽은 {period} 영업이익과 전년 같은 분기 대비. 사업 내용으로 고른 기업이며 순서는 순위가 아닙니다.</p>
         </section>
 
         <section className="card">
           <h2 className="card-title">
-            실적 상위 <span className="muted">{period}</span>
+            실적 상위 <span className="muted">{period} · 제목을 누르면 50위까지</span>
           </h2>
-          <dl className="earn-top">
-            {tops.map(
-              ([label, rows]) =>
-                rows.length > 0 && (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    {rows.map(([x, v], i) => (
-                      <dd key={x.code}>
-                        <span className="muted">{i + 1}</span> {x.name} <b className="num">{v}</b>
-                      </dd>
-                    ))}
-                  </div>
-                ),
-            )}
-          </dl>
+          <TopBars groups={tops.map(([label, rows], i) => ({ label, href: `/kr/sector/${s.id}/${rankKeys(plain)[i]}`, rows: rows.map(([x, text, v]) => ({ code: x.code, name: x.name, logo: krLogo(x.code), text, v })) }))} />
           {!plain && <p className="muted small-note">매출 증가율은 전년 같은 분기 대비, 분기 매출 {GROWTH_MIN}억원 이상인 회사만 비교했습니다.</p>}
         </section>
 
@@ -182,16 +175,30 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
           <h2 className="card-title">
             산업별 종목 <span className="muted">누르면 전체 종목</span>
           </h2>
+          {groups.length > 1 && (
+            <div className="ind-mix" aria-hidden>
+              {groups.map((g) => (
+                <i key={g.id} style={{ flexGrow: g.stocks.length, background: colors[g.id] }} title={`${g.name} ${g.stocks.length}종목`} />
+              ))}
+            </div>
+          )}
           <ul className="ind-groups">
             {groups.map((g) => (
               <li key={g.id}>
                 <details>
                   <summary>
+                    <i className="ind-dot" style={{ background: colors[g.id] }} aria-hidden />
                     <b>{g.name}</b> <span className="muted">{g.stocks.length}종목</span>
                     <small className="muted">{g.stocks.slice(0, 3).map((x) => x.name).join(" · ")}</small>
                   </summary>
                   <div id={`ind-${g.id}`} className="ind-body">
-                    <p>{g.stocks.map((x) => x.name).join(", ")}</p>
+                    <ul className="logo-chips">
+                      {g.stocks.map((x) => (
+                        <li key={x.code}>
+                          <StockLogo src={krLogo(x.code)} name={x.name} size={22} /> {x.name}
+                        </li>
+                      ))}
+                    </ul>
                     {pages.has(g.id) && (
                       <Link href={`/kr/industry/${g.id}`} className="inline-link">
                         {industryLabel(g.name)} 관련주 자세히
@@ -209,14 +216,14 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
           <h2 className="card-title">
             {s.name} 종목별 실적 <span className="muted">누르면 다섯 분기 실적</span>
           </h2>
-          <ThemeStockBoard stocks={s.stocks} limit={20} noRevenue={plain} />
+          <ThemeStockBoard stocks={s.stocks.map((x) => ({ ...x, logo: krLogo(x.code), color: colors[x.ind ?? `${s.id}-none`] }))} limit={20} noRevenue={plain} />
         </section>
 
         <section className="card">
           <h2 className="card-title">
             섹터 실적 흐름 <span className="muted">종목 수 비율</span>
           </h2>
-          <table className="ptable">
+          <table className="ptable heat">
             <thead>
               <tr>
                 <th>분기</th>
@@ -229,9 +236,9 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
               {rates.map((r) => (
                 <tr key={r.p}>
                   <td>{periodShort(r.p)}</td>
-                  <td>{r.profit ?? "-"}%</td>
-                  {!plain && <td>{r.revUp ?? "-"}%</td>}
-                  <td>{r.opUp ?? "-"}%</td>
+                  <td style={heat(r.profit)}>{r.profit ?? "-"}%</td>
+                  {!plain && <td style={heat(r.revUp)}>{r.revUp ?? "-"}%</td>}
+                  <td style={heat(r.opUp)}>{r.opUp ?? "-"}%</td>
                 </tr>
               ))}
             </tbody>
@@ -276,6 +283,9 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
     </div>
   );
 }
+
+/** 비율이 높을수록 섹터 색이 진한 칸 */
+const heat = (v: number | null | undefined) => (v == null ? undefined : ({ "--h": `${Math.round(6 + v * 0.42)}%` } as CSSProperties));
 
 /** 그 분기 실적으로 쓰는 한 문단. 공시된 숫자와 섹터끼리의 비교를 적을 뿐 권유하지 않는다 */
 function summary(s: EarnSector, st: ReturnType<typeof sectorStats>) {
