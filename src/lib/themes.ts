@@ -4,7 +4,7 @@
  * 검색어는 네이버 키워드 도구(2026-10-28): 로봇관련주 7,740 · ESS관련주 6,010 · 원전관련주 5,800 · 양자컴퓨터관련주 4,300(월간).
  */
 import raw from "@/data/kr-themes.json";
-import { earnStats, eokText, periodText, type Quarter } from "./earnings";
+import { THEME_GROWTH_MIN, earnStats, eokText, periodText, type Quarter } from "./earnings";
 
 export interface ThemeStock {
   code: string;
@@ -251,7 +251,7 @@ export const themeLabel = (t: Theme) => (t.alias ? `${t.name}(${t.alias})` : t.n
 export const themeSeoTitle = (t: Theme, count: number) => t.seoTitle ?? `${themeLabel(t)} 관련주 ${count}종목 - 대장주·영업이익·매출 순위`;
 
 /** 테마의 최근 분기 실적 통계. 아직 그 분기를 내지 않은 회사는 뺀다 */
-export const themeStats = (stocks: ThemeStock[]) => earnStats(stocks, themePeriod);
+export const themeStats = (stocks: ThemeStock[]) => earnStats(stocks, themePeriod, THEME_GROWTH_MIN);
 
 /** 자주 묻는 질문(본문과 FAQPage 구조화 데이터가 같이 쓴다) */
 export function themeFaq(t: Theme): [string, string][] {

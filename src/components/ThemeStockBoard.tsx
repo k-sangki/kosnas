@@ -57,7 +57,7 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
                     {s.note}
                   </small>
                 </span>
-                <OpBars q={s.q} />
+                <OpBars q={s.q} by={sort === "op" ? "op" : "rev"} />
                 <span className="earn-num">
                   <b className={`num${neg ? " down" : ""}`}>{main}</b>
                   {sort === "growth" ? <small className="muted">{sub}</small> : <ChangePill text={sub} />}
@@ -105,7 +105,7 @@ export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stock
           더보기 ({ordered.length - shown}종목 남음)
         </button>
       )}
-      <p className="muted small-note">▲▼는 전년 같은 분기 대비, 막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다.</p>
+      <p className="muted small-note">▲▼는 전년 같은 분기 대비, 막대는 최근 다섯 분기 {sort === "op" ? "영업이익(파란색은 적자)" : "매출"}입니다.</p>
     </>
   );
 }

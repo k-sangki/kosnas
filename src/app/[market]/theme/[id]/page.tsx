@@ -15,7 +15,7 @@ import { SiteLinks } from "@/components/SiteLinks";
 import { breadcrumbLd, datasetLd, pageMeta } from "@/lib/seo";
 import { krLogo } from "@/lib/kr-logos";
 import { themeLook } from "@/lib/sector-look";
-import { eokText, pct, periodText } from "@/lib/earnings";
+import { THEME_GROWTH_MIN, eokText, pct, periodText } from "@/lib/earnings";
 import { THEMES, findTheme, themeData, themeFaq, themeLabel, themeLeaders, themePeriod, themeSeoTitle, themeStats, themeUpdated } from "@/lib/themes";
 
 /**
@@ -129,7 +129,7 @@ export default async function ThemePage({
               { label: "매출 증가율", href: `/kr/theme/${t.id}/growth`, rows: st.byGrowth.map((x) => top(x.s, pct(x.g), x.g)) },
             ]}
           />
-          <p className="muted small-note">매출 증가율은 전년 같은 분기 대비입니다. 실적은 회사 전체 숫자라 큰 회사는 {t.name} 사업의 몫이 작을 수 있습니다.</p>
+          <p className="muted small-note">매출 증가율은 전년 같은 분기 대비, 전년과 올해 분기 매출이 모두 {THEME_GROWTH_MIN}억원 이상인 회사만 비교했습니다. 실적은 회사 전체 숫자라 큰 회사는 {t.name} 사업의 몫이 작을 수 있습니다.</p>
         </section>
 
         <section className="card">

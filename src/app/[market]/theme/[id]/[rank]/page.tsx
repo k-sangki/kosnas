@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RankPage } from "@/components/RankPage";
 import { rankKeys, rankMeta, rankRows } from "@/lib/earn-rank";
-import { periodText } from "@/lib/earnings";
+import { THEME_GROWTH_MIN, periodText } from "@/lib/earnings";
 import { themeLook } from "@/lib/sector-look";
 import { THEMES, findTheme, themeData, themePeriod } from "@/lib/themes";
 
@@ -32,9 +32,9 @@ export default async function ThemeRankPage({ params }: PageProps<"/[market]/the
       keys={rankKeys()}
       active={key}
       period={periodText(themePeriod)}
-      rows={rankRows(themeData(id), themePeriod, key)}
+      rows={rankRows(themeData(id), themePeriod, key, THEME_GROWTH_MIN)}
       look={themeLook(id)}
-      note={key === "growth" ? "증가율은 전년 같은 분기 대비입니다." : undefined}
+      note={key === "growth" ? `전년과 올해 분기 매출이 모두 ${THEME_GROWTH_MIN}억원 이상인 회사만 비교했습니다.` : undefined}
     />
   );
 }

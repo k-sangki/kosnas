@@ -46,7 +46,10 @@ export function pct(v: number | null) {
   return `${r > 0 ? "+" : ""}${r.toLocaleString("ko-KR")}%`;
 }
 
-/** 최근 분기 실적 통계(테마·섹터 공통). 아직 그 분기를 내지 않은 회사는 뺀다. minRev는 증가율 순위에 넣을 최소 분기 매출(억원), top은 순위에 담을 수 */
+/** 테마는 작은 회사가 많아 증가율 순위의 최소 분기 매출을 낮게 둔다(억원) */
+export const THEME_GROWTH_MIN = 10;
+
+/** 최근 분기 실적 통계(테마·섹터 공통). 아직 그 분기를 내지 않은 회사는 뺀다. minRev는 증가율 순위에 넣을 최소 분기 매출(억원, 올해·전년 모두 — 전년 매출이 거의 없던 회사가 수천 %로 1위가 되지 않게), top은 순위에 담을 수 */
 export function earnStats<T extends { q: Quarter[] }>(stocks: T[], period: string, minRev = 0, top = 3) {
   const now = stocks.flatMap((s) => {
     const q = lastQ(s);
@@ -65,6 +68,6 @@ export function earnStats<T extends { q: Quarter[] }>(stocks: T[], period: strin
     byOp: withOp.filter((x) => x.q.op! > 0).sort((a, b) => b.q.op! - a.q.op!).slice(0, top),
     byNet: now.filter((x) => (x.q.net ?? 0) > 0).sort((a, b) => b.q.net! - a.q.net!).slice(0, top),
     byRev: now.filter((x) => x.q.rev != null).sort((a, b) => b.q.rev! - a.q.rev!).slice(0, top),
-    byGrowth: grew.filter((x) => x.g! > 0 && x.q.rev! >= minRev).sort((a, b) => b.g! - a.g!).slice(0, top),
+    byGrowth: grew.filter((x) => x.g! > 0 && Math.min(x.q.rev!, x.q.rev0!) >= minRev).sort((a, b) => b.g! - a.g!).slice(0, top),
   };
 }

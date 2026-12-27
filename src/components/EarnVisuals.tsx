@@ -18,16 +18,16 @@ export function ChangePill({ text }: { text: string | null }) {
   );
 }
 
-/** 다섯 분기 영업이익 막대. 0을 기준으로 흑자는 위, 적자는 아래. 최근 분기만 진하게 */
-export function OpBars({ q }: { q: Quarter[] }) {
-  const v = q.map((x) => x.op ?? 0);
+/** 다섯 분기 막대(영업이익 또는 매출). 0을 기준으로 흑자는 위, 적자는 아래. 최근 분기만 진하게 */
+export function OpBars({ q, by = "op" }: { q: Quarter[]; by?: "op" | "rev" }) {
+  const v = q.map((x) => x[by] ?? 0);
   const hi = Math.max(0, ...v);
   const lo = Math.min(0, ...v);
   const h = (x: number) => (x / (hi - lo || 1)) * 24;
   return (
     <svg className="op-bars" viewBox="0 0 48 26" width="48" height="26" aria-hidden>
       {v.map((x, i) => (
-        <rect key={q[i].p} x={i * 10} width="7" rx="1.5" y={1 + h(hi) - (x > 0 ? h(x) : 0)} height={Math.max(Math.abs(h(x)), 1)} className={`${x < 0 ? "neg" : "pos"}${i < v.length - 1 ? " old" : ""}`} />
+        <rect key={q[i].p} x={i * 10} width="7" rx="1.5" y={1 + h(hi) - (x > 0 ? h(x) : 0)} height={Math.max(Math.abs(h(x)), 1)} className={`${x < 0 ? "neg" : by === "rev" ? "rev" : "pos"}${i < v.length - 1 ? " old" : ""}`} />
       ))}
     </svg>
   );

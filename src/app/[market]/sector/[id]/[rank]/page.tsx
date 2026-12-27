@@ -36,7 +36,7 @@ export default async function SectorRankPage({ params }: PageProps<"/[market]/se
       period={periodText(period)}
       rows={rankRows(s.stocks, period, key, GROWTH_MIN)}
       look={sectorLook(id)}
-      note={key === "growth" ? `증가율은 전년 같은 분기 대비, 분기 매출 ${GROWTH_MIN}억원 이상인 회사만 비교했습니다.` : undefined}
+      note={key === "growth" ? `전년과 올해 분기 매출이 모두 ${GROWTH_MIN}억원 이상인 회사만 비교했습니다.` : undefined}
     />
   );
 }

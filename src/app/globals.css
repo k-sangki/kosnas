@@ -5615,6 +5615,9 @@ body:has(.tabbar) .toast {
 .op-bars .pos {
   fill: var(--up);
 }
+.op-bars .rev {
+  fill: var(--acc);
+}
 .op-bars .neg {
   fill: var(--down);
 }
@@ -6581,5 +6584,22 @@ a.fam-pill:hover {
   .rank-list li {
     grid-template-columns: 22px 36px minmax(0, 1fr) auto 72px;
     gap: 8px;
+  }
+}
+.rank-list.wide-num li {
+  grid-template-columns: 24px 36px minmax(0, 1fr) auto auto;
+}
+.rank-list.wide-num .lead-num small {
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .rank-list.wide-num .op-bars {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .rank-list.wide-num li {
+    grid-template-columns: 22px 36px minmax(0, 1fr) auto;
   }
 }

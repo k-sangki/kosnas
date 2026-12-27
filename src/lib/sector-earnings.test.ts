@@ -15,7 +15,7 @@ describe("섹터 종목과 분기 실적", () => {
       expect(s.leaders.length, s.id).toBeGreaterThanOrEqual(3);
       const st = sectorStats(s);
       expect(st.byOp.length, s.id).toBeGreaterThan(0);
-      for (const x of st.byGrowth) expect(x.q.rev).toBeGreaterThanOrEqual(GROWTH_MIN);
+      for (const x of st.byGrowth) expect(Math.min(x.q.rev!, x.q.rev0!)).toBeGreaterThanOrEqual(GROWTH_MIN);
       expect(SECTOR_NOTES[s.id], s.id).toBeTruthy();
       expect(sectorFaq(s)[0][1]).toContain(s.leaders[0].name);
       expect(sectorRates(s)[0].p).toBe(sectorEarnings().period);
