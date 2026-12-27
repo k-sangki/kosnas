@@ -8,7 +8,7 @@ import { krLogo } from "@/lib/kr-logos";
 /** 섹터·테마의 실적 순위 한 부문(50위까지) */
 export function RankPage({ name, path, keys, active, period, rows, look, note }: { name: string; /** 본 페이지 주소 */ path: string; keys: RankKey[]; active: RankKey; period: string; rows: RankRow[]; look: { color: string; emoji: string }; note?: string }) {
   return (
-    <div className="shell earn-page" style={{ "--acc": look.color } as CSSProperties}>
+    <div className="shell earn-page" style={{ "--sec": look.color } as CSSProperties}>
       <SiteHeader active="kr" />
       <main className="stack">
         <Link href={path} className="back">
