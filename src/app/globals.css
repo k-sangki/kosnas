@@ -6424,7 +6424,8 @@ a.fam-pill:hover {
 .earn-top.bars dd {
   position: relative;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  font-size: 13px;
   padding: 6px 0 11px;
   white-space: nowrap;
 }
