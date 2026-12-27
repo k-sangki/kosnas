@@ -31,11 +31,11 @@ export function RankPage({ name, path, keys, active, period, rows, look, note }:
         </section>
         <section className="card">
           <h2 className="card-title">
-            {RANK_LABEL[active]} 상위 {rows.length}종목 <span className="muted">{period}</span>
+            {RANK_LABEL[active]} 상위 {rows.length}종목 <span className="muted">{period}{active === "net" ? "" : " · 전년 동기 대비"}</span>
           </h2>
-          <RankList key={active} rows={rows.map((x) => ({ ...x, logo: krLogo(x.code) }))} growth={active === "growth"} />
+          <RankList key={active} rows={rows.map((x) => ({ ...x, logo: krLogo(x.code) }))} active={active} />
           <p className="muted small-note">
-            {active === "op" || active === "rev" ? "▲▼는 전년 같은 분기 대비, " : ""}작은 막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다. {note}
+            {active === "op" || active === "rev" ? "▲▼는 전년 같은 분기 대비, " : ""}작은 막대는 최근 다섯 분기 {active === "rev" || active === "growth" ? "매출입니다" : "영업이익(파란색은 적자)입니다"}. {note}
           </p>
         </section>
       </main>

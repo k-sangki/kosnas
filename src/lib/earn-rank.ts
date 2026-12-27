@@ -17,7 +17,7 @@ export interface RankRow {
   text: string | null;
   /** 막대 길이용 값 */
   v: number;
-  /** 값 아래 꼬리표(전년 대비) 또는 매출 */
+  /** 값 아래 꼬리표(전년 대비) 또는 전년 매출 → 올해 매출 */
   sub: string | null;
   q: Quarter[];
 }
@@ -32,7 +32,7 @@ export function rankRows(stocks: { code: string; name: string; note: string; q: 
     q: s.q,
     v: (key === "growth" ? g : q[key]) ?? 0,
     text: key === "growth" ? pct(g) : eokText(q[key]),
-    sub: key === "op" ? opChange(q) : key === "rev" ? pct(revYoY(q)) : key === "growth" ? eokText(q.rev) : null,
+    sub: key === "op" ? opChange(q) : key === "rev" ? pct(revYoY(q)) : key === "growth" ? `${eokText(q.rev0)} → ${eokText(q.rev)}` : null,
   }));
 }
 

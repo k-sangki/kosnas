@@ -168,7 +168,7 @@ export default async function SectorPage({ params }: PageProps<"/[market]/sector
             실적 상위 <span className="muted">{period} · 제목을 누르면 50위까지</span>
           </h2>
           <TopBars groups={tops.map(([label, rows], i) => ({ label, href: `/kr/sector/${s.id}/${rankKeys(plain)[i]}`, rows: rows.map(([x, text, v]) => ({ code: x.code, name: x.name, logo: krLogo(x.code), text, v })) }))} />
-          {!plain && <p className="muted small-note">매출 증가율은 전년 같은 분기 대비, 분기 매출 {GROWTH_MIN}억원 이상인 회사만 비교했습니다.</p>}
+          {!plain && <p className="muted small-note">매출 증가율은 전년 같은 분기 대비, 전년과 올해 분기 매출이 모두 {GROWTH_MIN}억원 이상인 회사만 비교했습니다.</p>}
         </section>
 
         <section className="card">
