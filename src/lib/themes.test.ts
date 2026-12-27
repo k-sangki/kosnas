@@ -35,7 +35,7 @@ describe("테마 관련주 실적", () => {
     expect(eokText(2.2)).toBe("2.2억");
     expect(eokText(null)).toBe("-");
     expect(pct(-0.03)).toBe("0%");
-    expect(pct(500)).toBe("6.0배");
+    expect(pct(1050)).toBe("+1,050%");
     expect(periodText("2026.3Q")).toBe("2026년 3분기");
     expect(themePeriod).toMatch(/^\d{4}\.\dQ$/);
   });

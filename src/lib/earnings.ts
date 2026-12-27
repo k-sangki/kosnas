@@ -39,12 +39,11 @@ export function opChange(q: Quarter | undefined) {
   return pct((q.op / q.op0 - 1) * 100);
 }
 
-/** '+30%'·'-5%'. 두 배가 넘으면 '3.5배' */
+/** '+30%'·'-5%'·'+1,050%'. 배수로 바꾸지 않고 늘 %로 쓴다(2026-12-27 SK) */
 export function pct(v: number | null) {
   if (v == null) return null;
-  if (v >= 200) return `${(v / 100 + 1).toFixed(1)}배`;
-  const r = Math.round(v);
-  return `${r > 0 ? "+" : ""}${r}%`;
+  const r = Math.round(v) || 0; // -0 방지
+  return `${r > 0 ? "+" : ""}${r.toLocaleString("ko-KR")}%`;
 }
 
 /** 최근 분기 실적 통계(테마·섹터 공통). 아직 그 분기를 내지 않은 회사는 뺀다. minRev는 증가율 순위에 넣을 최소 분기 매출(억원), top은 순위에 담을 수 */
