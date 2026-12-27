@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { eokText, lastQ, opChange, pct, periodShort, revYoY, type Quarter } from "@/lib/earnings";
-import type { ThemeStock } from "@/lib/themes";
+
+/** 표에 필요한 것만(테마·섹터 공통). note는 이름 아래 작은 글씨(관련 사업·산업) */
+type BoardStock = { code: string; name: string; market: string; note: string; q: Quarter[] };
 
 type SortKey = "op" | "rev" | "growth";
 
@@ -12,7 +14,7 @@ const SORTS: [SortKey, string][] = [
   ["growth", "매출 증가율순"],
 ];
 
-const value = (s: ThemeStock, k: SortKey) => {
+const value = (s: BoardStock, k: SortKey) => {
   const q = lastQ(s);
   return (k === "op" ? q?.op : k === "rev" ? q?.rev : revYoY(q)) ?? -Infinity;
 };
@@ -33,22 +35,25 @@ function OpBars({ q }: { q: Quarter[] }) {
 }
 
 /** 테마 종목 표: 관련 사업과 최근 분기 실적. 누르면 다섯 분기 표가 열린다. 처음 HTML은 영업이익순 전체 종목 */
-export function ThemeStockBoard({ stocks }: { stocks: ThemeStock[] }) {
+export function ThemeStockBoard({ stocks, limit = Infinity, noRevenue }: { stocks: BoardStock[]; /** 처음에 보일 종목 수. 나머지는 더보기 */ limit?: number; /** 금융처럼 매출을 비교하지 않는 업종 */ noRevenue?: boolean }) {
   const [sort, setSort] = useState<SortKey>("op");
   const [open, setOpen] = useState<string | null>(null);
+  const [shown, setShown] = useState(limit);
   const ordered = useMemo(() => [...stocks].sort((a, b) => (value(b, sort) > value(a, sort) ? 1 : value(b, sort) < value(a, sort) ? -1 : 0)), [stocks, sort]);
 
   return (
     <>
-      <div className="seg small no-capture" role="group" aria-label="정렬 기준">
-        {SORTS.map(([k, label]) => (
-          <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>
-            {label}
-          </button>
-        ))}
-      </div>
+      {!noRevenue && (
+        <div className="seg small no-capture" role="group" aria-label="정렬 기준">
+          {SORTS.map(([k, label]) => (
+            <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <ul className="stocks earn-list">
-        {ordered.map((s) => {
+        {ordered.slice(0, shown).map((s) => {
           const q = lastQ(s);
           const g = pct(revYoY(q));
           const main = sort === "rev" ? eokText(q?.rev) : sort === "growth" ? (g ?? "-") : eokText(q?.op);
@@ -104,6 +109,11 @@ export function ThemeStockBoard({ stocks }: { stocks: ThemeStock[] }) {
           );
         })}
       </ul>
+      {ordered.length > shown && (
+        <button type="button" className="more-btn no-capture" onClick={() => setShown(shown + 50)}>
+          더보기 ({ordered.length - shown}종목 남음)
+        </button>
+      )}
       <p className="muted small-note">막대는 최근 다섯 분기 영업이익(파란색은 적자)입니다.</p>
     </>
   );

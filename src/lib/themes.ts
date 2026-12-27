@@ -4,7 +4,7 @@
  * 검색어는 네이버 키워드 도구(2026-10-28): 로봇관련주 7,740 · ESS관련주 6,010 · 원전관련주 5,800 · 양자컴퓨터관련주 4,300(월간).
  */
 import raw from "@/data/kr-themes.json";
-import { eokText, lastQ, opChange, periodText, revYoY, type Quarter } from "./earnings";
+import { earnStats, eokText, periodText, type Quarter } from "./earnings";
 
 export interface ThemeStock {
   code: string;
@@ -251,26 +251,7 @@ export const themeLabel = (t: Theme) => (t.alias ? `${t.name}(${t.alias})` : t.n
 export const themeSeoTitle = (t: Theme, count: number) => t.seoTitle ?? `${themeLabel(t)} 관련주 ${count}종목 - 대장주·영업이익·매출 순위`;
 
 /** 테마의 최근 분기 실적 통계. 아직 그 분기를 내지 않은 회사는 뺀다 */
-export function themeStats(stocks: ThemeStock[]) {
-  const now = stocks.flatMap((s) => {
-    const q = lastQ(s);
-    return q && q.p === themePeriod ? [{ s, q, g: revYoY(q) }] : [];
-  });
-  const withOp = now.filter((x) => x.q.op != null);
-  const grew = now.filter((x) => x.g != null);
-  return {
-    count: now.length,
-    profit: withOp.filter((x) => x.q.op! > 0).length,
-    loss: withOp.filter((x) => x.q.op! <= 0).length,
-    toProfit: now.filter((x) => opChange(x.q) === "흑자전환").map((x) => x.s),
-    toLoss: now.filter((x) => opChange(x.q) === "적자전환").map((x) => x.s),
-    revUp: grew.filter((x) => x.g! > 0).length,
-    revCount: grew.length,
-    byOp: withOp.filter((x) => x.q.op! > 0).sort((a, b) => b.q.op! - a.q.op!).slice(0, 3),
-    byRev: now.filter((x) => x.q.rev != null).sort((a, b) => b.q.rev! - a.q.rev!).slice(0, 3),
-    byGrowth: grew.filter((x) => x.g! > 0).sort((a, b) => b.g! - a.g!).slice(0, 3),
-  };
-}
+export const themeStats = (stocks: ThemeStock[]) => earnStats(stocks, themePeriod);
 
 /** 자주 묻는 질문(본문과 FAQPage 구조화 데이터가 같이 쓴다) */
 export function themeFaq(t: Theme): [string, string][] {
