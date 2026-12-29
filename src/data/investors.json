@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28",
- "since": "2026-11-28",
+ "updated": "2026-12-29",
+ "since": "2026-11-29",
  "window": 30,
  "failed": [],
  "investors": [
@@ -499,106 +499,34 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-24",
+  "asof": "2026-12-28",
   "trades": [
    {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "SHOP",
-    "name": "SHOPIFY INC - CLASS A",
-    "kind": "sell",
-    "shares": 48323,
-    "value": 8624647
-   },
-   {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "TSM",
-    "name": "TAIWAN SEMICONDUCTOR-SP ADR",
-    "kind": "buy",
-    "shares": 16563,
-    "value": 5794594
-   },
-   {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "OPENAI GROUP PBC SERIES C",
-    "kind": "buy",
-    "shares": 3053,
-    "value": 3028538
-   },
-   {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "CRSP",
-    "name": "CRISPR THERAPEUTICS AG",
-    "kind": "buy",
-    "shares": 38706,
-    "value": 1547085
-   },
-   {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "KALSHI INC.",
-    "kind": "buy",
-    "shares": 1080,
-    "value": 1151642
-   },
-   {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "sell",
-    "shares": 994267,
-    "value": 994267
+    "shares": 2831408,
+    "value": 2831409
    },
    {
-    "date": "2026-12-24",
-    "fund": "ARKQ",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 120008,
-    "value": 120008
-   },
-   {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 54693,
-    "value": 54693
+    "kind": "sell",
+    "shares": 80810,
+    "value": 80810
    },
    {
-    "date": "2026-12-24",
-    "fund": "ARKF",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "buy",
-    "shares": 47771,
-    "value": 47771
-   },
-   {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "fund": "ARKX",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 30958,
-    "value": 30958
-   },
-   {
-    "date": "2026-12-24",
-    "fund": "ARKK",
-    "ticker": "",
-    "name": "BRERA HOLDINGS PLC WTS",
-    "kind": "buy",
-    "shares": 5178,
-    "value": 3521
+    "shares": 9180,
+    "value": 9180
    }
   ]
  }
