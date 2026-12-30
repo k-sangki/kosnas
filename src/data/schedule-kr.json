@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T06:17+09:00",
+ "updated": "2026-12-31T03:10+09:00",
  "events": [
   {
    "type": "dividend",
@@ -195,10 +195,10 @@
    "type": "dividend",
    "code": "068760",
    "name": "셀트리온제약",
-   "rcept": "20261221900459",
+   "rcept": "20261230900634",
    "record": "2026-12-31",
    "perShare": 300.0,
-   "yield": null,
+   "yield": 0.7,
    "kind": "결산배당"
   },
   {
