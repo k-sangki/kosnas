@@ -104,3 +104,12 @@ describe("워들식 월간 기록·쏠린 날", () => {
     expect(leanRate(past)).toEqual({ n: 2, hit: 1 });
   });
 });
+
+describe("새해 첫 거래일 10:00 개장", () => {
+  it("1/4 회차는 12/30 15:45부터 1/4 10:00까지 받는다", () => {
+    const r = roundFor("2027-01-04");
+    expect(r.start).toBe(Date.parse("2026-12-30T15:45:00+09:00"));
+    expect(r.closes).toBe(Date.parse("2027-01-04T10:00:00+09:00"));
+    expect(roundFor("2027-01-05").closes).toBe(Date.parse("2027-01-05T09:00:00+09:00"));
+  });
+});

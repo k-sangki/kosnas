@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { fetchKrwOracle, nightGET, type FxSnap } from "../src/lib/night-api";
 import type { FxSlot, NightData } from "../src/lib/night";
 import { KRX_CODES, currentFxSlot, kstIsoDay, nextFxAlarm } from "../src/lib/night";
+import { openMinute } from "../src/lib/poll";
 import { rowFrom, stockRowsFrom, summarize, summarizeStocks, type RecordRow, type StockRow } from "../src/lib/night-record";
 
 /**
@@ -158,7 +159,7 @@ export class NightRecord extends DurableObject {
     const hm = kst.getUTCHours() * 60 + kst.getUTCMinutes();
     const today = kst.toISOString().slice(0, 10);
     const have = this.complete(today);
-    if (!have && hm >= 9 * 60 + 20 && hm < 15 * 60 + 45) await this.fill(url.origin, url.searchParams.has("force")).catch(() => undefined);
+    if (!have && hm >= openMinute(Date.now()) + 20 && hm < 15 * 60 + 45) await this.fill(url.origin, url.searchParams.has("force")).catch(() => undefined);
     return Response.json({ ...summarize(this.rows(), 120), stocks: summarizeStocks(this.stockRows()) }, { headers: { "Cache-Control": "no-store" } });
   }
 }

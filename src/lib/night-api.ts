@@ -33,6 +33,7 @@ import {
   type NightWindow,
   type Premium,
 } from "./night";
+import { openMinute } from "./poll";
 
 /**
  * /api/night 응답. Workers 진입점(worker/index.ts)이 Next.js를 거치지 않고 바로 부른다(Next 라우트는 개발용).
@@ -167,6 +168,12 @@ async function loadIndexClose(symbol: "FUT" | "KPI200", win: NightWindow) {
   return d?.marketStatus === "CLOSE" && d.localTradedAt?.slice(0, 10).replace(/-/g, "") === ymd && v > 0 ? v : null;
 }
 
+/** YYYYMMDD 그날 정규장 개장 시각 HHMM(새해 첫 거래일 1000) */
+function openHHMM(ymd: string) {
+  const m = openMinute(Date.parse(`${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}T12:00:00+09:00`));
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}${String(m % 60).padStart(2, "0")}`;
+}
+
 type MinuteBar = { localDateTime?: string; currentPrice?: number; openPrice?: number };
 
 /**
@@ -177,14 +184,15 @@ type MinuteBar = { localDateTime?: string; currentPrice?: number; openPrice?: nu
  * (2026-11-11 삼성전자 정규장 종가 206,000 대 20:00 값 208,000). 그 봉이 아직 없으면 null.
  */
 export function regularFromMinutes(rows: MinuteBar[] | null | undefined, ymd: string, kind: "close" | "open"): number | null {
-  const at = `${ymd}${kind === "close" ? "153000" : "090000"}`;
+  const at = `${ymd}${kind === "close" ? "153000" : `${openHHMM(ymd)}00`}`;
   const bar = rows?.find((r) => r.localDateTime === at);
   const v = Number(kind === "close" ? bar?.currentPrice : bar?.openPrice);
   return v > 0 ? v : null;
 }
 
 async function loadRegular(code: string, ymd: string, kind: "close" | "open") {
-  const [from, to] = kind === "close" ? ["1525", "1531"] : ["0900", "0901"];
+  const o = openHHMM(ymd);
+  const [from, to] = kind === "close" ? ["1525", "1531"] : [o, `${o.slice(0, 2)}${String(Number(o.slice(2)) + 1).padStart(2, "0")}`];
   const rows = await fetch(`https://api.stock.naver.com/chart/domestic/item/${code}/minute?startDateTime=${ymd}${from}&endDateTime=${ymd}${to}`, { headers: NAVER })
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null);
