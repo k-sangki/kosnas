@@ -21,7 +21,7 @@
  * 원천은 Hyperliquid의 trade.xyz 시장(공개 API, 키 없음).
  */
 
-import { isTradingDay } from "./poll";
+import { isTradingDay, openMinute } from "./poll";
 import { isUsTradingDay, nextDay, usCloseHour } from "./us-days";
 
 export const HL_INFO = "https://api.hyperliquid.xyz/info";
@@ -82,7 +82,7 @@ export function nightWindow(now: number): NightWindow {
     if (!isTradingDay(day) || start > now) continue;
     let next = day + DAY;
     while (!isTradingDay(next)) next += DAY;
-    const end = next + 9 * 60 * MIN;
+    const end = next + openMinute(next) * MIN;
     return { start, end, live: now < end };
   }
   throw new Error("야간 구간을 찾지 못했다");
@@ -483,9 +483,9 @@ export function closeTime(now: number, r: RefRule): number {
  * 그날 09:00(개장)부터 다음 거래일 09:00 전까지는 그 전 거래일 15:30을 쓴다. 국내 휴장일은 건너뛴다
  */
 export function fxRefTime(now: number): number {
-  let start = kstMidnight(now) + 9 * HOUR;
-  for (let k = 0; k < 10 && (start > now || !isTradingDay(start)); k++) start -= DAY;
-  let ref = kstMidnight(start) - DAY + 15 * HOUR + 30 * MIN;
+  let start = kstMidnight(now);
+  for (let k = 0; k < 10 && (start + openMinute(start) * MIN > now || !isTradingDay(start)); k++) start -= DAY;
+  let ref = start - DAY + 15 * HOUR + 30 * MIN;
   for (let k = 0; k < 10 && !isTradingDay(ref); k++) ref -= DAY;
   return ref;
 }
@@ -500,7 +500,7 @@ export function nextFxAlarm(now: number): number {
   let day = kstMidnight(now);
   for (let i = 0; i < 8; i++, day += DAY) {
     if (!isWeekday(day)) continue;
-    for (const off of [9 * HOUR, 15 * HOUR + 30 * MIN]) {
+    for (const off of [openMinute(day) * MIN, 15 * HOUR + 30 * MIN]) {
       const at = day + off;
       if (at > now) return at;
     }
@@ -514,7 +514,8 @@ export function currentFxSlot(now: number): { day: string; slot: FxSlot } | null
   const d = new Date(now + KST);
   const hm = d.getUTCHours() * 60 + d.getUTCMinutes();
   const day = d.toISOString().slice(0, 10);
-  if (hm >= 8 * 60 + 59 && hm < 9 * 60 + 15) return { day, slot: "0900" };
+  const open = openMinute(now);
+  if (hm >= open - 1 && hm < open + 15) return { day, slot: "0900" };
   if (hm >= 15 * 60 + 29 && hm < 15 * 60 + 45) return { day, slot: "1530" };
   return null;
 }

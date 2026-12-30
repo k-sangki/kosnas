@@ -40,6 +40,14 @@ export const HOLIDAYS = new Set([
   "2027-12-31",
 ]);
 
+/**
+ * 정규장을 늦게 여는 날(KST 날짜 → 개장 시각, 자정부터 분). 그 밖의 거래일은 09:00.
+ * 새해 첫 거래일은 보통 10:00 개장(거래소 공지, 해마다 덧붙인다). 외환시장·파생(1시간 늦음)도 같은 날 늦게 연다.
+ */
+export const LATE_OPEN: Record<string, number> = {
+  "2027-01-04": 10 * 60,
+};
+
 /** KST 날짜 YYYY-MM-DD */
 export function kstDate(ms: number) {
   return new Date(ms + KST).toISOString().slice(0, 10);
@@ -48,6 +56,11 @@ export function kstDate(ms: number) {
 /** KST 그날 00:00 (UTC ms) */
 function midnight(ms: number) {
   return Math.floor((ms + KST) / DAY) * DAY - KST;
+}
+
+/** 그날(ms가 속한 KST 날짜) 정규장 개장 시각, 자정부터 분 */
+export function openMinute(ms: number) {
+  return LATE_OPEN[kstDate(ms)] ?? 9 * 60;
 }
 
 export function isTradingDay(ms: number) {
@@ -62,7 +75,7 @@ export type Round = {
   target: string;
   /** 비교 기준: 직전 거래일 15:45 */
   start: number;
-  /** 투표 마감: D 09:00 */
+  /** 투표 마감: D 개장(보통 09:00, 새해 첫 거래일은 10:00) */
   closes: number;
   /** 판정 시각: D 15:45 */
   end: number;
@@ -71,7 +84,7 @@ export type Round = {
 function roundOf(day: number): Round {
   let prev = day - DAY;
   while (!isTradingDay(prev)) prev -= DAY;
-  return { target: kstDate(day), start: at(prev, 15, 45), closes: at(day, 9, 0), end: at(day, 15, 45) };
+  return { target: kstDate(day), start: at(prev, 15, 45), closes: at(day, 0, openMinute(day)), end: at(day, 15, 45) };
 }
 
 /** 지금의 회차: 판정(15:45)이 아직 오지 않은 가장 가까운 거래일 */

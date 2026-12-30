@@ -224,7 +224,7 @@ export function Poll({ nextDay }: { nextDay?: string }) {
             {r.open ? "마감까지" : "결과까지"} <b>{remain(left)}</b>
           </span>
         ) : r.open ? (
-          "09:00 투표 마감"
+          `${closesHM(r.closes)} 투표 마감`
         ) : (
           "투표 마감 · 15:45 장 끝나면 결과"
         )}
@@ -290,4 +290,9 @@ export function Poll({ nextDay }: { nextDay?: string }) {
       <p className="muted poll-foot">코스피200 무기한선물 15:45 기준 · 재미로 하는 투표</p>
     </section>
   );
+}
+
+/** 투표 마감 시각 HH:MM(KST). 보통 09:00, 새해 첫 거래일은 10:00 */
+function closesHM(ms: number) {
+  return new Date(ms + 9 * 3600_000).toISOString().slice(11, 16);
 }

@@ -3,6 +3,8 @@ import fx from "./fixtures/night-20261020.json";
 import fx22 from "./fixtures/night-20261022.json";
 import {
   assemble,
+  currentFxSlot,
+  nextFxAlarm,
   boardState,
   untilText,
   dayBounds,
@@ -425,7 +427,18 @@ describe("휴장일을 낀 구간(2026-12-25 성탄절 금요일: 국장·미장
     // 다음 거래일 장중에도 12/24 종가 대비
     expect(nightWindow(kst("2026-12-28T10:00:00")).start).toBe(kst("2026-12-24T15:45:00"));
     const y = nightWindow(kst("2026-12-31T10:00:00"));
-    expect([y.start, y.end, y.live]).toEqual([kst("2026-12-30T15:45:00"), kst("2027-01-04T09:00:00"), true]);
+    expect([y.start, y.end, y.live]).toEqual([kst("2026-12-30T15:45:00"), kst("2027-01-04T10:00:00"), true]);
+    // 새해 첫 거래일은 10:00 개장: 09:30에도 아직 야간 구간
+    expect(nightWindow(kst("2027-01-04T09:30:00")).live).toBe(true);
+    expect(nightWindow(kst("2027-01-04T10:30:00")).live).toBe(false);
+  });
+  it("원/달러 기준은 1/4 10:00 개장 전까지 12/30 15:30, 스냅샷 슬롯도 10:00", () => {
+    expect(fxRefTime(kst("2027-01-04T09:30:00"))).toBe(kst("2026-12-29T15:30:00"));
+    expect(fxRefTime(kst("2027-01-04T10:05:00"))).toBe(kst("2026-12-30T15:30:00"));
+    expect(currentFxSlot(kst("2027-01-04T09:05:00"))).toBeNull();
+    expect(currentFxSlot(kst("2027-01-04T10:05:00"))?.slot).toBe("0900");
+    expect(nextFxAlarm(kst("2027-01-04T08:00:00"))).toBe(kst("2027-01-04T10:00:00"));
+    expect(nextFxAlarm(kst("2027-01-05T08:00:00"))).toBe(kst("2027-01-05T09:00:00"));
   });
   it("원/달러 기준도 휴장일을 건너뛴다", () => {
     expect(fxRefTime(sun)).toBe(kst("2026-12-23T15:30:00"));

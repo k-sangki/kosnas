@@ -50,3 +50,14 @@ describe("krxRatio (원/달러 포함)", () => {
     expect(krxRatio(101, null)).toBeNull();
   });
 });
+
+describe("regularFromMinutes 새해 첫 거래일", () => {
+  it("1/4는 10:00 봉의 시가를 정규장 시가로 본다", () => {
+    const rows = [
+      { localDateTime: "20270104090000", openPrice: 1 },
+      { localDateTime: "20270104100000", openPrice: 210000 },
+    ];
+    expect(regularFromMinutes(rows, "20270104", "open")).toBe(210000);
+    expect(regularFromMinutes([{ localDateTime: "20270105090000", openPrice: 211000 }], "20270105", "open")).toBe(211000);
+  });
+});

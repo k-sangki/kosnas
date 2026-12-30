@@ -157,7 +157,7 @@ export async function pollImage(s: PollState) {
   const foot = crowd.n > 0 ? `지난 판정 다수 적중 ${crowd.hit}/${crowd.n}회` : "";
   if (r.open) {
     const cv = await Canvas.of("pollOpen");
-    cv.text("small", `${day} · 09:00 투표 마감`, 100, 316, C_MUTED);
+    cv.text("small", `${day} · ${new Date(r.closes + 9 * 3600_000).toISOString().slice(11, 16)} 투표 마감`, 100, 316, C_MUTED);
     if (foot) cv.text("small", foot, 100, 552, C_MUTED);
     return cv.png();
   }
