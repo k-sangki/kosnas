@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29",
- "since": "2026-11-29",
+ "updated": "2026-12-30",
+ "since": "2026-11-30",
  "window": 30,
  "failed": [],
  "investors": [
@@ -81,6 +81,38 @@
   }
  ],
  "events": [
+  {
+   "kind": "acquire",
+   "shares": 128135285.0,
+   "value": 304462251,
+   "price": 2.38,
+   "after": 787059822.0,
+   "from": "2026-12-23",
+   "to": "2026-12-23",
+   "issuer": "ICAHN ENTERPRISES L.P.",
+   "ticker": "IEP",
+   "investor": "icahn",
+   "form": "4",
+   "filed": "2026-12-29",
+   "acc": "0001539497-26-003431",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003431/xslF345X06/ownership.xml"
+  },
+  {
+   "kind": "stake",
+   "issuer": "Icahn Enterprises L.P.",
+   "ticker": "IEP",
+   "pct": 88.92,
+   "shares": 787059822.0,
+   "event_date": "2026-12-23",
+   "amend": true,
+   "active": true,
+   "prev_pct": null,
+   "investor": "icahn",
+   "form": "SCHEDULE 13D/A",
+   "filed": "2026-12-29",
+   "acc": "0001539497-26-003432",
+   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003432/xslSCHEDULE_13D_X02/primary_doc.xml"
+  },
   {
    "kind": "stake",
    "issuer": "EVgo Inc.",
@@ -499,34 +531,16 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-28",
+  "asof": "2026-12-29",
   "trades": [
    {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 2831408,
-    "value": 2831409
-   },
-   {
-    "date": "2026-12-28",
-    "fund": "ARKG",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 80810,
-    "value": 80810
-   },
-   {
-    "date": "2026-12-28",
-    "fund": "ARKX",
-    "ticker": "",
-    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 9180,
-    "value": 9180
+    "shares": 1240539,
+    "value": 1240539
    }
   ]
  }
