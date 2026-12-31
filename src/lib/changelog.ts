@@ -9,6 +9,10 @@ export interface Change {
 
 export const CHANGELOG: Change[] = [
   {
+    date: "2026-12-31",
+    items: ["가이드 추가: 영업이익과 순이익 차이 - 분기 실적·흑자전환·매출 증가율 읽는 법"],
+  },
+  {
     date: "2026-12-28",
     items: ["가이드 추가: 미국 CPI(소비자물가지수) 읽는 법 - 근원 CPI·전월비·전년비와 발표 날 국장 영향"],
   },
