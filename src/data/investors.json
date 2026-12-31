@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30",
- "since": "2026-11-30",
+ "updated": "2026-12-31",
+ "since": "2026-12-01",
  "window": 30,
  "failed": [],
  "investors": [
@@ -511,36 +511,29 @@
    "filed": "2026-12-02",
    "acc": "0001539497-26-003146",
    "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003146/xslSCHEDULE_13D_X02/primary_doc.xml"
-  },
-  {
-   "kind": "sell",
-   "shares": 2544653.0,
-   "value": 55761533,
-   "price": 21.91,
-   "after": 12077669.0,
-   "from": "2026-11-25",
-   "to": "2026-11-30",
-   "issuer": "Centuri Holdings, Inc.",
-   "ticker": "CTRI",
-   "investor": "icahn",
-   "form": "4",
-   "filed": "2026-11-30",
-   "acc": "0001539497-26-003130",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003130/xslF345X06/ownership.xml"
   }
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-29",
+  "asof": "2026-12-30",
   "trades": [
    {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 1390276,
+    "value": 1390276
+   },
+   {
+    "date": "2026-12-30",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 1240539,
-    "value": 1240539
+    "shares": 12195,
+    "value": 12195
    }
   ]
  }
