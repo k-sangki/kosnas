@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31",
- "since": "2026-12-01",
+ "updated": "2027-01-01",
+ "since": "2026-12-02",
  "window": 30,
  "failed": [],
  "investors": [
@@ -515,25 +515,70 @@
  ],
  "ark": {
   "started": "2026-10-22",
-  "asof": "2026-12-30",
+  "asof": "2026-12-31",
   "trades": [
    {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "fund": "ARKQ",
+    "ticker": "LUNR",
+    "name": "INTUITIVE MACHINES INC",
+    "kind": "sell",
+    "shares": 370321,
+    "value": 3395840
+   },
+   {
+    "date": "2026-12-31",
+    "fund": "ARKQ",
+    "ticker": "RKLB",
+    "name": "ROCKET LAB CORP",
+    "kind": "buy",
+    "shares": 58570,
+    "value": 3131178
+   },
+   {
+    "date": "2026-12-31",
     "fund": "ARKK",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
-    "kind": "sell",
-    "shares": 1390276,
-    "value": 1390276
+    "kind": "buy",
+    "shares": 2376414,
+    "value": 2376413
    },
    {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "fund": "ARKX",
+    "ticker": "LUNR",
+    "name": "INTUITIVE MACHINES INC",
+    "kind": "sell",
+    "shares": 146101,
+    "value": 1339746
+   },
+   {
+    "date": "2026-12-31",
+    "fund": "ARKX",
+    "ticker": "RKLB",
+    "name": "ROCKET LAB CORP",
+    "kind": "buy",
+    "shares": 23108,
+    "value": 1235354
+   },
+   {
+    "date": "2026-12-31",
+    "fund": "ARKG",
     "ticker": "",
     "name": "GOLDMAN FS TRSY OBLIG INST 468",
     "kind": "buy",
-    "shares": 12195,
-    "value": 12195
+    "shares": 188215,
+    "value": 188215
+   },
+   {
+    "date": "2026-12-31",
+    "fund": "ARKX",
+    "ticker": "",
+    "name": "GOLDMAN FS TRSY OBLIG INST 468",
+    "kind": "sell",
+    "shares": 35636,
+    "value": 35636
    }
   ]
  }
