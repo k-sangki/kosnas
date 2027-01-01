@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01",
- "count": 1037,
+ "updated": "2027-01-01",
+ "count": 1034,
  "sources": {
   "SP500": {
    "name": "S&P 500",
@@ -10,7 +10,7 @@
   "NDX": {
    "name": "나스닥 100",
    "count": 101,
-   "source": "나스닥 공식 목록"
+   "source": "나스닥 공식 목록 (지난 목록 유지)"
   },
   "SOX": {
    "name": "필라델피아 반도체",
@@ -24,18 +24,15 @@
   },
   "R1000": {
    "name": "러셀 1000",
-   "count": 1021,
+   "count": 1018,
    "source": "Vanguard VONE 보유 종목"
   }
  },
- "added": [
-  "MSGK",
-  "MSGR"
- ],
+ "added": [],
  "removed": [
-  "MSGS",
-  "QRVO",
-  "WBD"
+  "CFR",
+  "KVUE",
+  "ROKU"
  ],
  "stocks": [
   {
@@ -226,7 +223,6 @@
    "symbol": "AES",
    "name": "AES Corp./VA",
    "indexes": [
-    "SP500",
     "R1000"
    ]
   },
@@ -622,7 +618,6 @@
    "symbol": "ARE",
    "name": "Alexandria Real Estate Equities Inc.",
    "indexes": [
-    "SP500",
     "R1000"
    ]
   },
@@ -1065,7 +1060,7 @@
   },
   {
    "symbol": "BMNR",
-   "name": "BitMine Immersion Technologies Inc.",
+   "name": "Bitmine Immersion Technologies Inc.",
    "indexes": [
     "R1000"
    ]
@@ -1436,13 +1431,6 @@
    "name": "Citizens Financial Group Inc.",
    "indexes": [
     "SP500",
-    "R1000"
-   ]
-  },
-  {
-   "symbol": "CFR",
-   "name": "Cullen/Frost Bankers Inc.",
-   "indexes": [
     "R1000"
    ]
   },
@@ -4113,13 +4101,6 @@
    ]
   },
   {
-   "symbol": "KVUE",
-   "name": "Kenvue Inc.",
-   "indexes": [
-    "R1000"
-   ]
-  },
-  {
    "symbol": "KVYO",
    "name": "Klaviyo Inc. Class A",
    "indexes": [
@@ -4310,6 +4291,7 @@
    "symbol": "LNG",
    "name": "Cheniere Energy Inc.",
    "indexes": [
+    "SP500",
     "R1000"
    ]
   },
@@ -4732,7 +4714,6 @@
    "symbol": "MOS",
    "name": "Mosaic Co.",
    "indexes": [
-    "SP500",
     "R1000"
    ]
   },
@@ -6071,6 +6052,7 @@
    "symbol": "RKT",
    "name": "Rocket Cos. Inc. Class A",
    "indexes": [
+    "SP500",
     "R1000"
    ]
   },
@@ -6122,6 +6104,7 @@
    "symbol": "ROIV",
    "name": "Roivant Sciences Ltd.",
    "indexes": [
+    "SP500",
     "R1000"
    ]
   },
@@ -6130,13 +6113,6 @@
    "name": "Rockwell Automation Inc.",
    "indexes": [
     "SP500",
-    "R1000"
-   ]
-  },
-  {
-   "symbol": "ROKU",
-   "name": "Roku Inc.",
-   "indexes": [
     "R1000"
    ]
   },
@@ -6484,6 +6460,7 @@
    "symbol": "SN",
    "name": "SharkNinja Inc.",
    "indexes": [
+    "SP500",
     "R1000"
    ]
   },
@@ -6810,7 +6787,6 @@
    "symbol": "TECH",
    "name": "Bio-Techne Corp.",
    "indexes": [
-    "SP500",
     "R1000"
    ]
   },
