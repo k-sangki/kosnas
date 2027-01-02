@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-01",
- "since": "2026-12-02",
+ "updated": "2027-01-02",
+ "since": "2026-12-03",
  "window": 30,
  "failed": [],
  "investors": [
@@ -479,38 +479,6 @@
    "filed": "2026-12-03",
    "acc": "0001140361-26-046858",
    "url": "https://www.sec.gov/Archives/edgar/data/949509/000114036126046858/xslSCHEDULE_13G_X02/primary_doc.xml"
-  },
-  {
-   "kind": "sell",
-   "shares": 377872.0,
-   "value": 7939091,
-   "price": 21.01,
-   "after": 9749825.0,
-   "from": "2026-12-01",
-   "to": "2026-12-01",
-   "issuer": "Centuri Holdings, Inc.",
-   "ticker": "CTRI",
-   "investor": "icahn",
-   "form": "4",
-   "filed": "2026-12-02",
-   "acc": "0001539497-26-003145",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003145/xslF345X06/ownership.xml"
-  },
-  {
-   "kind": "stake",
-   "issuer": "Centuri Holdings, Inc.",
-   "ticker": "CTRI",
-   "pct": 9.45,
-   "shares": 9540353.0,
-   "event_date": "2026-11-30",
-   "amend": true,
-   "active": true,
-   "prev_pct": 12.55,
-   "investor": "icahn",
-   "form": "SCHEDULE 13D/A",
-   "filed": "2026-12-02",
-   "acc": "0001539497-26-003146",
-   "url": "https://www.sec.gov/Archives/edgar/data/921669/000153949726003146/xslSCHEDULE_13D_X02/primary_doc.xml"
   }
  ],
  "ark": {
